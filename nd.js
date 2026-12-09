@@ -599,6 +599,14 @@
       $$(".nd-reg-v a", home).forEach(function (a) { $(".nd-reg-n", a).textContent = cnt[a.getAttribute("data-v")] || 0; });
       var tot = $(".nd-reg-main .nd-big", home);
       if (tot) tot.setAttribute("data-n", r.list.length);
+      /* l'ultima scheda approvata (la sezione e' una sottosezione, la home non la elenca) */
+      var lastBox = $(".nd-reg-last", home), x = r.list[0];
+      if (lastBox && x) {
+        var old = $(".nd-last", lastBox);
+        var a = el("a", "nd-last nd-last-d", "<b>" + esc(x.title) + '</b><span class="nd-tags"><em>' + esc(x.desc || "") + "</em><em>" + esc(x.nick) + "</em><i>" + icon("arrow") + "</i></span>");
+        a.href = "/?t=" + x.tid;
+        if (old) old.replaceWith(a); else lastBox.appendChild(a);
+      }
     });
   }
   /* il ventaglio di kanji dietro "Ninja registrati" */
