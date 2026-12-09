@@ -1,0 +1,57 @@
+Nome: Shizuka Uzumaki
+Kanji: 渦巻静香
+Ritratto: https://cdn.jsdelivr.net/gh/remonplague/Nindo-GDR@VERSIONE/img/shizuka-ritratto.jpg
+Età: 19 anni
+Villaggio: Uzushiogakure (cresciuta a Konohagakure)
+Rango: Chūnin
+Clan: Uzumaki
+Specialità: Fūinjutsu e kenjutsu
+Natura del chakra: Acqua
+Kekkei genkai: nessuno
+Nindō: Ogni sigillo è una promessa, e io le mantengo tutte.
+Prestavolto: illustrazione originale
+Ryō: 1.200
+Bonus chakra: 4
+
+Colpire: 1
+Schivare: 1
+Forzare: 0
+Celarsi: 0
+Osservare: 1
+Ingannare: 0
+Studiare: 1
+Persuadere: 0
+Plasmare: 1
+Sigillare: 3
+Percepire: 1
+Curare: 0
+
+Jutsu:
+- Sostituzione (E) | Schivare | Ninjutsu
+- Rotolo di stoccaggio (D) | Sigillare | Fūinjutsu
+- Lama della risacca (D) | Colpire | Kenjutsu
+- Proiettile d'acqua (C) | Plasmare | Ninjutsu, Suiton
+- Fili di sigillo (C) | Sigillare | Fūinjutsu, lega un bersaglio con linee di inchiostro e chakra
+- Spirale di contenimento (B) | Sigillare | Fūinjutsu, chiude una tecnica o un oggetto dentro un sigillo a vortice
+
+Equipaggiamento:
+Un tantō con il fodero dipinto di onde, sei kunai, dieci shuriken, tre rotoli di stoccaggio, pennello e inchiostro da sigilli sempre in tasca, il gilet da chūnin con lo stemma del vortice cucito a mano.
+
+Aspetto:
+Alta e sottile, con i capelli rossi lunghi fino alla vita che non riesce mai a tenere legati: il vento del mare glieli scioglie sempre. Occhi grigio-verdi, macchie d'inchiostro sulle dita, un piccolo sigillo a spirale tatuato sul polso sinistro. In missione veste di scuro; nei giorni liberi gira scalza sulla spiaggia dei cantieri con un vestito rosso che era di sua nonna.
+
+Carattere:
+Calma in superficie, testarda sotto. Shizuka parla poco e scrive tantissimo: appunti, schemi, lettere che non spedisce. Mantiene ogni promessa anche quando le costa cara, e per questo ne fa poche. Ride più facilmente di quanto ci si aspetti e si arrabbia solo quando qualcuno tratta Uzushio come un bottino da spartire.
+
+Storia:
+È nata a Konoha, terza generazione degli Uzumaki sopravvissuti alla Notte dei Gorghi. Sua nonna, una delle ultime maestre di sigilli del clan, le ha insegnato a tenere il pennello prima ancora del kunai, e a non dimenticare mai da dove venivano.
+Genin a dodici anni e chūnin a sedici, Shizuka ha passato anni a riparare barriere e a sigillare rotoli per l'Hokage. Quando l'Accordo ha permesso la ricostruzione di Uzushio, è stata tra i primi a partire: oggi è una degli ingegneri dei sigilli del Consiglio, e passa le notti a studiare le spirali incise sotto le rovine.
+Da qualche settimana il sigillo grande, quello sotto il mare, ha cominciato a pulsare. Shizuka è l'unica che lo sente anche nel sonno.
+
+Abilità:
+Calligrafia dei sigilli, lettura di rotoli antichi, nuoto e navigazione tra i vortici, riparazione di barriere.
+
+Note:
+Statistiche, jutsu e storia sono un segnaposto dello staff: si possono cambiare liberamente.
+
+Interpretato da: Skylark

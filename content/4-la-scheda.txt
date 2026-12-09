@@ -1,0 +1,67 @@
+## Come si crea un ninja
+- [b]Scegli il rango[/b]. Si comincia da Studente, Genin o Chūnin; Jōnin solo con il via libera dello staff.
+- [b]Distribuisci i pallini[/b] tra le dodici azioni.
+- [b]Scegli i jutsu[/b] di partenza, la natura del chakra ed eventualmente il clan.
+- [b]Calcola chakra e stamina[/b] (oppure lascia fare al forum: li calcola lui dalla scheda).
+| Rango | Pallini | Massimo per azione | Jutsu iniziali | Nature del chakra | Ryō |
+| Studente | 5 | 2 | 3 (E e D) | 1 | 200 |
+| Genin | 7 | 2 | 4 (fino a C) | 1 | 500 |
+| Chūnin | 9 | 3 | 6 (fino a B) | 1 o 2 | 1.200 |
+| Jōnin | 11 | 3 | 8 (fino a B, uno A) | 2 | 2.500 |
+
+## Clan, nature e kekkei genkai
+- [b]Clan[/b]: i clan noti si possono giocare con personaggi originali. Alcuni danno un bonus (per esempio gli Uzumaki: [b]+4 chakra[/b] e guarigione rapida; i Nara: +1 pallino a Studiare). Lo staff conferma il bonus in revisione.
+- [b]Natura del chakra[/b]: Fuoco, Vento, Fulmine, Terra, Acqua. Le tecniche elementali si possono imparare solo nelle proprie nature.
+- [b]Kekkei genkai[/b]: rare, sempre con il via libera dello staff, e mai al primo personaggio.
+
+## Il modello da copiare
+Copia il modello, compila ogni riga e apri una discussione in Schede in revisione con il nome del ninja come titolo e il villaggio come descrizione. Le righe con i due punti vanno lasciate così: il forum le legge per costruire il Libro Bingo, la carta nei messaggi e le barre di chakra e stamina.
+[code]Nome:
+Kanji:
+Ritratto: (il link dell'immagine, verticale)
+Età:
+Villaggio:
+Rango:
+Clan:
+Specialità:
+Natura del chakra:
+Kekkei genkai: nessuno
+Nindō: (la frase in cui crede il tuo ninja)
+Prestavolto:
+Ryō:
+Bonus chakra: (solo se lo dà il clan)
+
+Colpire: 0
+Schivare: 0
+Forzare: 0
+Celarsi: 0
+Osservare: 0
+Ingannare: 0
+Studiare: 0
+Persuadere: 0
+Plasmare: 0
+Sigillare: 0
+Percepire: 0
+Curare: 0
+
+Jutsu:
+- Nome del jutsu (C) | Plasmare | Ninjutsu
+- Nome del jutsu (D) | Colpire | Taijutsu
+
+Equipaggiamento:
+Aspetto:
+Carattere:
+Storia:
+Abilità:
+Note:
+Interpretato da:[/code]
+
+## Le righe che il forum legge
+| Riga | Che cosa diventa |
+| Ritratto | L'immagine del Libro Bingo e della carta nei messaggi |
+| Villaggio, Rango, Clan | Il timbro del villaggio, il rango e la base di chakra e stamina |
+| Le dodici azioni | I pallini del Libro Bingo e i dadi dei tiri |
+| Jutsu | La tabella delle tecniche e i costi che si scalano nelle giocate |
+| Bonus chakra o Bonus stamina | Si aggiungono ai massimi |
+| Chakra o Stamina | Se lo staff scrive un numero, sostituisce il calcolo |
+> Dopo l'approvazione, la scheda si aggiorna da sola in tutto il forum entro dieci minuti. Se avete fretta, nel pannello "Il tuo ninja" (a sinistra) c'è il pulsante Ricarica dal Registro.

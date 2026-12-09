@@ -1,0 +1,102 @@
+## Il sistema Nindō in breve
+Nindō è un [b]Forged in the Dark[/b] fatto in casa: si scrive la scena, e quando l'esito è incerto si tirano dadi a sei facce. Al posto dello stress classico ogni ninja ha due riserve che si consumano durante la giocata: il [b]chakra[/b] e la [b]stamina[/b].
+- Le azioni dicono quanti dadi tiri.
+- La posizione dice quanto rischi, l'effetto quanto ottieni.
+- I jutsu costano chakra (o stamina, se sono di corpo) e si scalano da soli dalla barra del personaggio.
+> Non serve fare conti: si scrive un tag nel messaggio (per esempio [tiro Colpire rischiosa]) e il forum tira i dadi, li mostra a tutti uguali e aggiorna chakra e stamina.
+
+## Azioni e attributi
+Dodici azioni divise in tre attributi. Ogni azione va da 0 a 4 pallini; un attributo vale quante azioni hanno almeno un pallino (da 0 a 4).
+| Attributo | Azioni | Riserva che usa |
+| 体 Tai (Corpo) | Colpire, Schivare, Forzare, Celarsi | Stamina |
+| 幻 Gen (Mente) | Osservare, Ingannare, Studiare, Persuadere | Chakra |
+| 忍 Nin (Chakra) | Plasmare, Sigillare, Percepire, Curare | Chakra |
+### Che cosa fa ogni azione
+- [b]Colpire[/b]: combattere corpo a corpo o con armi, taijutsu e kenjutsu.
+- [b]Schivare[/b]: muoversi veloci, saltare, evitare colpi e trappole.
+- [b]Forzare[/b]: sfondare, sollevare, resistere alla fatica, imporsi con la forza.
+- [b]Celarsi[/b]: muoversi senza farsi vedere, nascondersi, colpire di sorpresa.
+- [b]Osservare[/b]: notare dettagli, leggere una situazione, seguire tracce.
+- [b]Ingannare[/b]: mentire, travestirsi, illusioni semplici, depistare.
+- [b]Studiare[/b]: analizzare tecniche, rotoli, veleni, strategie.
+- [b]Persuadere[/b]: convincere, trattare, comandare, intimidire.
+- [b]Plasmare[/b]: dare forma al chakra: ninjutsu elementali, cloni, tecniche a distanza.
+- [b]Sigillare[/b]: fūinjutsu, barriere, evocazioni, rotoli di stoccaggio.
+- [b]Percepire[/b]: sentire il chakra altrui, genjutsu (crearlo e spezzarlo), arti sensoriali.
+- [b]Curare[/b]: ninjutsu medico, veleni e antidoti, rimettere in piedi i compagni.
+
+## Il tiro
+Tiri tanti dadi quanti sono i pallini dell'azione (con 0 pallini ne tiri 2 e tieni il più basso). Conta il dado più alto:
+| Risultato | Che cosa succede |
+| Due 6 | [b]Critico[/b]: successo pieno, con un vantaggio in più |
+| 6 | [b]Successo[/b]: ce la fai |
+| 4 o 5 | [b]Parziale[/b]: ce la fai, ma c'è un prezzo (un danno, un rumore, una complicazione) |
+| da 1 a 3 | [b]Fallimento[/b]: le cose si mettono male |
+### Posizione ed effetto
+Prima di tirare si dichiarano la posizione e l'effetto (se nella giocata c'è un narratore, li decide lui):
+- [b]Controllata[/b]: hai margine; un fallimento ti costa poco. [b]Rischiosa[/b]: la situazione normale. [b]Disperata[/b]: un fallimento fa male davvero.
+- [b]Limitato[/b], [b]Standard[/b] o [b]Grande[/b]: quanto cambia la situazione se ci riesci.
+### Spingere e aiutare
+- [b]Spingere[/b]: prima del tiro puoi spingerti oltre il limite e prendere +1 dado. Costa 2 dalla riserva dell'azione (stamina per Tai, chakra per Gen e Nin).
+- [b]Aiutare[/b]: un compagno nella scena ti dà +1 dado; lui paga 1 di stamina o chakra nel suo messaggio.
+
+## Chakra e stamina
+Sono il cuore di Nindō. Le riserve si riempiono all'inizio di ogni giocata e scendono a ogni jutsu, spinta e resistenza.
+| Riserva | Massimo |
+| Chakra | base del rango + 2 per ogni punto di Nin (+ eventuale bonus del clan) |
+| Stamina | base del rango + 2 per ogni punto di Tai (+ eventuale bonus) |
+| Rango | Base |
+| Studente dell'Accademia | 6 |
+| Genin | 8 |
+| Chūnin | 10 |
+| Jōnin, jōnin speciale | 12 |
+| ANBU | 13 |
+### Quando finiscono
+- [b]Chakra a zero[/b]: puoi ancora usare jutsu, ma ogni punto che manca lo paghi con [b]2 di stamina[/b]. È l'esaurimento del chakra: pericoloso, e lo si vede.
+- [b]Stamina a zero[/b]: sei stremato. Ogni azione è disperata e il prossimo colpo serio ti mette fuori combattimento.
+- [b]Respiro[/b]: una volta per giocata il personaggio può prendere fiato e recuperare 3 di stamina.
+- Tra una giocata e l'altra le riserve tornano piene. Le ferite no.
+
+## I jutsu
+Ogni jutsu ha un rango, un costo e l'azione con cui si tira quando serve:
+| Rango | Costo | Esempi |
+| E | 1 | Sostituzione, Trasformazione, clone semplice |
+| D | 1 | Tecniche di base, rotoli di stoccaggio, piccoli sigilli |
+| C | 2 | Tecniche elementali comuni, cloni solidi, genjutsu semplici |
+| B | 3 | Tecniche avanzate, barriere, evocazioni minori |
+| A | 5 | Tecniche di clan o proibite (con il via libera dello staff) |
+| S | 8 | Solo per eventi o con autorizzazione speciale |
+- I jutsu di [b]taijutsu e kenjutsu[/b] costano [b]stamina[/b] invece di chakra.
+- Un jutsu funziona e basta quando non c'è nessuno a opporsi. Contro un avversario o in una situazione rischiosa si tira con la sua azione.
+- Nella scheda ogni jutsu si scrive così: Nome (Rango) | Azione | Tipo. Il costo viene dal rango, oppure si scrive un numero se lo staff ne ha dato uno diverso.
+
+## Resistere, ferite e orologi
+### Resistere
+Quando una conseguenza ti colpisce (un colpo, un veleno, un genjutsu) puoi resistere: tiri l'attributo giusto (Tai, Gen o Nin) e la conseguenza si riduce o sparisce. Costa [b]6 meno il dado più alto[/b] dalla riserva dell'attributo; con un critico invece recuperi 1.
+### Ferite
+| Livello | Effetto |
+| 1, lieve | L'azione che ne risente ha effetto ridotto |
+| 2, seria | −1 dado alle azioni |
+| 3, grave | Fuori dalla scena finché qualcuno non ti cura |
+Le ferite restano tra una giocata e l'altra: si curano con Curare, con il riposo o in ospedale.
+### Orologi
+Missioni lunghe, allarmi, sigilli che cedono: lo staff (o i giocatori, d'accordo) disegna un orologio da 4, 6 o 8 spicchi e lo riempie a ogni passo avanti o a ogni guaio.
+
+## I tag da scrivere nei messaggi
+Si scrivono dentro il messaggio, nelle sezioni di gioco. Dopo l'invio diventano riquadri, uguali per tutti e impossibili da ritirare (il dado dipende dal numero del messaggio). Sopra la risposta veloce c'è la [b]Borsa ninja[/b]: un clic e il tag è scritto per voi.
+| Tag | Che cosa fa |
+| [tiro Colpire rischiosa] | Tira l'azione con i pallini della tua scheda. Si possono aggiungere controllata o disperata, limitato o grande, spingi, aiuto, +1d |
+| [jutsu Proiettile d'acqua] | Usa il jutsu della tua scheda e scala il suo costo |
+| [jutsu Proiettile d'acqua tiro rischiosa] | Usa il jutsu e tira con la sua azione |
+| [resisti Tai] | Resistenza: Tai, Gen o Nin |
+| [chakra -2 motivo] [stamina +1] | Corregge a mano le riserve |
+| [respiro] | Recupera 3 di stamina, una volta per giocata |
+| [ferita 2 braccio rotto] | Segna una ferita (1, 2 o 3) |
+| [orologio Il sigillo cede 3/6] | Disegna un orologio |
+| [pg Nome] | Se hai più personaggi, dice quale sta scrivendo |
+> In cima a ogni giocata il riquadro "Stato della giocata" riassume chakra, stamina, ferite e orologi di tutti i personaggi in scena.
+
+## Crescere
+- Ogni giocata conclusa dà [b]2 PX[/b]; ogni tiro in posizione disperata ne dà [b]1[/b] in più.
+- Con [b]6 PX[/b] si compra un pallino in un'azione (massimo 4) oppure un nuovo jutsu del proprio rango.
+- Il rango sale con gli esami (eventi dello staff) e con le missioni concluse: da Genin a Chūnin servono almeno 4 missioni di rango C o superiore.
