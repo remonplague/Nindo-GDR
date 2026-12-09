@@ -321,13 +321,9 @@
       '<footer class="nd-dr-f"><a href="/">' + icon("swirl") + '<span>Home</span></a><a href="/?act=Members">' + icon("user") + '<span>Iscritti</span></a>' +
       '<a href="/?act=Search">' + icon("search") + '<span>Ricerca</span></a><button type="button" class="nd-theme"></button></footer>';
     d.body.appendChild(sc);
-    var sf = $(".menuwrap form[action*=Search]") || $(".menuwrap .right form");
-    var box = $(".nd-dr-search", sc);
-    if (sf) {
-      box.appendChild(sf);
-      var q = $("input[type=text],input[type=search]", sf);
-      if (q) q.setAttribute("placeholder", "Cerca nel forum…");
-    } else box.innerHTML = '<a class="nd-btn" href="/?act=Search">' + icon("search") + " Ricerca</a>";
+    /* la ricerca di ForumFree passa da Google, limitata al forum */
+    $(".nd-dr-search", sc).innerHTML = '<form action="https://www.google.com/search" method="get" target="_blank" rel="noopener"><input type="search" name="q" placeholder="Cerca nel forum…" aria-label="Cerca nel forum">' +
+      '<input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><button type="submit" title="Cerca">' + icon("search") + "</button></form>";
 
     if (u) {
       var m = el("aside", "nd-drawer nd-drawer-l nd-drawer-me", '<div class="nd-rod"></div><header class="nd-dr-h"><small>忍 /// il tuo ninja</small><b>' + esc(u.nick) +

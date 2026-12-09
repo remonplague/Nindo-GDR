@@ -83,7 +83,7 @@ a.nd-duo:hover::before, .nd-duo.on::before, .nd-row:hover .nd-duo::before, a.nd-
 html.nd-on .menuwrap.Ghost, html.nd-on .Fixed > .menuwrap.Ghost { display: none !important; }
 html.nd-on .Fixed { position: static !important; height: 0 !important; }
 html.nd-on .menuwrap.nd-mw {
-  position: fixed !important; top: 0; left: 0; right: 0; z-index: 900; height: 52px; display: flex !important; align-items: center; gap: 6px;
+  position: fixed !important; top: 0; left: 0; right: 0; z-index: 900; height: 52px !important; overflow: visible !important; display: flex !important; align-items: center; gap: 6px;
   margin: 0 !important; padding: 0 14px !important; box-sizing: border-box; background: var(--blk) !important; border: 0 !important; box-shadow: none !important; color: var(--on);
   max-width: none !important; width: auto !important;
 }
@@ -141,7 +141,7 @@ html.nd-scrolled #nd-up { opacity: 1; pointer-events: auto; }
 #nd-scrim { position: fixed; inset: 0; z-index: 950; background: rgba(10, 10, 12, .55); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; }
 html.nd-dr-open #nd-scrim { opacity: 1; pointer-events: auto; }
 html.nd-dr-open { overflow: hidden; }
-.nd-drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 960; width: min(400px, 92vw); display: flex; flex-direction: column; background: var(--card); color: var(--txt); box-shadow: 30px 0 60px rgba(0, 0, 0, .3);
+.nd-drawer { text-align: left; position: fixed; top: 0; bottom: 0; left: 0; z-index: 960; width: min(400px, 92vw); display: flex; flex-direction: column; background: var(--card); color: var(--txt); box-shadow: 30px 0 60px rgba(0, 0, 0, .3);
   transform: translateX(-105%); transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
 .nd-drawer.on { transform: none; }
 .nd-rod { position: absolute; top: 0; bottom: 0; right: -14px; width: 14px; background: linear-gradient(90deg, #6d2f10, #c0571f 40%, #7a3512); border-radius: 0 7px 7px 0; }
@@ -155,7 +155,7 @@ html.nd-dr-open { overflow: hidden; }
 .nd-dr-search { padding: 14px 20px 6px; }
 .nd-dr-search form { display: flex !important; margin: 0 !important; gap: 6px; }
 .nd-dr-search input[type=text], .nd-dr-search input[type=search] { flex: 1; min-width: 0; height: 38px; padding: 0 12px !important; border: 2px solid var(--blk) !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--txt) !important; font: 400 14px var(--f-txt) !important; }
-.nd-dr-search input[type=submit], .nd-dr-search button { height: 38px; padding: 0 12px !important; border: 0 !important; border-radius: 0 !important; background: var(--blk) !important; color: var(--on) !important; font: 700 11px var(--f-mono) !important; text-transform: uppercase; }
+.nd-dr-search button { height: 38px; padding: 0 12px !important; border: 0 !important; border-radius: 0 !important; background: var(--blk) !important; color: var(--on) !important; font: 700 11px var(--f-mono) !important; text-transform: uppercase; }
 .nd-sc-l { flex: 1; overflow: auto; margin: 0; padding: 8px 20px 20px; list-style: none; }
 .nd-sc-l > li { margin-top: 12px; }
 .nd-sc-h { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--blk); }
@@ -170,6 +170,8 @@ html.nd-dr-open { overflow: hidden; }
 .nd-dr-f { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--blk); }
 .nd-dr-f > * { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 4px; border: 0; background: none; font: 700 9.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--txt); }
 .nd-dr-f > *:hover { background: var(--o); color: #fff; }
+.nd-dr-f .nd-theme span { font: 700 9.5px/1 var(--f-mono); }
+.nd-dr-f .nd-theme { flex-direction: column; gap: 5px; }
 .nd-me-b { flex: 1; overflow: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
 .nd-me-empty { display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: center; }
 .nd-me-k { font: 400 64px/1 var(--f-kj); color: var(--o); }
@@ -443,7 +445,7 @@ html.nd-on ul.nav li + li::before { content: "///"; margin: 0 9px; color: var(--
 html.nd-on ul.nav img { display: none !important; }
 html.nd-on ul.nav a:hover { color: var(--o) !important; }
 html.nd-on .navsub { display: flex !important; justify-content: flex-end; align-items: center; gap: 10px; margin: 0 0 14px !important; background: none !important; border: 0 !important; }
-html.nd-on .navsub .buttons { display: flex !important; gap: 6px; float: none !important; }
+html.nd-on .navsub .buttons { display: flex !important; gap: 6px; float: none !important; margin: 0 0 0 auto !important; }
 html.nd-on .navsub .buttons a, html.nd-on .navsub .buttons span { background: none !important; border: 0 !important; padding: 0 !important; }
 html.nd-on .navsub .buttons a { display: inline-flex !important; }
 html.nd-on .navsub .buttons a span { display: inline-flex !important; align-items: center; gap: 8px; padding: 10px 16px !important; background: var(--blk) !important; color: var(--on) !important; font: 700 11.5px/1 var(--f-mono) !important; letter-spacing: .1em; text-transform: uppercase; clip-path: var(--cut); }
@@ -474,6 +476,7 @@ html.nd-on .footer_links { text-align: center; }
 /* ---------- liste: sezioni e discussioni ---------- */
 html.nd-on .big_list { margin: 0 !important; padding: 10px !important; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 html.nd-on .big_list > li { position: relative; display: grid !important; grid-template-columns: 56px minmax(0, 1fr) 140px 120px 230px; align-items: center; gap: 14px; padding: 12px 16px !important; background: var(--paper) !important; border: 0 !important; border-left: 4px solid var(--blk) !important; min-height: 62px; transition: border-color .15s, background .15s; }
+html.nd-on .big_list > li:not(:has(> .bb)) { display: block !important; padding: 26px 20px !important; text-align: center !important; font: 500 italic 14px/1.5 var(--f-txt); color: var(--mut); border-left-color: var(--line) !important; }
 html.nd-on .big_list > li:hover { border-left-color: var(--o) !important; background: var(--card) !important; }
 html.nd-on .big_list > li > div { float: none !important; width: auto !important; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; text-align: left !important; min-width: 0; }
 html.nd-on .big_list > li > .aa { display: grid; place-items: center; height: 44px; background: var(--blk) !important; }
