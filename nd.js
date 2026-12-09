@@ -543,7 +543,7 @@
       (arc.href ? '<a class="nd-btn nd-btn-w" href="' + esc(arc.href) + '">' + icon("arrow") + " Segui l'arco</a>" : "") + "</div>" + spiral(5, "nd-spiral nd-arc-sp") + "</div></section>";
 
     var zx = '<section class="nd-cat nd-wrap" id="nd-naz">' + ghost("Nazioni", "Le terre di gioco") + '<div class="nd-zx"><nav class="nd-zx-tabs">' +
-      ZONES.map(function (z, i) { return '<button type="button" class="' + (i ? "" : "on") + '" data-z="' + z.key + '"><span>' + z.k + "</span><b>" + esc(z.n.replace(/^Terra (del|della|dell'|dei) /, "")) + "</b></button>"; }).join("") + "</nav>" +
+      ZONES.map(function (z, i) { return '<button type="button" class="' + (i ? "" : "on") + '" data-z="' + z.key + '"><span>' + z.k + "</span><b>" + esc(z.n.replace(/^Terra (del|della|dei) |^Terra dell'/, "")) + "</b></button>"; }).join("") + "</nav>" +
       ZONES.map(function (z, i) {
         var items = z.ids.map(function (id, j) {
           return '<li><button type="button" class="nd-zx-li' + (j ? "" : " on") + '" data-s="' + id + '" style="--img:url(\'' + img(SEC[id].img) + "')\"><b>" + esc(SEC[id].n) + "</b><span>" + SEC[id].k + "</span></button></li>";
@@ -572,7 +572,7 @@
       '<div class="nd-box nd-online">' + label("今", "Connessi ora") + '<div class="nd-online-l">' + (ST.online.length ? ST.online.map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join("") : "<em>nessuno in vista</em>") + "</div></div>" +
       '<div class="nd-box nd-tagbox">' + label("話", "Messaggi veloci") + '<div class="nd-tag-slot"></div></div>' +
       (q ? '<blockquote class="nd-quote"><span class="nd-quote-k">言</span><div>' + q.html + "</div><cite>" + esc(q.who) + "</cite></blockquote>" : "") +
-      '<div class="nd-credit"><span>Nindō · Naruto GDR</span><span>Skin e sistema: <b>Skylark</b></span><span>Naruto © Masashi Kishimoto · foto Unsplash</span></div></div></section>';
+      '<div class="nd-credit"><span>Nindō · Naruto GDR</span><span>Skin e sistema: <b>Skylark</b></span><span>Naruto © Masashi Kishimoto · illustrazioni Pixabay e vecchio archivio</span></div></div></section>';
 
     var home = el("div", "nd-home", hero + intro + via + acc + reg + arcB + zx + more + foot);
     home.id = "nd-home";
