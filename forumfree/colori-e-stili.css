@@ -1,0 +1,20 @@
+/* NINDO · NARUTO GDR - base di emergenza. La grafica vera arriva da GitHub (nd.css) e mette la classe nd-on sulla pagina:
+   queste regole valgono per le pagine di errore e per quando i file non arrivano. Niente classi con l'iniziale maiuscola: ForumFree le rinomina. */
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Mono:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap');
+html:not(.nd-on) body{margin:0;padding-top:58px!important;background:#e6e3dc!important;color:#1b1b1e;font:400 15px/1.6 'Zen Kaku Gothic New',sans-serif}
+html:not(.nd-on) a{color:#1b1b1e;text-decoration:none}
+html:not(.nd-on) a:hover{color:#ff6b1a}
+html:not(.nd-on) ::selection{background:#ff6b1a;color:#fff}
+html:not(.nd-on) .menuwrap{background:#121215!important;border:0!important;border-bottom:4px solid #ff6b1a!important;box-shadow:none!important}
+html:not(.nd-on) .menuwrap a,html:not(.nd-on) .menuwrap span{color:#f0eee9!important;font:700 11px 'Space Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase}
+html:not(.nd-on) .menuwrap li ul{background:#121215!important;border:0!important;border-top:3px solid #ff6b1a!important}
+html:not(.nd-on) .container{max-width:1180px;margin:26px auto 40px;padding:0 28px 40px;background:none!important;border:0!important;box-shadow:none!important;text-align:left}
+html:not(.nd-on) .skin_tbl{margin-bottom:22px;border:0!important;background:none!important}
+html:not(.nd-on) .mback{width:100%;background:#121215!important;border:0!important}
+html:not(.nd-on) .mback td{background:none!important;border:0!important}
+html:not(.nd-on) .mtitle,html:not(.nd-on) .mback h1,html:not(.nd-on) .mback h2{color:#f0eee9!important;font:400 18px 'Dela Gothic One',sans-serif!important;padding:10px 0!important;margin:0!important}
+html:not(.nd-on) .mainbg{background:#f3f1ec!important;border:2px solid #121215!important;border-top:0!important;color:#1b1b1e!important}
+html:not(.nd-on) input[type=text],html:not(.nd-on) input[type=password],html:not(.nd-on) textarea,html:not(.nd-on) select{border:2px solid #121215!important;border-radius:0!important;background:#fff!important;color:#1b1b1e!important;padding:6px 8px!important}
+html:not(.nd-on) input[type=submit],html:not(.nd-on) .forminput{border:0!important;border-radius:0!important;background:#121215!important;color:#f0eee9!important;font:700 11px 'Space Mono',monospace!important;text-transform:uppercase;padding:9px 14px!important}
+html:not(.nd-on) input[type=submit]:hover{background:#ff6b1a!important}
+html:not(.nd-on) .footer,html:not(.nd-on) .footer a{color:#6a6862!important}
