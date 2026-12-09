@@ -1,0 +1,3941 @@
+/*=========================================================
+ veridian — blocco 001
+ old high fantasy / base / palette / container========================================================= */:root {--black: #080A07; --black-2: #10140D; --black-3: #171D12; --black-4: #202816;
+ --green: #354A2B; --green-2: #425D35; --green-3: #5D7A4E; --green-4: #78945F;
+ --moss: #27331F; --moss-2: #303F25; --forest: #1B2518;
+
+ --rust: #A94F2F; --rust-2: #823A24; --rust-3: #C76338;
+ --red: #6D2B24; --red-2: #4C1D18;
+
+ --gold: #A7854E; --gold-2: #7B5D34; --gold-3: #C0A068;
+ --brown: #5A4531; --brown-2: #3B2D22; --leather: #6A4A30;
+
+ --paper: #E5D8C3; --paper-2: #CDBB9E; --paper-3: #B6A17F;
+ --text: #E8E0D2; --text-2: #C9BDAA; --text-3: #918573; --ink: #2B2118;
+
+ --line:rgba(255, 255, 255, .08); --line-2:rgba(255, 255, 255, .14);
+ --darkline:rgba(0, 0, 0, .42); --soft:rgba(255, 255, 255, .035); --white:rgba(255, 255, 255, .055);
+ --shadow:rgba(0, 0, 0, .42);
+
+ --font-main:"Montserrat", Arial, sans-serif;
+ --font-soft:"Inter", "Segoe UI", Arial, sans-serif;
+ --font-serif:georgia, serif;
+ --font-title:"Calistoga", "Rowdies", Georgia, serif;
+ --font-display:"Cinzel", Georgia, serif}
+
+/* reset forumfree */
+body {margin: 0; padding: 0; text-align:center; background-attachment:fixed}
+div, table, .tabs.top, .tabs.bottom {margin: 0 auto}
+h1, h2, h3, h4, h5, h6 {margin: 0; padding: 0; font-size: 1em; font-weight:inherit}
+table {font-size: 1em} table.skin_tbl, .mback {width: 100%} table.color {width: 100%; table-layout:fixed}
+* {box-sizing:border-box; word-wrap:break-word}
+img {max-width: 100%; height:auto; border: 0}
+.nav img, .buttons img, .mini_buttons img, button img, .up img, marquee img {max-width:none}
+form {margin: 0; padding: 0}
+input, select {white-space:nowrap!important}
+button, input, select, label, .up, .board .mback, .tag .mback, .send img, #smilies img, .u_status {cursor:pointer}
+input[type="text"], textarea {cursor:text}
+img, button, label, input, select {vertical-align:middle}
+label input, .color img {vertical-align:bottom}
+.color {max-width: 100%}
+#cleardiv {clear:both; margin-bottom: -1em}
+
+html {scroll-behavior:smooth}
+
+/* body */
+body {min-height: 100vh; overflow-x:hidden;
+ font: 11px var(--font-soft); line-height: 1.6em; color:var(--text-2);
+ background:
+ radial-gradient(circle at 12% 12%, rgba(93, 122, 78, .18), transparent 25%),
+ radial-gradient(circle at 86% 18%, rgba(169, 79, 47, .11), transparent 23%),
+ radial-gradient(circle at 75% 82%, rgba(167, 133, 78, .11), transparent 24%),
+ linear-gradient(180deg, var(--black), var(--forest) 45%, var(--black-2));
+ background-color:var(--green)}
+
+body:before {content:""; position:fixed; inset: 0; z-index: -2; pointer-events:none; opacity:.14;
+ background:
+ linear-gradient(45deg, rgba(255, 255, 255, .035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, .035) 75%),
+ linear-gradient(45deg, rgba(0, 0, 0, .22) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, .22) 75%);
+ background-size: 42px 42px; background-position: 0 0, 21px 21px}
+
+body:after {content:""; position:fixed; inset: 0; z-index: -1; pointer-events:none;
+ background:
+ linear-gradient(90deg, rgba(0, 0, 0, .40), transparent 17%, transparent 83%, rgba(0, 0, 0, .40)),
+ radial-gradient(circle at 50% -10%, rgba(192, 160, 104, .10), transparent 35%)}
+
+/* testo */
+a {color:var(--text); text-decoration:none; transition:all .35s ease}
+a:hover {color:var(--rust-3); border: 0}
+b, strong {color:var(--gold-3); font-weight:bold}
+i, em {color:var(--rust-3); font-style:italic}
+u {color:var(--green-4); text-decoration-color:var(--green-4); text-underline-offset: 3px}
+del {color:var(--green-2)}::selection {color: #FFF; background:var(--rust)}
+
+/* scrollbar */
+*::-webkit-scrollbar {-webkit-appearance:none; width: 8px; height: 4px}
+*::-webkit-scrollbar-track-piece {background-color:var(--black-3)!important; border-radius: 10px; border: 2px solid var(--black-2)}
+*::-webkit-scrollbar-thumb {background-color:var(--rust)!important; border-radius: 10px; border: 2px solid var(--rust-2)}
+*::-webkit-scrollbar-thumb:hover {background-color:var(--gold)!important; border-color:var(--gold-2)}
+
+/* container */
+.container {position:relative; width: 1200px!important; max-width: 1200px; margin: 15px auto; padding: 12px; overflow:visible!important; text-align:left;
+ background:
+ radial-gradient(circle at 15% 0, rgba(93, 122, 78, .12), transparent 30%),
+ linear-gradient(180deg, var(--green), var(--moss));
+ border: 2px solid var(--moss-2); border-radius: 18px;
+ box-shadow: 0 18px 42px var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, .045)}
+
+.container:before {content:""; position:absolute; top: 7px; left: 7px; right: 7px; bottom: 7px; pointer-events:none; border: 1px solid rgba(0, 0, 0, .28); border-radius: 13px}
+
+.container:after {content:""; position:absolute; inset: 0; pointer-events:none; opacity:.07; border-radius: 18px;
+ background:linear-gradient(135deg, transparent 0 48%, rgba(255, 255, 255, .12) 49%, transparent 50%);
+ background-size: 34px 34px}
+
+.container > * {position:relative; z-index: 2}
+.container, .tabs.top, .tabs.bottom {max-width: 1200px}
+
+/* struttura Forumfree */
+.skin_tbl {background:transparent; border: 0; padding: 0}
+.mback {margin: 0 0 10px; padding: 0; background:transparent; border: 0; line-height: 15px}
+.mback_left, .mback_right, .mleft_top, .mleft, .mleft_bottom, .mright_top, .mright, .mright_bottom, .msub {display:none}
+.minus, .plus {display:none}
+
+/* colonne standard */
+div.aa, div.bb, div.cc, div.ww, div.xx, div.yy, div.zz {display:inline-block; vertical-align:middle; margin: 0; padding: 4px 1%}
+.reserved, .reserved {display:inline-block; vertical-align:middle}
+.reserved {margin: 0; padding: 4px 1%}
+.sidebar .reserved {padding: 1px 2%}
+.justify {text-align:justify!important}
+.break {width: 100%; height: 0; visibility:hidden}
+.menuwrap .left, .sidebar.left {float:left}
+.menuwrap .right, .sidebar.right {float:right}
+.justify .left, .justify .lt, .skin_tbl, .sidebar, .navsub, .bb, .zz {text-align:left}
+.justify .right, .justify .rt, .yy {text-align:right}
+.aa, .ww, .xx, .title.bottom, .darkbar {text-align:center}
+
+/* liste */
+.list, .list, .big_list, .main_list, .side_list, .tabs, .tabs2, .pages, .pages2 {list-style-type:none; margin: 0; padding: 0}
+
+.list > *,
+.main_list > *,
+.side_list > * {margin-bottom: 5px; padding: 8px 10px; color:var(--text-2);
+ background:rgba(0, 0, 0, .18); border: 1px solid rgba(0, 0, 0, .25)}
+
+/* mtitle */
+.mtitle {position:relative; display:block; min-height: 31px; margin: 0 0 8px; padding: 7px 12px; overflow:hidden; text-align:right;
+ font:bold 15px var(--font-title); line-height: 18px; text-transform:lowercase; letter-spacing: 1px; color:var(--text)!important;
+ background:transparent!important; border: 0; border-bottom: 5px dotted var(--rust)}
+
+.mtitle a {color:var(--text)!important}
+.mtitle a:hover {color:var(--rust-3)!important; letter-spacing: 2px}
+.mtitle:after {content:""; display:inline-block; width: 70px; height: 1px; margin-left: 10px; vertical-align:middle;
+ background:linear-gradient(90deg, var(--green-3), var(--gold), transparent); opacity:.7}
+
+/* nav */
+.nav {list-style:none; margin: 0 auto 10px; padding: 8px 0 2px; text-align:left;
+ font:bold 8px var(--font-main); line-height: 12px; text-transform:uppercase; letter-spacing: 1px; color:var(--text)}
+
+.nav li {display:inline; margin: 0; padding: 0}
+.nav img {display:none!important}
+
+.nav a {display:inline-block; margin: 0 4px 5px 0; padding: 6px 10px;
+ color: #FFF!important; font:bold 8px var(--font-main); text-transform:uppercase; letter-spacing:.8px;
+ background:linear-gradient(to left, var(--green), var(--rust));
+ border: 2px solid var(--black-4); border-radius: 6px}
+
+.nav a:hover {color: #FFF!important; background:linear-gradient(to left, var(--rust), var(--green-2));
+ letter-spacing: 1px}
+
+.current_forum {font-weight:bold; font-size:.9em; color:var(--gold)!important}
+
+/* pagine */
+.pages {text-align:left; margin: 12px 0; font-size: 10px}
+.pages li {display:inline; margin: 0 .2em 0 0; padding: 0; vertical-align:middle}
+
+.pages li a,
+.pages .current {display:inline-block; padding: 4px 7px;
+ font:bold 9px var(--font-main); line-height: 11px; text-transform:uppercase; color: #FFF!important;
+ background:var(--black-4); border: 1px solid rgba(0, 0, 0, .35); border-radius: 5px}
+
+.pages li a:hover {background:var(--rust); color: #FFF!important}
+.pages .current {background:var(--gold-2); color: #FFF!important}
+.pages .current:before, .pages .current:after, .pages .lastpost:before, .pages .lastpost:after {content:none!important}
+
+.pages2 {display:inline; white-space:nowrap; font:bold 9px var(--font-main)}
+.pages2:before, .pages2:after {content:none!important}
+.pages2 li {display:inline; margin: 0 .15em; padding: 0}
+.pages2 a {display:inline-block; padding: 2px 5px; color: #FFF!important; background:var(--black-4); border-radius: 4px}
+.pages2 a:hover {background:var(--rust); color: #FFF!important}
+
+/* bottoni */
+.buttons, .mini_buttons {margin: 12px 0; text-align:right}
+.buttons a, .mini_buttons a, .button, a.button,
+input {display:inline-block; margin: 3px; padding: 7px 11px!important; white-space:nowrap; text-decoration:none!important;
+ font:bold 8px var(--font-main)!important; line-height: 11px!important; text-transform:uppercase; letter-spacing: 1px;
+ color: #FFF!important; background:var(--green)!important;
+ border: 1px solid var(--moss)!important; border-bottom: 4px solid var(--black-4)!important; border-radius: 8px!important;
+ box-shadow:none!important}
+
+.buttons a:hover, .mini_buttons a:hover, .button:hover, a.button:hover,
+input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover, button:hover {color: #FFF!important; background:var(--rust)!important; border-bottom-color:var(--rust-2)!important}
+
+/* input */
+input {max-width: 100%; color:var(--text)!important; background:var(--black-3)!important;
+ border: 1px solid var(--moss)!important; border-bottom: 4px solid var(--green)!important; border-radius: 7px!important;
+ box-shadow:none!important; outline:none!important}
+
+input {min-height: 31px; padding: 7px 9px!important; font: 11px var(--font-soft)!important}
+
+textarea {min-height: 150px; padding: 12px!important; font: 12px/1.7em var(--font-serif)!important; resize:vertical}
+
+input:focus, select:focus, textarea:focus {border-bottom-color:var(--rust)!important; background:var(--black-4)!important;
+ box-shadow: 0 0 0 1px rgba(169, 79, 47, .18)!important}
+
+input::placeholder, textarea::placeholder {color:var(--text-3)}
+input[type="checkbox"], input[type="radio"] {accent-color:var(--rust)}
+
+/* avatar globali */
+.avatar, .thumbs a {display:inline-block!important; position:relative; width: 100px!important; height: 100px!important; max-width: 100px!important; max-height: 100px!important;
+ overflow:hidden!important; aspect-ratio: 1/1; background:var(--black-4)!important;
+ border: 5px solid var(--black-3)!important; border-radius: 10px!important; opacity: 1!important; filter:none!important; mix-blend-mode:normal!important}
+
+.avatar img, .avatar a, .avatar a img, .avatar span, .avatar div, .avatar *,
+.thumbs a img, .thumbs a * {display:block!important; width: 100%!important; height: 100%!important; min-width: 100%!important; min-height: 100%!important;
+ max-width:none!important; max-height:none!important; object-fit:cover!important; object-position:top left!important;
+ border-radius: 6px!important; opacity: 1!important; mix-blend-mode:normal!important}
+
+.avatar[style], .thumbs a[style] {background-size:cover!important; background-position:top left!important; background-repeat:no-repeat!important}
+
+.thumbs a {width: 42px!important; height: 42px!important; max-width: 42px!important; max-height: 42px!important; margin: 4px!important; border-radius: 8px!important}
+
+/* desc e testi base */
+.desc, .description, .help, .hint {color:var(--text-2); font: 11px var(--font-serif); line-height: 1.5em}
+
+.help, .hint {display:block; margin-top: 5px; color:var(--text-3)}
+
+hr {height: 1px; margin: 18px 0; border: 0;
+ background:linear-gradient(90deg, transparent, var(--green-3), var(--rust), transparent)}
+
+small, .small {color:var(--text-3); font-size: 10px}
+
+/* quote/code base */
+.quote, .code, .quotemain, .codemain, blockquote, pre {color:var(--text-2); background:var(--black-4); border: 1px solid var(--moss); border-left: 5px solid var(--rust);
+ padding: 10px; font: 11px var(--font-serif); line-height: 1.5em}
+
+.quote_top b, .code_top b {font:bold 9px var(--font-main); text-transform:uppercase; letter-spacing: 1px; color:var(--gold)}
+
+/* popup */
+.popup {z-index: 9; display:none; width: 300px; border: 1px solid rgba(0, 0, 0, .35);
+ box-shadow: 0 0 8px rgba(0, 0, 0, .45); background:var(--black-3); color:var(--text-2)}
+
+.popup > div {font-size:.9em; text-align:left; background:var(--black-3)!important; color:var(--text-2)}
+.popup p {margin: 0; padding: 25px 0; text-align:center}
+
+/* footer */
+.footer, #footer, .copyright {margin: 15px auto; padding: 10px; color:var(--text-2)!important; background:transparent!important; text-align:center}
+
+.footer a, #footer a, .copyright a {color: #FFF!important}
+.footer a:hover, #footer a:hover, .copyright a:hover {color:var(--rust-3)!important}
+
+/* utility */
+.signature {width: 100%; max-height: 200px; overflow:auto}
+.details [src] {max-width: 100px}
+
+/* responsive */
+@media only screen and (max-width: 1220px) {.container {width:auto!important; max-width:none; margin: 12px}
+ .container, .tabs.top, .tabs.bottom {max-width:none}}
+
+@media only screen and (max-width: 760px) {body {font-size: 10px}
+ .container {margin: 8px; padding: 9px; border-radius: 12px}
+ .buttons, .mini_buttons {text-align:center}
+ .buttons a, .mini_buttons a, input {display:block; width: 100%; margin: 5px 0}
+ .mtitle {text-align:left; font-size: 13px}
+ .mtitle:after {display:none}
+ .avatar {width: 84px!important; height: 84px!important; max-width: 84px!important; max-height: 84px!important}}
+
+/* fine BLOCCO 001 */
+
+/*=========================================================
+ veridian — blocco 002
+ menuwrap full-width / nav / tabs / dropdown========================================================= */
+
+/* barra menu attaccata al top */
+.menuwrap {position:relative;
+ z-index: 9!important;
+ width: 100%!important;
+ max-width:none!important;
+ min-height: 44px;
+ margin: 0!important;
+ padding: 0 22px;
+ overflow:visible!important;
+ text-align:left;
+ color:var(--text-2);
+ background:
+ linear-gradient(90deg, rgba(169, 79, 47, .16), transparent 22%, rgba(93, 122, 78, .18) 70%, rgba(167, 133, 78, .12)),
+ linear-gradient(180deg, var(--black-3), var(--black-2));
+ border: 0;
+ border-bottom: 4px solid var(--black-4);
+ box-shadow: 0 8px 22px rgba(0, 0, 0, .38), inset 0 -1px 0 rgba(255, 255, 255, .045);
+ font-family:var(--font-main);
+ text-transform:uppercase}
+
+.menuwrap:before {content:"";
+ position:absolute;
+ left: 0;
+ right: 0;
+ bottom: -4px;
+ height: 4px;
+ pointer-events:none;
+ background:linear-gradient(90deg, var(--green), var(--rust), var(--gold), var(--green));
+ opacity:.75}
+
+.menuwrap:after {content:"";
+ display:block;
+ clear:both}
+
+.menuwrap,
+.menuwrap *,
+.menu,
+.menu ul,
+.menu li {overflow:visible!important;
+ box-sizing:border-box}
+
+/* container più vicino alla barra */
+.container {margin-top: 15px!important}
+
+/* reset interno */
+.menuwrap ul {list-style:none;
+ margin: 0;
+ padding: 0}
+
+.menuwrap li {position:relative;
+ display:inline-block;
+ vertical-align:top;
+ margin: 0;
+ padding: 0}
+
+.menuwrap a {display:block;
+ margin: 0;
+ padding: 0;
+ text-decoration:none;
+ border: 0;
+ direction:ltr}
+
+.menuwrap span {display:inline-block}
+
+/* niente avatar nel menu */
+.menuwrap .avatar,
+.menuwrap .avatar img,
+.menuwrap .avatar * {display:none!important}
+
+/* lati menu */
+.menuwrap .left {float:left;
+ display:block;
+ width:auto;
+ max-width: 75%;
+ margin: 0;
+ padding: 0;
+ text-align:left}
+
+.menuwrap .right {float:right;
+ display:block;
+ width:auto;
+ max-width: 24%;
+ margin: 0;
+ padding: 0;
+ text-align:right}
+
+.menuwrap .left:after,
+.menuwrap .right:after {content:"";
+ display:block;
+ clear:both}
+
+/* voci principali */
+.menuwrap .left > .menu,
+.menuwrap .left > li,
+.menuwrap .right > .menu,
+.menuwrap .right > li {display:inline-block;
+ vertical-align:top;
+ margin: 0;
+ padding: 0}
+
+.menuwrap .left > .menu > a,
+.menuwrap .left > li > a,
+.menuwrap .right > .menu > a,
+.menuwrap .right > li > a {position:relative;
+ display:block;
+ min-width: 38px;
+ height: 44px;
+ padding: 0 13px;
+ overflow:hidden;
+ text-align:center;
+ font:bold 8px var(--font-main)!important;
+ line-height: 44px!important;
+ letter-spacing: 1px;
+ text-transform:uppercase;
+ color:var(--text-2)!important;
+ background:transparent;
+ border-left: 1px solid rgba(255, 255, 255, .035);
+ transition:all .35s ease}
+
+.menuwrap .left > .menu:last-child > a,
+.menuwrap .left > li:last-child > a,
+.menuwrap .right > .menu:last-child > a,
+.menuwrap .right > li:last-child > a {border-right: 1px solid rgba(255, 255, 255, .035)}
+
+/* linguetta inferiore */
+.menuwrap .left > .menu > a:after,
+.menuwrap .left > li > a:after,
+.menuwrap .right > .menu > a:after,
+.menuwrap .right > li > a:after {content:"";
+ position:absolute;
+ left: 11px;
+ right: 11px;
+ bottom: 6px;
+ height: 3px;
+ background:var(--green-3);
+ border-radius: 10px;
+ opacity:.55;
+ transition:all .35s ease}
+
+.menuwrap .left > .menu:nth-child(2n) > a:after,
+.menuwrap .left > li:nth-child(2n) > a:after {background:var(--rust)}
+
+.menuwrap .left > .menu:nth-child(3n) > a:after,
+.menuwrap .left > li:nth-child(3n) > a:after {background:var(--gold)}
+
+.menuwrap .left > .menu:nth-child(4n) > a:after,
+.menuwrap .left > li:nth-child(4n) > a:after {background:var(--brown)}
+
+.menuwrap .right > .menu:nth-child(1) > a:after,
+.menuwrap .right > li:nth-child(1) > a:after {background:var(--gold)}
+
+.menuwrap .right > .menu:nth-child(2) > a:after,
+.menuwrap .right > li:nth-child(2) > a:after {background:var(--rust)}
+
+.menuwrap .right > .menu:nth-child(3) > a:after,
+.menuwrap .right > li:nth-child(3) > a:after {background:var(--green-3)}
+
+/* niente content finto */
+.menuwrap .left > .menu > a:before,
+.menuwrap .left > li > a:before {content:none!important;
+ display:none!important}
+
+/* hover menu */
+.menuwrap .left > .menu > a:hover,
+.menuwrap .left > li > a:hover,
+.menuwrap .right > .menu > a:hover,
+.menuwrap .right > li > a:hover,
+.menuwrap .menu:hover > a {color: #FFF!important;
+ background:
+ linear-gradient(180deg, rgba(169, 79, 47, .20), rgba(53, 74, 43, .18))}
+
+.menuwrap .left > .menu > a:hover:after,
+.menuwrap .left > li > a:hover:after,
+.menuwrap .right > .menu > a:hover:after,
+.menuwrap .right > li > a:hover:after,
+.menuwrap .menu:hover > a:after {left: 0;
+ right: 0;
+ bottom: 0;
+ height: 4px;
+ opacity: 1;
+ border-radius: 0;
+ background:linear-gradient(90deg, var(--rust), var(--gold), var(--green-3))}
+
+/* nick e testo utente */
+.menuwrap .nick,
+.menuwrap .nick a {font:inherit!important;
+ line-height:inherit!important;
+ letter-spacing:inherit!important;
+ color:inherit!important;
+ background:transparent!important;
+ border: 0!important}
+
+.menuwrap b {color:var(--gold-3)}
+
+.menuwrap em {display:inline-block;
+ min-width: 17px;
+ margin-left: 5px;
+ padding: 2px 6px!important;
+ vertical-align:middle;
+ font:bold 8px var(--font-main);
+ font-style:normal;
+ line-height: 10px;
+ text-align:center;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 6px!important}
+
+/* dropdown */
+.menu ul {display:block;
+ visibility:hidden;
+ opacity: 0;
+ position:absolute;
+ top: 44px;
+ left: 0;
+ z-index: 9!important;
+ width: 220px;
+ margin: 0!important;
+ padding: 7px;
+ text-align:left;
+ background:
+ radial-gradient(circle at 80% 0, rgba(169, 79, 47, .12), transparent 30%),
+ linear-gradient(180deg, var(--black-3), var(--black-2));
+ border: 1px solid var(--black);
+ border-top: 5px solid var(--rust);
+ border-bottom: 5px solid var(--green);
+ border-radius: 0 0 10px 10px;
+ box-shadow: 0 18px 36px rgba(0, 0, 0, .50), inset 0 0 0 1px rgba(255, 255, 255, .045);
+ transform:translatey(-6px);
+ transition:all .25s ease}
+
+.menuwrap li:hover > ul,
+.menuwrap .menu:hover > ul {visibility:visible;
+ opacity: 1;
+ transform:translatey(0)}
+
+.menu li {display:block!important;
+ width: 100%;
+ margin: 0;
+ padding: 0;
+ line-height: 1.4em;
+ text-shadow:none}
+
+.menu li strong {display:block;
+ margin: 0 0 5px;
+ padding: 8px 9px;
+ text-align:center;
+ font:bold 8px var(--font-main);
+ text-transform:uppercase;
+ letter-spacing: 2px;
+ color: #FFF;
+ background:linear-gradient(90deg, var(--green), var(--rust));
+ border-radius: 6px}
+
+.menu li a {display:block;
+ margin: 0 0 4px;
+ padding: 8px 9px!important;
+ text-align:left;
+ font:bold 8px var(--font-main)!important;
+ line-height: 12px!important;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-2)!important;
+ background:rgba(0, 0, 0, .18);
+ border: 1px solid rgba(0, 0, 0, .28);
+ border-left: 4px solid var(--green-3);
+ border-radius: 6px;
+ transition:all .25s ease}
+
+.menu li a:before {content:none!important}
+
+.menu li a:hover,
+.menu li:hover > a {color: #FFF!important;
+ background:rgba(169, 79, 47, .22);
+ border-left-color:var(--rust);
+ padding-left: 14px!important}
+
+/* submenu */
+.menu ul ul {position:absolute;
+ top: 0;
+ left:calc(100% + 8px);
+ width: 220px;
+ margin: 0!important;
+ border-radius: 10px;
+ transform:translatex(-6px)}
+
+.menu li:hover > ul ul,
+.menu li:hover ul ul {visibility:hidden;
+ opacity: 0}
+
+.menu li li:hover > ul {visibility:visible;
+ opacity: 1;
+ transform:translatex(0)}
+
+/* dropdown lato destro */
+.menuwrap .right .menu ul,
+.menuwrap .right li ul {left:auto;
+ right: 0}
+
+.menuwrap .right .menu ul ul,
+.menuwrap .right li ul ul {left:auto;
+ right:calc(100% + 8px)}
+
+/* form search/login */
+.menuwrap .search {display:inline-block}
+
+.menuwrap form {display:inline-block;
+ vertical-align:top;
+ margin: 0;
+ padding: 0;
+ line-height:normal}
+
+.menuwrap label,
+.menuwrap form a {display:inline-block;
+ margin: 0 4px 0 0;
+ padding: 0;
+ font:bold 8px var(--font-main);
+ line-height: 12px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)}
+
+.menuwrap input {display:inline-block;
+ width:auto;
+ max-width: 135px;
+ min-height: 28px;
+ margin: 8px 3px;
+ padding: 6px 8px!important;
+ font: 10px var(--font-soft)!important;
+ color:var(--text)!important;
+ background:rgba(0, 0, 0, .24)!important;
+ border: 1px solid var(--black-4)!important;
+ border-bottom: 3px solid var(--green)!important;
+ border-radius: 6px!important}
+
+.menuwrap input:focus {background:var(--black-4)!important;
+ border-bottom-color:var(--rust)!important}
+
+.menuwrap input[type="submit"] {max-width:none;
+ color: #FFF!important;
+ background:var(--rust)!important;
+ border: 1px solid var(--rust-2)!important;
+ border-bottom: 3px solid var(--rust-2)!important}
+
+.menuwrap input[type="submit"]:hover {background:var(--green)!important;
+ border-bottom-color:var(--green-2)!important}
+
+/* up */
+#m_up a {padding: 0 13px!important}
+
+#c_up {position:absolute;
+ right: 10px;
+ bottom: 10px;
+ opacity:.55}
+
+#f_up {display:none;
+ position:fixed;
+ bottom: 20px;
+ right: 1%;
+ z-index: 9!important;
+ opacity:.9}
+
+.p_up:hover,
+#c_up:hover,
+#f_up:hover {opacity: 1;
+ text-decoration:none;
+ border: 0}
+
+.reserved {z-index: 9!important;
+ width: 100%;
+ position:fixed!important;
+ top: 0;
+ left: 0}
+
+.reserved {visibility:hidden}
+
+.anchor {position:relative}
+
+.anchor * {position:absolute;
+ top: -3em}
+
+/* tabs */
+.tabs.top,
+.tabs.bottom {position:relative;
+ width:auto;
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 0;
+ text-align:right}
+
+.tabs.top {margin-top: 0}
+
+.tabs.bottom {margin-top: 12px;
+ margin-bottom: 0}
+
+.tabs li {display:inline-block;
+ vertical-align:bottom;
+ margin: 0 0 5px 5px;
+ padding: 0;
+ white-space:nowrap}
+
+.tabs a {display:block;
+ margin: 0;
+ padding: 7px 11px;
+ font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--green);
+ border: 1px solid var(--moss);
+ border-bottom: 4px solid var(--black-4);
+ border-radius: 8px}
+
+.tabs a:hover,
+.tabs .current a {color: #FFF!important;
+ background:var(--rust);
+ border-bottom-color:var(--rust-2)}
+
+/* tabs2 */
+.tabs2 {margin: 0 0 10px;
+ padding: 5px;
+ text-align:left;
+ background:var(--black-3);
+ border: 1px solid var(--moss);
+ border-radius: 10px}
+
+.tabs2 div,
+.tabs2 a {display:inline-block;
+ height:auto;
+ margin: 0 3px 3px 0;
+ padding: 7px 10px;
+ cursor:pointer;
+ font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--green);
+ border-radius: 7px}
+
+.tabs2 div:hover,
+.tabs2 a:hover,
+.tabs2 .current,
+.tabs2 .current a {color: #FFF!important;
+ background:var(--rust)}
+
+/* nav ritocco */
+.nav {margin: 0 auto 10px!important;
+ padding: 8px 0 2px!important}
+
+.nav li {display:inline;
+ margin: 0;
+ padding: 0}
+
+.nav a {display:inline-block}
+
+/* pagine ritocco */
+.pages {margin: 12px 0;
+ text-align:left}
+
+/* mobile */
+@media only screen and (max-width: 900px) {.menuwrap {padding: 0 8px;
+ text-align:center}
+
+ .menuwrap .left,
+ .menuwrap .right {float:none;
+ display:block;
+ width: 100%;
+ max-width: 100%;
+ text-align:center}
+
+ .menuwrap .right {border-top: 1px solid rgba(255, 255, 255, .05)}
+
+ .menu ul,
+ .menu ul ul,
+ .menuwrap .right .menu ul,
+ .menuwrap .right li ul,
+ .menuwrap .right .menu ul ul,
+ .menuwrap .right li ul ul {top: 44px;
+ left: 0;
+ right:auto;
+ width: 220px;
+ transform:none}
+
+ .tabs.top,
+ .tabs.bottom {margin: 0 12px;
+ max-width:none;
+ text-align:center}}
+
+@media only screen and (max-width: 620px) {.menuwrap .left > .menu > a,
+ .menuwrap .left > li > a,
+ .menuwrap .right > .menu > a,
+ .menuwrap .right > li > a {min-width: 34px;
+ height: 39px;
+ padding: 0 8px;
+ line-height: 39px!important}
+
+ .menu ul,
+ .menuwrap .right .menu ul,
+ .menuwrap .right li ul {top: 39px}
+
+ .menuwrap input {display:block;
+ width: 100%;
+ max-width: 100%;
+ margin: 5px 0}
+
+ .tabs li {display:block;
+ margin: 0 0 5px}}
+
+/* fine BLOCCO 002 */
+
+/*=========================================================
+ veridian — blocco 003
+ homepage / board / sezioni speciali / old fantasy layout========================================================= */
+
+/* BOARD BASE */
+.board {position:relative;
+ margin: 0 auto 18px;
+ padding: 0;
+ background:transparent}
+
+.board .skin_tbl,
+.board .mainbg {width: 100%;
+ background:transparent;
+ border: 0}
+
+.board .mback {position:relative;
+ margin: 0 0 14px;
+ padding: 0;
+ overflow:visible;
+ background:transparent;
+ border: 0}
+
+/* nasconde title top base */
+.board .mainbg .title.top,
+.board .title.top {display:none!important}
+
+/* titolo categoria */
+.board .mtitle {position:relative;
+ display:block;
+ min-height: 36px;
+ margin: 0 0 8px;
+ padding: 8px 14px 12px;
+ overflow:hidden;
+ text-align:right;
+ font:bold 19px var(--font-title);
+ line-height: 20px;
+ text-transform:lowercase;
+ letter-spacing: 1px;
+ color:var(--text)!important;
+ background:transparent!important;
+ border: 0;
+ border-bottom: 5px dotted var(--rust)}
+
+.board .mtitle a {color:var(--text)!important}
+
+.board .mtitle a:hover {color:var(--rust-3)!important;
+ letter-spacing: 2px}
+
+.board .mtitle:before {content:"";
+ position:absolute;
+ left: 0;
+ bottom: 8px;
+ width: 42%;
+ height: 1px;
+ background:linear-gradient(90deg, transparent, var(--green-3), var(--gold), transparent);
+ opacity:.5}
+
+.board .mtitle:after {content:"veridian";
+ display:inline-block;
+ margin-left: 10px;
+ padding: 4px 8px;
+ vertical-align:middle;
+ font:bold 7px var(--font-main);
+ line-height: 8px;
+ text-transform:uppercase;
+ letter-spacing: 2px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 20px 5px / 5px 20px}
+
+/* lista sezioni */
+.board .big_list {display:block!important;
+ width: 100%!important;
+ margin: 0;
+ padding: 0;
+ list-style:none;
+ text-align:left}
+
+/* riga sezione normale */
+.board .big_list > *,
+.board .big_list li {position:relative;
+ display:block!important;
+ width: 100%!important;
+ min-height: 88px;
+ margin: 0 0 8px;
+ padding: 0;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 95% 20%, rgba(169, 79, 47, .10), transparent 22%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 8px solid var(--green-2);
+ border-radius: 12px;
+ box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .035), 0 7px 18px rgba(0, 0, 0, .22);
+ transition:all .45s ease}
+
+.board .big_list > *:hover,
+.board .big_list li:hover {border-left-color:var(--rust);
+ background:
+ radial-gradient(circle at 92% 18%, rgba(169, 79, 47, .18), transparent 24%),
+ linear-gradient(180deg, var(--black-4), var(--moss));
+ transform:translatex(2px)}
+
+/* iconcina */
+.board .aa {display:inline-block!important;
+ vertical-align:middle;
+ width: 58px!important;
+ min-height: 88px;
+ margin: 0;
+ padding: 0!important;
+ text-align:center;
+ background:rgba(0, 0, 0, .16);
+ border-right: 1px solid rgba(0, 0, 0, .28)}
+
+.board .aa img {display:none!important}
+
+.board .aa:before {content:"";
+ display:block;
+ width: 20px;
+ height: 20px;
+ margin: 33px auto 0;
+ background:var(--green-3);
+ border: 4px solid var(--black-4);
+ border-radius: 100%;
+ box-shadow: 0 0 0 1px var(--green-4), 0 0 14px rgba(93, 122, 78, .20);
+ transition:all .8s ease}
+
+.board .big_list > *:hover .aa:before,
+.board .big_list li:hover .aa:before {background:var(--rust);
+ border-color:var(--red-2);
+ box-shadow: 0 0 0 1px var(--rust-3), 0 0 18px rgba(169, 79, 47, .25);
+ transform:rotate(360deg)}
+
+/* contenuto sezione */
+.board .bb {display:inline-block!important;
+ vertical-align:middle;
+ width: 48%!important;
+ min-height: 88px;
+ margin: 0;
+ padding: 13px 14px!important;
+ text-align:left}
+
+.board .web {display:block;
+ margin: 0 0 6px;
+ padding: 0}
+
+.board .web,
+.board .web a {font:bold 23px var(--font-title);
+ line-height: 22px;
+ text-transform:lowercase;
+ letter-spacing:-.4px;
+ color:var(--text)!important}
+
+.board .web a:hover,
+.board .big_list > *:hover .web a,
+.board .big_list li:hover .web a {color:var(--rust-3)!important;
+ letter-spacing:.5px}
+
+/* descrizione sezione */
+.board .desc,
+.board .bb .desc,
+.board .bb .descrizione,
+.board .bb div:not(.web):not(.subs):not(.mods) {display:block;
+ height: 38px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ margin: 0;
+ padding: 7px 9px;
+ font: 11px var(--font-serif);
+ line-height: 15px;
+ color:var(--text);
+ text-align:justify;
+ letter-spacing:.4px;
+ background:var(--green);
+ border: 1px solid var(--moss);
+ border-left: 5px dotted var(--rust);
+ border-radius: 7px}
+
+/* desc scrollbar */
+.board .desc::-webkit-scrollbar,
+.board .bb .desc::-webkit-scrollbar,
+.board .bb .descrizione::-webkit-scrollbar,
+.board .bb div:not(.web):not(.subs):not(.mods)::-webkit-scrollbar {width: 5px}
+
+.board .desc::-webkit-scrollbar-thumb,
+.board .bb .desc::-webkit-scrollbar-thumb,
+.board .bb .descrizione::-webkit-scrollbar-thumb,
+.board .bb div:not(.web):not(.subs):not(.mods)::-webkit-scrollbar-thumb {background:var(--rust)!important;
+ border: 1px solid var(--rust-2)!important}
+
+/* subforum */
+.board .subs,
+.board .mods {display:block;
+ max-height: 21px;
+ margin: 6px 0 0;
+ overflow:hidden;
+ text-align:left}
+
+.board .subs a,
+.board .mods a {display:inline-block;
+ margin: 0 3px 3px 0;
+ padding: 3px 7px;
+ font:bold 7px var(--font-main);
+ line-height: 9px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--rust);
+ border-radius: 20px 4px / 4px 20px}
+
+.board .subs a:hover,
+.board .mods a:hover {background:var(--black-4);
+ color:var(--gold-3)!important}
+
+/* stats topic/post */
+.board .yy {display:inline-block!important;
+ vertical-align:middle;
+ width: 16%!important;
+ min-height: 88px;
+ margin: 0;
+ padding: 13px 5px!important;
+ text-align:center;
+ color:var(--text); display:none!important}
+
+.board .yy > div {display:inline-block;
+ width: 48%;
+ margin: 0;
+ text-align:center}
+
+.board .yy span,
+.board .yy strong,
+.board .yy b,
+.board .yy em {display:block;
+ margin: 0 auto 3px;
+ padding: 0!important;
+ font:bold 17px var(--font-title)!important;
+ line-height: 18px!important;
+ color:var(--gold-3)!important;
+ background:transparent!important}
+
+.board .yy small {display:block;
+ font:bold 7px var(--font-main);
+ line-height: 9px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)}
+
+/* last post */
+.board .zz {display:inline-block!important;
+ vertical-align:middle;
+ width: 24%!important;
+ min-height: 60px;
+ margin: 13px 8px 13px 0;
+ padding: 9px 11px!important;
+ overflow:hidden;
+ text-align:left;
+ background:rgba(0, 0, 0, .20);
+ border: 1px solid rgba(0, 0, 0, .34);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 9px}
+
+.board .zz,
+.board .zz div,
+.board .zz span {font:bold 8px var(--font-main);
+ line-height: 13px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)}
+
+.board .zz a {color: #FFF!important}
+
+.board .zz a:hover {color:var(--rust-3)!important}
+
+.board .where,
+.board .who,
+.board .when {display:block;
+ margin: 0 0 3px;
+ padding: 0}
+
+.board .where span,
+.board .who span {color:var(--gold)}
+
+/* stati */
+.board .new,
+.board .newposts,
+.board .unread {border-left-color:var(--rust)!important}
+
+.board .new .aa:before,
+.board .newposts .aa:before,
+.board .unread .aa:before {background:var(--rust);
+ border-color:var(--red-2)}
+
+.board .new .zz,
+.board .newposts .zz,
+.board .unread .zz {border-bottom-color:var(--rust)}
+
+.board .off,
+.board .closed,
+.board .locked,
+.board .archived {opacity:.72;
+ filter:saturate(.70)}
+
+.board .off .aa:before,
+.board .closed .aa:before,
+.board .locked .aa:before,
+.board .archived .aa:before {background:var(--black-4);
+ border-color:var(--black-2);
+ box-shadow:none}
+
+.board .off .zz,
+.board .closed .zz,
+.board .locked .zz,
+.board .archived .zz {border-bottom-color:var(--black-4)}
+
+/* variazione righe */
+.board .big_list > *:nth-child(2n),
+.board .big_list li:nth-child(2n) {border-left-color:var(--gold-2)}
+
+.board .big_list > *:nth-child(3n),
+.board .big_list li:nth-child(3n) {border-left-color:var(--rust-2)}
+
+.board .big_list > *:nth-child(4n),
+.board .big_list li:nth-child(4n) {border-left-color:var(--brown)}
+
+/*=========================================================
+ homepage custom: blocco grande tipo manifesto
+ sostituisci #c00000000 con id categoria reale========================================================= */
+
+#c00000000 .mback,
+#c00000000 .mtitle {display:none!important}
+
+#c00000000 {display:inline-block!important;
+ width: 638px!important;
+ height: 230px!important;
+ vertical-align:top;
+ float:right;
+ margin: 0 0 10px 10px!important;
+ padding: 0!important;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 85% 20%, rgba(169, 79, 47, .18), transparent 28%),
+ linear-gradient(180deg, var(--moss-2), var(--green));
+ border: 2px solid var(--black-4);
+ border-radius: 14px}
+
+#c00000000 .aa,
+#c00000000 .yy,
+#c00000000 .zz,
+#c00000000 .web {display:none!important}
+
+#c00000000 .big_list,
+#c00000000 .big_list li {margin: 0!important;
+ padding: 0!important;
+ background:transparent!important;
+ border: 0!important;
+ box-shadow:none!important;
+ border-radius: 0!important;
+ min-height: 0!important}
+
+#c00000000 .bb {width: 99%!important;
+ height: 220px!important;
+ padding: 15px 18px!important;
+ border-left: 5px dotted var(--rust)}
+
+#c00000000 .desc,
+#c00000000 .bb .desc,
+#c00000000 .bb div:not(.web):not(.subs):not(.mods) {width: 100%;
+ height: 190px;
+ overflow:auto;
+ padding: 0 12px 0 0;
+ color:var(--text);
+ background:transparent!important;
+ border: 0!important;
+ border-radius: 0!important;
+ font: 11px var(--font-serif);
+ line-height: 1.55em;
+ letter-spacing:.6px}
+
+/*=========================================================
+ homepage custom: blocco bacheca ruggine
+ sostituisci #c00000001 con id categoria reale========================================================= */
+
+#c00000001 .mback,
+#c00000001 .mtitle {display:none!important}
+
+#c00000001 {display:inline-block!important;
+ width: 408px!important;
+ height: 284px!important;
+ vertical-align:top;
+ float:left;
+ margin: 0 10px 10px 0!important;
+ padding: 0!important;
+ overflow:hidden;
+ background:var(--rust);
+ border: 2px solid var(--rust-2);
+ border-radius: 14px}
+
+#c00000001 .aa,
+#c00000001 .yy,
+#c00000001 .zz,
+#c00000001 .web {display:none!important}
+
+#c00000001 .big_list,
+#c00000001 .big_list li {margin: 0!important;
+ padding: 0!important;
+ background:transparent!important;
+ border: 0!important;
+ box-shadow:none!important;
+ border-radius: 0!important;
+ min-height: 0!important}
+
+#c00000001 .bb {width: 99%!important;
+ height: 274px!important;
+ padding: 15px 18px!important;
+ border-left: 5px dotted var(--red-2)}
+
+#c00000001 .desc,
+#c00000001 .bb .desc,
+#c00000001 .bb div:not(.web):not(.subs):not(.mods) {width: 100%;
+ height: 245px;
+ overflow:auto;
+ padding: 0 12px 0 0;
+ color: #FFF;
+ background:transparent!important;
+ border: 0!important;
+ border-radius: 0!important;
+ font: 11px var(--font-serif);
+ line-height: 1.55em;
+ letter-spacing:.6px}
+
+/*=========================================================
+ homepage custom: box piccolo immagine/ispirazione
+ sostituisci #c00000002 con id categoria reale========================================================= */
+
+#c00000002 .mback,
+#c00000002 .mtitle {display:none!important}
+
+#c00000002 {display:inline-block!important;
+ width: 266px!important;
+ height: 284px!important;
+ vertical-align:top;
+ margin: 0 0 10px 0!important;
+ padding: 0!important;
+ overflow:hidden;
+ background:
+ linear-gradient(rgba(8, 10, 7, .35), rgba(8, 10, 7, .74)),
+ radial-gradient(circle at center, rgba(93, 122, 78, .24), transparent 58%),
+ var(--black-4);
+ background-size:cover;
+ background-position:center;
+ border: 0!important;
+ border-radius: 14px;
+ filter:saturate(.8)}
+
+#c00000002 .aa,
+#c00000002 .yy {display:none!important}
+
+#c00000002 .big_list,
+#c00000002 .big_list li {background:transparent!important;
+ border: 0!important;
+ box-shadow:none!important;
+ border-radius: 0!important}
+
+#c00000002 .bb {width: 95%!important;
+ padding: 14px!important;
+ border: 0!important}
+
+#c00000002 .web,
+#c00000002 .web a {color: #FFF!important;
+ font:bold 25px var(--font-title);
+ line-height: 23px;
+ text-align:center}
+
+#c00000002 .desc,
+#c00000002 .bb .desc,
+#c00000002 .bb div:not(.web):not(.subs):not(.mods) {height: 162px;
+ overflow:auto;
+ margin-top: 8px;
+ color: #FFF;
+ background:rgba(0, 0, 0, .34)!important;
+ border: 0!important;
+ border-left: 4px solid var(--rust)!important}
+
+#c00000002 .zz {display:block!important;
+ width: 95%!important;
+ margin: 0 auto 10px;
+ background:rgba(0, 0, 0, .45);
+ border-bottom-color:var(--rust)}
+
+/*=========================================================
+ sezione di gioco grande con titolo enorme
+ sostituisci #f00000000 / #f00000001========================================================= */
+
+#f00000000,
+#f00000001 {min-height: 130px!important;
+ margin-bottom: 8px!important;
+ background:
+ linear-gradient(rgba(8, 10, 7, .34), rgba(8, 10, 7, .60)),
+ radial-gradient(circle at 85% 35%, rgba(169, 79, 47, .20), transparent 30%),
+ linear-gradient(90deg, var(--black-3), var(--green))!important;
+ border: 0!important;
+ border-radius: 14px!important;
+ filter:saturate(.86)}
+
+#f00000000 .aa,
+#f00000001 .aa,
+#f00000000 .yy,
+#f00000001 .yy,
+#f00000000 .zz,
+#f00000001 .zz {display:none!important}
+
+#f00000000 .bb,
+#f00000001 .bb {width: 95%!important;
+ min-height: 130px;
+ padding: 28px 24px!important;
+ border: 0!important}
+
+#f00000000 .web,
+#f00000000 .web a,
+#f00000001 .web,
+#f00000001 .web a {display:block;
+ font:bold 50px var(--font-title);
+ line-height: 45px;
+ text-transform:lowercase;
+ letter-spacing: -2px;
+ color: #FFF!important;
+ text-shadow: 0 3px 10px rgba(0, 0, 0, .45)}
+
+#f00000000 .web a:hover,
+#f00000001 .web a:hover {color:var(--rust-3)!important;
+ letter-spacing: -1px}
+
+#f00000000 .desc,
+#f00000001 .desc,
+#f00000000 .bb .desc,
+#f00000001 .bb .desc,
+#f00000000 .bb div:not(.web):not(.subs):not(.mods),
+#f00000001 .bb div:not(.web):not(.subs):not(.mods) {display:block;
+ width: 55%;
+ height: 40px;
+ margin-top: 8px;
+ padding: 7px 10px;
+ color: #FFF;
+ background:rgba(0, 0, 0, .38)!important;
+ border: 0!important;
+ border-left: 5px dotted var(--rust)!important;
+ border-radius: 8px}
+
+/*=========================================================
+ sezioni piccole a griglia
+ sostituisci #c00000003 con id categoria reale========================================================= */
+
+#c00000003 .mback,
+#c00000003 .mtitle {display:none!important}
+
+#c00000003 {display:inline-block!important;
+ width: 470px!important;
+ vertical-align:top;
+ margin: 0 0 10px 10px!important;
+ padding: 0!important;
+ background:var(--moss-2);
+ border: 2px solid var(--black-4);
+ border-radius: 14px}
+
+#c00000003 .aa,
+#c00000003 .yy,
+#c00000003 .zz {display:none!important}
+
+#c00000003 .big_list {padding: 8px!important;
+ text-align:center}
+
+#c00000003 .big_list li {display:inline-block!important;
+ width: 205px!important;
+ min-height: 72px!important;
+ margin: 5px!important;
+ vertical-align:top;
+ border: 1px solid var(--black-4);
+ border-left: 5px solid var(--green-3);
+ border-radius: 10px}
+
+#c00000003 .bb {width: 95%!important;
+ min-height: 60px!important;
+ padding: 10px!important;
+ text-align:center!important}
+
+#c00000003 .web,
+#c00000003 .web a {display:block;
+ text-align:center;
+ font:bold 16px var(--font-title);
+ line-height: 16px;
+ color: #FFF!important}
+
+#c00000003 .desc,
+#c00000003 .bb .desc,
+#c00000003 .bb div:not(.web):not(.subs):not(.mods) {display:none!important}
+
+/*=========================================================
+ stats / ONLINE========================================================= */
+
+.stats,
+.side_stats,
+.side_online {margin: 14px 0;
+ padding: 12px;
+ color:var(--text-2);
+ background:linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 12px}
+
+.stats .aa {width: 6%!important}
+
+.stats .zz {width: 90%!important;
+ text-align:left}
+
+.users,
+.groups,
+.lastreg,
+.birthday {list-style:none;
+ margin: 6px 0 2px;
+ padding: 0}
+
+.users li {display:inline;
+ margin: 0 3px 0 0;
+ padding: 0}
+
+.groups {margin-top: 12px}
+
+.groups dd {display:inline-block;
+ margin: 0 4px 4px 0;
+ padding: 4px 8px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--green);
+ border-radius: 7px}
+
+.groups dd:before,
+.groups dd:after {content:none!important}
+
+/* responsive */
+@media only screen and (max-width: 1220px) {#c00000000,
+ #c00000001,
+ #c00000002,
+ #c00000003 {float:none!important;
+ display:block!important;
+ width: 100%!important;
+ height:auto!important;
+ margin: 0 0 10px!important}
+
+ #c00000000 .bb,
+ #c00000001 .bb,
+ #c00000002 .bb,
+ #c00000003 .bb {width: 100%!important;
+ height:auto!important}
+
+ #c00000000 .desc,
+ #c00000001 .desc,
+ #c00000002 .desc {height: 150px!important}}
+
+@media only screen and (max-width: 760px) {.board .big_list > *,
+ .board .big_list li {min-height:auto;
+ transform:none!important}
+
+ .board .aa,
+ .board .yy {display:none!important}
+
+ .board .bb,
+ .board .zz {display:block!important;
+ width:auto!important;
+ min-height:auto}
+
+ .board .bb {padding: 12px!important}
+
+ .board .zz {margin: 0;
+ padding: 9px 12px!important;
+ border-radius: 0 0 10px 10px}
+
+ .board .web,
+ .board .web a {font-size: 20px;
+ line-height: 20px}
+
+ #f00000000 .web,
+ #f00000000 .web a,
+ #f00000001 .web,
+ #f00000001 .web a {font-size: 34px;
+ line-height: 32px}
+
+ #f00000000 .desc,
+ #f00000001 .desc,
+ #f00000000 .bb .desc,
+ #f00000001 .bb .desc,
+ #f00000000 .bb div:not(.web):not(.subs):not(.mods),
+ #f00000001 .bb div:not(.web):not(.subs):not(.mods) {width: 100%}
+
+ #c00000003 .big_list li {width: 100%!important;
+ margin: 0 0 6px!important}}
+
+/* fine BLOCCO 003 */
+
+/*=========================================================
+ veridian — blocco 004
+ forum interno / lista topic / annunci / topic rows========================================================= */
+
+/* FORUM BASE */
+.forum {position:relative;
+ margin: 0 auto 18px;
+ padding: 0;
+ background:transparent}
+
+.forum .skin_tbl,
+.forum .mainbg {width: 100%;
+ background:transparent;
+ border: 0}
+
+.forum .mback {position:relative;
+ margin: 0 0 14px;
+ padding: 0;
+ overflow:visible;
+ background:transparent;
+ border: 0}
+
+/* nasconde title top base */
+.forum .mainbg .title.top,
+.forum .title.top {display:none!important}
+
+/* titolo forum */
+.forum .mtitle {position:relative;
+ display:block;
+ min-height: 36px;
+ margin: 0 0 8px;
+ padding: 8px 14px 12px;
+ overflow:hidden;
+ text-align:right;
+ font:bold 19px var(--font-title);
+ line-height: 20px;
+ text-transform:lowercase;
+ letter-spacing: 1px;
+ color:var(--text)!important;
+ background:transparent!important;
+ border: 0;
+ border-bottom: 5px dotted var(--green-3)}
+
+.forum .mtitle a {color:var(--text)!important}
+
+.forum .mtitle a:hover {color:var(--rust-3)!important;
+ letter-spacing: 2px}
+
+.forum .mtitle:before {content:"";
+ position:absolute;
+ left: 0;
+ bottom: 8px;
+ width: 42%;
+ height: 1px;
+ background:linear-gradient(90deg, transparent, var(--green-3), var(--gold), transparent);
+ opacity:.5}
+
+.forum .mtitle:after {content:"archives";
+ display:inline-block;
+ margin-left: 10px;
+ padding: 4px 8px;
+ vertical-align:middle;
+ font:bold 7px var(--font-main);
+ line-height: 8px;
+ text-transform:uppercase;
+ letter-spacing: 2px;
+ color: #FFF;
+ background:var(--green);
+ border-radius: 20px 5px / 5px 20px}
+
+/* lista topic */
+.forum .big_list {display:block!important;
+ width: 100%!important;
+ margin: 0;
+ padding: 0;
+ list-style:none;
+ text-align:left}
+
+/* riga topic */
+.forum .big_list > *,
+.forum .big_list li {position:relative;
+ display:block!important;
+ width: 100%!important;
+ min-height: 72px;
+ margin: 0 0 7px;
+ padding: 0;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 96% 10%, rgba(169, 79, 47, .08), transparent 22%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 7px solid var(--green-2);
+ border-radius: 11px;
+ box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .032), 0 6px 16px rgba(0, 0, 0, .20);
+ transition:all .4s ease}
+
+.forum .big_list > *:hover,
+.forum .big_list li:hover {border-left-color:var(--rust);
+ background:
+ radial-gradient(circle at 94% 16%, rgba(169, 79, 47, .15), transparent 24%),
+ linear-gradient(180deg, var(--black-4), var(--moss));
+ transform:translatex(2px)}
+
+/* icona topic */
+.forum .aa {display:inline-block!important;
+ vertical-align:middle;
+ width: 48px!important;
+ min-height: 72px;
+ margin: 0;
+ padding: 0!important;
+ text-align:center;
+ background:rgba(0, 0, 0, .16);
+ border-right: 1px solid rgba(0, 0, 0, .28)}
+
+.forum .aa img {display:none!important}
+
+.forum .aa:before {content:"";
+ display:block;
+ width: 16px;
+ height: 16px;
+ margin: 27px auto 0;
+ background:var(--green-3);
+ border: 4px solid var(--black-4);
+ border-radius: 100%;
+ box-shadow: 0 0 0 1px var(--green-4), 0 0 12px rgba(93, 122, 78, .17);
+ transition:all .8s ease}
+
+.forum .big_list > *:hover .aa:before,
+.forum .big_list li:hover .aa:before {background:var(--rust);
+ border-color:var(--red-2);
+ box-shadow: 0 0 0 1px var(--rust-3), 0 0 16px rgba(169, 79, 47, .22);
+ transform:rotate(360deg)}
+
+/* titolo topic */
+.forum .bb {display:inline-block!important;
+ vertical-align:middle;
+ width: 44%!important;
+ min-height: 72px;
+ margin: 0;
+ padding: 11px 13px!important;
+ text-align:left}
+
+.forum .web,
+.forum .topic_title {display:block;
+ margin: 0 0 5px;
+ padding: 0}
+
+.forum .web,
+.forum .web a,
+.forum .topic_title,
+.forum .topic_title a {font:bold 19px var(--font-title);
+ line-height: 19px;
+ text-transform:lowercase;
+ letter-spacing:-.2px;
+ color:var(--text)!important}
+
+.forum .web a:hover,
+.forum .topic_title a:hover,
+.forum .big_list > *:hover .web a,
+.forum .big_list li:hover .web a {color:var(--rust-3)!important;
+ letter-spacing:.4px}
+
+/* descrizione topic */
+.forum .desc,
+.forum .bb .desc,
+.forum .bb .description,
+.forum .bb div:not(.web):not(.topic_title):not(.subs):not(.mods) {display:block;
+ height: 28px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ margin: 0;
+ padding: 5px 8px;
+ font: 10px var(--font-serif);
+ line-height: 13px;
+ color:var(--text);
+ text-align:justify;
+ letter-spacing:.35px;
+ background:var(--green);
+ border: 1px solid var(--moss);
+ border-left: 4px dotted var(--rust);
+ border-radius: 7px}
+
+.forum .desc::-webkit-scrollbar,
+.forum .bb .desc::-webkit-scrollbar,
+.forum .bb .description::-webkit-scrollbar,
+.forum .bb div:not(.web):not(.topic_title):not(.subs):not(.mods)::-webkit-scrollbar {width: 5px}
+
+.forum .desc::-webkit-scrollbar-thumb,
+.forum .bb .desc::-webkit-scrollbar-thumb,
+.forum .bb .description::-webkit-scrollbar-thumb,
+.forum .bb div:not(.web):not(.topic_title):not(.subs):not(.mods)::-webkit-scrollbar-thumb {background:var(--rust)!important;
+ border: 1px solid var(--rust-2)!important}
+
+/* autore / replies / views */
+.forum .xx,
+.forum .yy {display:inline-block!important;
+ vertical-align:middle;
+ width: 10%!important;
+ min-height: 72px;
+ margin: 0;
+ padding: 13px 5px!important;
+ text-align:center;
+ color:var(--text-3);
+ background:rgba(0, 0, 0, .10);
+ border-left: 1px solid rgba(0, 0, 0, .22)}
+
+.forum .xx,
+.forum .xx a,
+.forum .yy,
+.forum .yy a {font:bold 8px var(--font-main);
+ line-height: 12px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)!important}
+
+.forum .xx a:hover,
+.forum .yy a:hover {color:var(--rust-3)!important}
+
+.forum .xx span,
+.forum .xx strong,
+.forum .xx b,
+.forum .xx em,
+.forum .yy span,
+.forum .yy strong,
+.forum .yy b,
+.forum .yy em {display:block;
+ margin: 0 auto 2px;
+ padding: 0!important;
+ font:bold 16px var(--font-title)!important;
+ line-height: 16px!important;
+ color:var(--gold-3)!important;
+ background:transparent!important}
+
+/* last post */
+.forum .zz {display:inline-block!important;
+ vertical-align:middle;
+ position:relative;
+ width: 24%!important;
+ min-height: 52px;
+ margin: 10px 8px 10px 0;
+ padding: 8px 11px!important;
+ overflow:hidden;
+ text-align:left;
+ background:rgba(0, 0, 0, .20);
+ border: 1px solid rgba(0, 0, 0, .34);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 9px}
+
+.forum .zz,
+.forum .zz div,
+.forum .zz span {font:bold 8px var(--font-main);
+ line-height: 13px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)}
+
+.forum .zz a {color: #FFF!important}
+
+.forum .zz a:hover {color:var(--rust-3)!important}
+
+.forum .where,
+.forum .who,
+.forum .when {display:block;
+ margin: 0 0 3px;
+ padding: 0}
+
+.forum .where span,
+.forum .who span {color:var(--gold)}
+
+/* checkbox moderazione */
+.forum .zz input {position:absolute;
+ right: 8px;
+ top: 8px;
+ margin: 0}
+
+/* title bottom */
+.forum .title.bottom {margin: 8px 0 0;
+ padding: 8px 10px;
+ text-align:right;
+ background:var(--black-3);
+ border: 1px solid var(--moss-2);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 10px}
+
+.forum .title.bottom,
+.forum .title.bottom a {font:bold 8px var(--font-main);
+ line-height: 12px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-2)!important}
+
+.forum .title.bottom a:hover {color:var(--rust-3)!important}
+
+/* annunci / importanti / sticky */
+.forum .ann,
+.forum .announce,
+.forum .announcement,
+.forum .important,
+.forum .pinned,
+.forum .sticky,
+.forum .poll {border-left-color:var(--gold)!important;
+ background:
+ radial-gradient(circle at 96% 10%, rgba(192, 160, 104, .14), transparent 24%),
+ linear-gradient(180deg, var(--black-3), var(--moss))!important}
+
+.forum .ann .aa:before,
+.forum .announce .aa:before,
+.forum .announcement .aa:before,
+.forum .important .aa:before,
+.forum .pinned .aa:before,
+.forum .sticky .aa:before,
+.forum .poll .aa:before {background:var(--gold);
+ border-color:var(--gold-2);
+ box-shadow: 0 0 0 1px var(--gold-3), 0 0 18px rgba(192, 160, 104, .22)}
+
+.forum .ann .zz,
+.forum .announce .zz,
+.forum .announcement .zz,
+.forum .important .zz,
+.forum .pinned .zz,
+.forum .sticky .zz,
+.forum .poll .zz {border-bottom-color:var(--gold)}
+
+/* nuovi messaggi */
+.forum .new,
+.forum .newposts,
+.forum .unread {border-left-color:var(--rust)!important}
+
+.forum .new .aa:before,
+.forum .newposts .aa:before,
+.forum .unread .aa:before {background:var(--rust);
+ border-color:var(--red-2)}
+
+.forum .new .zz,
+.forum .newposts .zz,
+.forum .unread .zz {border-bottom-color:var(--rust)}
+
+/* chiusi/lock */
+.forum .off,
+.forum .closed,
+.forum .locked,
+.forum .archived {opacity:.72;
+ filter:saturate(.70)}
+
+.forum .off .aa:before,
+.forum .closed .aa:before,
+.forum .locked .aa:before,
+.forum .archived .aa:before {background:var(--black-4);
+ border-color:var(--black-2);
+ box-shadow:none}
+
+.forum .off .zz,
+.forum .closed .zz,
+.forum .locked .zz,
+.forum .archived .zz {border-bottom-color:var(--black-4)}
+
+/* separatore tra blocchi sticky/normali se Forumfree lo genera */
+.forum .title2,
+.forum .title2.top,
+.forum .title2.bottom {margin: 10px 0 7px;
+ padding: 7px 11px;
+ text-align:left;
+ font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 2px;
+ color: #FFF!important;
+ background:linear-gradient(90deg, var(--green), var(--rust));
+ border: 1px solid var(--black-4);
+ border-radius: 8px}
+
+/* topic icons / piccoli simboli */
+.forum .s {float:left;
+ margin: 4px 12px 3px 4px;
+ background-repeat:no-repeat}
+
+.forum img {max-width: 18px;
+ max-height: 18px}
+
+/* mini-info sotto forum */
+.forum .mods,
+.forum .subs {display:block;
+ margin: 6px 0 0;
+ padding: 0;
+ max-height: 21px;
+ overflow:hidden}
+
+.forum .mods a,
+.forum .subs a {display:inline-block;
+ margin: 0 3px 3px 0;
+ padding: 3px 7px;
+ font:bold 7px var(--font-main);
+ line-height: 9px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--rust);
+ border-radius: 20px 4px / 4px 20px}
+
+.forum .mods a:hover,
+.forum .subs a:hover {background:var(--black-4);
+ color:var(--gold-3)!important}
+
+/* bottom buttons più vicini */
+.forum + .buttons,
+.forum .buttons {margin-top: 10px}
+
+/* search forum / filter bar se presente */
+.forum .darkbar,
+.forum .sunbar {margin: 8px 0;
+ padding: 8px 10px;
+ color:var(--text-2);
+ background:var(--black-3);
+ border: 1px solid var(--moss-2);
+ border-radius: 10px}
+
+.forum .darkbar a,
+.forum .sunbar a {color: #FFF!important}
+
+.forum .darkbar a:hover,
+.forum .sunbar a:hover {color:var(--rust-3)!important}
+
+/* responsive */
+@media only screen and (max-width: 1000px) {.forum .bb {width: 50%!important}
+
+ .forum .xx {display:none!important}
+
+ .forum .yy {width: 12%!important}
+
+ .forum .zz {width: 28%!important}}
+
+@media only screen and (max-width: 760px) {.forum .big_list > *,
+ .forum .big_list li {min-height:auto;
+ transform:none!important}
+
+ .forum .aa,
+ .forum .xx,
+ .forum .yy {display:none!important}
+
+ .forum .bb,
+ .forum .zz {display:block!important;
+ width:auto!important;
+ min-height:auto}
+
+ .forum .bb {padding: 12px!important}
+
+ .forum .zz {margin: 0;
+ padding: 9px 12px!important;
+ border-radius: 0 0 10px 10px}
+
+ .forum .web,
+ .forum .web a,
+ .forum .topic_title,
+ .forum .topic_title a {font-size: 20px;
+ line-height: 20px}
+
+ .forum .desc,
+ .forum .bb .desc,
+ .forum .bb .description,
+ .forum .bb div:not(.web):not(.topic_title):not(.subs):not(.mods) {height: 38px}
+
+ .forum .title.bottom {text-align:center}}
+
+/* fine BLOCCO 004 */
+
+/*=========================================================
+ veridian — blocco 005
+ topic / post / messaggi / quote / firma========================================================= */
+
+/* TOPIC BASE */
+.topic {position:relative;
+ margin: 0 auto 18px;
+ padding: 0;
+ background:transparent}
+
+.topic .skin_tbl,
+.topic .mainbg {width: 100%;
+ background:transparent;
+ border: 0}
+
+.topic .mback {position:relative;
+ margin: 0 0 14px;
+ padding: 0;
+ overflow:visible;
+ background:transparent;
+ border: 0}
+
+/* nasconde title standard */
+.topic .title.top,
+.topic .title.bottom {display:none!important}
+
+/* titolo topic */
+.topic .mtitle {position:relative;
+ display:block;
+ min-height: 38px;
+ margin: 0 0 10px;
+ padding: 8px 14px 12px;
+ overflow:hidden;
+ text-align:right;
+ font:bold 21px var(--font-title);
+ line-height: 22px;
+ text-transform:lowercase;
+ letter-spacing:.5px;
+ color:var(--text)!important;
+ background:transparent!important;
+ border: 0;
+ border-bottom: 5px dotted var(--rust)}
+
+.topic .mtitle a {color:var(--text)!important}
+
+.topic .mtitle a:hover {color:var(--rust-3)!important;
+ letter-spacing: 1px}
+
+.topic .mtitle:before {content:"";
+ position:absolute;
+ left: 0;
+ bottom: 8px;
+ width: 42%;
+ height: 1px;
+ background:linear-gradient(90deg, transparent, var(--green-3), var(--gold), transparent);
+ opacity:.5}
+
+.topic .mtitle:after {content:"chronicle";
+ display:inline-block;
+ margin-left: 10px;
+ padding: 4px 8px;
+ vertical-align:middle;
+ font:bold 7px var(--font-main);
+ line-height: 8px;
+ text-transform:uppercase;
+ letter-spacing: 2px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 20px 5px / 5px 20px}
+
+/* POST WRAPPER */
+.post {position:relative;
+ margin: 0 0 16px;
+ padding: 0;
+ background:transparent;
+ border: 0}
+
+.post .mainbg,
+.post .color {position:relative;
+ width: 100%!important;
+ margin: 0!important;
+ padding: 0!important;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 96% 8%, rgba(169, 79, 47, .09), transparent 25%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 8px solid var(--green-2);
+ border-radius: 14px;
+ box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .035), 0 8px 22px rgba(0, 0, 0, .24)}
+
+/* header post */
+.post .top,
+.post .title2.top {position:relative;
+ min-height: 36px;
+ margin: 0;
+ padding: 8px 12px;
+ overflow:hidden;
+ text-align:right;
+ background:
+ linear-gradient(90deg, rgba(0, 0, 0, .10), rgba(169, 79, 47, .10)),
+ var(--black-3);
+ border: 0;
+ border-bottom: 1px solid rgba(0, 0, 0, .35)}
+
+.post .top,
+.post .top a,
+.post .title2.top,
+.post .title2.top a {font:bold 8px var(--font-main);
+ line-height: 12px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)!important}
+
+.post .top a:hover,
+.post .title2.top a:hover {color:var(--rust-3)!important}
+
+.post .top .left {float:left;
+ max-width: 55%;
+ text-align:left}
+
+.post .top .right {float:right;
+ max-width: 42%;
+ text-align:right}
+
+.post .when span,
+.post .who span {color:var(--gold);
+ font-weight:bold}
+
+/* corpo post */
+.post .center {display:table!important;
+ width: 100%!important;
+ margin: 0!important;
+ padding: 0!important;
+ table-layout:fixed;
+ vertical-align:top}
+
+.post .center .left {display:table-cell!important;
+ vertical-align:top;
+ width: 235px!important;
+ max-width: 235px!important;
+ min-width: 235px!important;
+ margin: 0!important;
+ padding: 16px 14px!important;
+ text-align:center;
+ background:
+ radial-gradient(circle at 50% 0, rgba(169, 79, 47, .11), transparent 36%),
+ rgba(0, 0, 0, .16);
+ border-right: 1px solid rgba(0, 0, 0, .32)}
+
+.post .center .right {display:table-cell!important;
+ vertical-align:top;
+ width:auto!important;
+ margin: 0!important;
+ padding: 18px 20px!important;
+ text-align:left}
+
+/* avatar post */
+.post .avatar {display:block!important;
+ width: 165px!important;
+ height: 165px!important;
+ max-width: 165px!important;
+ max-height: 165px!important;
+ margin: 0 auto 12px!important;
+ overflow:hidden!important;
+ background:var(--black-4)!important;
+ border: 6px solid var(--black-3)!important;
+ border-radius: 14px!important;
+ box-shadow: 0 0 0 1px var(--green-2), 0 10px 18px rgba(0, 0, 0, .25)}
+
+.post .avatar img,
+.post .avatar a,
+.post .avatar a img,
+.post .avatar span,
+.post .avatar div,
+.post .avatar * {display:block!important;
+ width: 100%!important;
+ height: 100%!important;
+ min-width: 100%!important;
+ min-height: 100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:top left!important;
+ border-radius: 8px!important;
+ opacity: 1!important;
+ filter:none!important;
+ mix-blend-mode:normal!important}
+
+/* nick */
+.post .nick,
+.post .u_name,
+.post .u_title {display:block!important;
+ margin: 0 auto 8px!important;
+ padding: 0!important;
+ overflow:hidden;
+ text-align:center!important;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font:bold 24px var(--font-title)!important;
+ line-height: 24px!important;
+ text-transform:lowercase!important;
+ letter-spacing:-.5px!important;
+ color:var(--text)!important;
+ background:transparent!important;
+ border: 0!important}
+
+.post .nick a,
+.post .u_name a,
+.post .u_title a {color:var(--text)!important}
+
+.post .nick a:hover,
+.post .u_name a:hover,
+.post .u_title a:hover {color:var(--rust-3)!important}
+
+/* rank/gruppo */
+.post .u_rank {display:none!important}
+
+.post .u_group {display:inline-block!important;
+ margin: 0 auto 10px!important;
+ padding: 4px 8px!important;
+ font:bold 7px var(--font-main)!important;
+ line-height: 9px!important;
+ text-transform:uppercase!important;
+ letter-spacing: 1px!important;
+ color: #FFF!important;
+ background:var(--rust)!important;
+ border-radius: 20px 5px / 5px 20px!important}
+
+/* dettagli utente */
+.post .details,
+.post .u_posts,
+.post .u_joined,
+.post .u_location,
+.post .u_reputation,
+.post .u_status,
+.post .u_custom {display:block;
+ margin: 0 0 5px;
+ padding: 6px 8px;
+ overflow:hidden;
+ text-align:center;
+ font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3);
+ background:rgba(0, 0, 0, .18);
+ border: 1px solid rgba(0, 0, 0, .28);
+ border-left: 4px solid var(--green-2);
+ border-radius: 7px}
+
+.post .details b,
+.post .u_posts b,
+.post .u_joined b,
+.post .u_location b,
+.post .u_reputation b,
+.post .u_status b,
+.post .u_custom b {color:var(--gold-3)}
+
+/* testo messaggio */
+.post .postcolor,
+.post .message,
+.post .post_body,
+.post .center .right {font: 13px var(--font-serif);
+ line-height: 1.75em;
+ color:var(--text);
+ text-align:justify;
+ letter-spacing:.2px}
+
+.post .postcolor {min-height: 180px;
+ padding: 0}
+
+.post .postcolor p {margin: 0 0 1em}
+
+.post .postcolor a {color:var(--gold-3)!important;
+ border-bottom: 1px dotted var(--rust)}
+
+.post .postcolor a:hover {color:var(--rust-3)!important;
+ border-bottom-color:var(--gold)}
+
+.post .postcolor b,
+.post .message b {color:var(--gold-3)}
+
+.post .postcolor i,
+.post .message i {color:var(--rust-3)}
+
+.post .postcolor u,
+.post .message u {color:var(--green-4);
+ text-decoration-color:var(--green-4)}
+
+/* immagini nel post */
+.post .postcolor img,
+.post .message img {max-width: 100%;
+ border-radius: 8px}
+
+/* quote */
+.quote,
+.quotemain,
+blockquote {position:relative;
+ margin: 12px 0;
+ padding: 12px 14px;
+ overflow:auto;
+ max-height: 260px;
+ color:var(--text);
+ background:
+ radial-gradient(circle at 100% 0, rgba(169, 79, 47, .10), transparent 30%),
+ var(--green);
+ border: 1px solid var(--moss);
+ border-left: 6px dotted var(--rust);
+ border-radius: 10px;
+ font: 12px var(--font-serif);
+ line-height: 1.6em;
+ text-align:justify}
+
+.quote_top {margin: 10px 0 0;
+ padding: 6px 10px;
+ text-align:left;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 9px 9px 0 0}
+
+.quote_top b,
+.quote_top a {color: #FFF!important}
+
+/* code */
+.code,
+.codemain,
+pre {margin: 12px 0;
+ padding: 12px 14px;
+ overflow:auto;
+ max-height: 260px;
+ color:var(--paper);
+ background:var(--black-4);
+ border: 1px solid var(--black-2);
+ border-left: 6px solid var(--green-3);
+ border-radius: 10px;
+ font: 11px "Courier New", monospace;
+ line-height: 1.55em;
+ text-align:left}
+
+.code_top {margin: 10px 0 0;
+ padding: 6px 10px;
+ text-align:left;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--green);
+ border-radius: 9px 9px 0 0}
+
+/* spoiler */
+.spoiler,
+.spoilermain {margin: 12px 0;
+ padding: 10px;
+ color:var(--text);
+ background:rgba(0, 0, 0, .18);
+ border: 1px solid rgba(0, 0, 0, .30);
+ border-left: 6px solid var(--gold);
+ border-radius: 10px}
+
+.spoiler_title,
+.spoiler_top {padding: 6px 9px;
+ font:bold 8px var(--font-main);
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--gold-2);
+ border-radius: 7px}
+
+/* firma */
+.signature {position:relative;
+ width: 100%;
+ max-height: 200px;
+ margin: 18px 0 0;
+ padding: 12px 0 0;
+ overflow:auto;
+ color:var(--text-2);
+ border-top: 5px dotted var(--green-2);
+ font: 11px var(--font-serif);
+ line-height: 1.5em}
+
+.signature:before {content:"signature";
+ display:inline-block;
+ margin: 0 0 9px;
+ padding: 4px 8px;
+ font:bold 7px var(--font-main);
+ line-height: 9px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--green);
+ border-radius: 20px 5px / 5px 20px}
+
+.signature .u_title,
+.signature .nick,
+.signature .u_name,
+.signature .u_rank {display:inline!important;
+ margin: 0!important;
+ padding: 0!important;
+ font:inherit!important;
+ line-height:inherit!important;
+ letter-spacing:inherit!important;
+ text-transform:none!important;
+ background:transparent!important;
+ border: 0!important;
+ color:inherit!important}
+
+/* bottom post */
+.post .bottom,
+.post .title2.bottom {margin: 0;
+ padding: 8px 12px;
+ text-align:right;
+ color:var(--text-3);
+ background:rgba(0, 0, 0, .14);
+ border-top: 1px solid rgba(0, 0, 0, .30)}
+
+.post .bottom,
+.post .bottom a,
+.post .title2.bottom,
+.post .title2.bottom a {font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)!important}
+
+.post .bottom a:hover,
+.post .title2.bottom a:hover {color:var(--rust-3)!important}
+
+/* pulsanti post */
+.post .buttons,
+.post .mini_buttons {margin: 8px 0 0;
+ text-align:right}
+
+.post .buttons a,
+.post .mini_buttons a {padding: 5px 8px!important;
+ font-size: 7px!important;
+ line-height: 9px!important}
+
+/* reputation / points */
+.points,
+.rep_pos,
+.rep_neg,
+.rep_neu {display:inline-block;
+ margin: 0 3px;
+ padding: 3px 6px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--green);
+ border-radius: 6px}
+
+.points em {color: #FFF!important;
+ font:bold 10px var(--font-main);
+ font-style:normal}
+
+.points_pos,
+.rep_pos a {color:var(--green-4)!important}
+
+.points_neg,
+.rep_neg a {color:var(--rust-3)!important}
+
+/* poll */
+.poll {margin: 14px 0;
+ padding: 12px;
+ color:var(--text-2);
+ background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-bottom: 5px solid var(--gold-2);
+ border-radius: 12px}
+
+.poll .left {width: 60%;
+ text-align:left}
+
+.poll .center {width: 20%;
+ text-align:center}
+
+.poll .right {width: 14%;
+ text-align:center}
+
+.bar,
+.bar span {position:relative;
+ overflow-y:hidden;
+ background:var(--black-4);
+ border-radius: 8px}
+
+.bar div {position:absolute;
+ top: 0;
+ left: 0;
+ height: 100%;
+ background:linear-gradient(90deg, var(--green), var(--rust))}
+
+/* summary */
+.summary {margin: 18px 0 0;
+ padding: 12px;
+ background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-radius: 12px}
+
+.summary .list {height:auto!important;
+ max-height: 400px;
+ overflow:auto}
+
+/* fast reply */
+.fast.send {margin: 16px 0 0}
+
+.fast.send .skin_tbl {background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-radius: 12px}
+
+.fast.send .left,
+.fast.send .right {color:var(--text-2);
+ font:bold 8px var(--font-main);
+ text-transform:uppercase;
+ letter-spacing: 1px}
+
+/* search posts */
+#search.posts .post {margin: 10px 0}
+
+#search .topic .color {margin-top: 0;
+ position:relative;
+ left: 0;
+ width: 100%!important;
+ padding: 0!important;
+ text-align:justify}
+
+#search .where,
+#search .when,
+#search .zz,
+#search .xx a {color:var(--text-2)!important;
+ font:bold 8px var(--font-main)!important;
+ text-transform:uppercase!important;
+ letter-spacing: 1px!important}
+
+/* responsive */
+@media only screen and (max-width: 900px) {.post .center {display:block!important}
+
+ .post .center .left,
+ .post .center .right {display:block!important;
+ width:auto!important;
+ max-width:none!important;
+ min-width: 0!important}
+
+ .post .center .left {border-right: 0;
+ border-bottom: 1px solid rgba(0, 0, 0, .32)}
+
+ .post .avatar {width: 135px!important;
+ height: 135px!important;
+ max-width: 135px!important;
+ max-height: 135px!important}
+
+ .post .top .left,
+ .post .top .right {float:none;
+ display:block;
+ max-width:none;
+ text-align:center}}
+
+@media only screen and (max-width: 620px) {.topic .mtitle {text-align:left;
+ font-size: 17px;
+ line-height: 18px}
+
+ .topic .mtitle:before,
+ .topic .mtitle:after {display:none}
+
+ .post .center .right {padding: 14px!important}
+
+ .post .postcolor,
+ .post .message,
+ .post .post_body,
+ .post .center .right {font-size: 12px;
+ line-height: 1.65em}
+
+ .post .nick,
+ .post .u_name,
+ .post .u_title {font-size: 21px!important;
+ line-height: 21px!important}
+
+ .quote,
+ .code,
+ .quotemain,
+ .codemain,
+ blockquote,
+ pre {max-height: 220px}}
+
+/* fine BLOCCO 005 */
+
+/*=========================================================
+ veridian — blocco 006
+ profilo / membri / online / pm / form / tagboard / fix========================================================= */
+
+/*=========================================================
+ pagine generali========================================================= */
+
+.profile,
+.members,
+.online,
+.group,
+#user,
+#msg,
+.reg,
+.tag,
+.search,
+.calendar,
+.modcp,
+.ucp {position:relative;
+ margin: 0 auto 18px;
+ padding: 0;
+ background:transparent}
+
+.profile .skin_tbl,
+.members .skin_tbl,
+.online .skin_tbl,
+.group .skin_tbl,
+#user .skin_tbl,
+#msg .skin_tbl,
+.reg .skin_tbl,
+.tag .skin_tbl {background:transparent;
+ border: 0}
+
+/* titoli pagine */
+.profile .mtitle,
+.members .mtitle,
+.online .mtitle,
+.group .mtitle,
+#user .mtitle,
+#msg .mtitle,
+.reg .mtitle,
+.tag .mtitle {position:relative;
+ display:block;
+ min-height: 36px;
+ margin: 0 0 8px;
+ padding: 8px 14px 12px;
+ overflow:hidden;
+ text-align:right;
+ font:bold 19px var(--font-title);
+ line-height: 20px;
+ text-transform:lowercase;
+ letter-spacing: 1px;
+ color:var(--text)!important;
+ background:transparent!important;
+ border: 0;
+ border-bottom: 5px dotted var(--rust)}
+
+.profile .mtitle a,
+.members .mtitle a,
+.online .mtitle a,
+.group .mtitle a,
+#user .mtitle a,
+#msg .mtitle a,
+.reg .mtitle a,
+.tag .mtitle a {color:var(--text)!important}
+
+.profile .mtitle a:hover,
+.members .mtitle a:hover,
+.online .mtitle a:hover,
+.group .mtitle a:hover,
+#user .mtitle a:hover,
+#msg .mtitle a:hover,
+.reg .mtitle a:hover,
+.tag .mtitle a:hover {color:var(--rust-3)!important;
+ letter-spacing: 2px}
+
+/*=========================================================
+ profilo utente========================================================= */
+
+.profile .mainbg,
+.profile .mback {background:transparent;
+ border: 0}
+
+.profile .main_list,
+.profile .list {margin: 0;
+ padding: 0}
+
+.profile .main_list > *,
+.profile .list > * {margin: 0 0 8px;
+ padding: 12px;
+ color:var(--text-2);
+ background:
+ radial-gradient(circle at 96% 10%, rgba(169, 79, 47, .09), transparent 24%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 7px solid var(--green-2);
+ border-radius: 12px}
+
+.profile .reserved.left {display:inline-block!important;
+ width: 34%!important;
+ min-width: 260px;
+ vertical-align:top;
+ margin: 0;
+ padding: 16px!important;
+ text-align:center;
+ background:
+ radial-gradient(circle at 50% 0, rgba(169, 79, 47, .13), transparent 38%),
+ rgba(0, 0, 0, .16);
+ border: 2px solid var(--moss-2);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 14px}
+
+.profile .reserved.right {display:inline-block!important;
+ width: 62%!important;
+ vertical-align:top;
+ margin: 0 0 0 12px;
+ padding: 16px!important;
+ overflow-x:auto;
+ text-align:left;
+ background:
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-bottom: 5px solid var(--rust);
+ border-radius: 14px}
+
+/* avatar profilo */
+.profile .avatar {display:block!important;
+ width: 190px!important;
+ height: 190px!important;
+ max-width: 190px!important;
+ max-height: 190px!important;
+ margin: 0 auto 13px!important;
+ border: 6px solid var(--black-3)!important;
+ border-radius: 16px!important;
+ box-shadow: 0 0 0 1px var(--green-2), 0 12px 20px rgba(0, 0, 0, .28)}
+
+.profile .nick,
+.profile .u_name,
+.profile .u_title {display:block!important;
+ margin: 0 auto 8px!important;
+ padding: 0!important;
+ text-align:center!important;
+ font:bold 28px var(--font-title)!important;
+ line-height: 27px!important;
+ text-transform:lowercase!important;
+ letter-spacing:-.8px!important;
+ color:var(--text)!important;
+ background:transparent!important;
+ border: 0!important}
+
+.profile .nick a,
+.profile .u_name a,
+.profile .u_title a {color:var(--text)!important}
+
+.profile .nick a:hover,
+.profile .u_name a:hover,
+.profile .u_title a:hover {color:var(--rust-3)!important}
+
+/* campi profilo */
+.profile dl {margin: 0 0 6px;
+ padding: 0}
+
+.profile dt.reserved,
+.profile dt {display:inline-block!important;
+ width: 30%!important;
+ margin: 0 0 5px;
+ padding: 7px 9px;
+ vertical-align:top;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--green);
+ border-radius: 7px 0 0 7px}
+
+.profile dd.reserved,
+.profile dd {display:inline-block!important;
+ width: 67%!important;
+ margin: 0 0 5px;
+ padding: 7px 9px;
+ vertical-align:top;
+ font: 11px var(--font-serif);
+ line-height: 15px;
+ color:var(--text);
+ background:rgba(0, 0, 0, .18);
+ border-left: 4px solid var(--rust);
+ border-radius: 0 7px 7px 0}
+
+.profile dt:after {content:none!important}
+
+.profile .u_group,
+.profile .u_rank {display:inline-block!important;
+ margin: 4px auto 8px!important;
+ padding: 4px 8px!important;
+ font:bold 7px var(--font-main)!important;
+ line-height: 9px!important;
+ text-transform:uppercase!important;
+ letter-spacing: 1px!important;
+ color: #FFF!important;
+ background:var(--rust)!important;
+ border-radius: 20px 5px / 5px 20px!important}
+
+/* tabs profilo */
+.profile .tabs2 {margin: 0 0 10px}
+
+.profile #tab4 * {max-width: 100%}
+
+/*=========================================================
+ membri / ONLINE / GRUPPI========================================================= */
+
+.members .big_list,
+.online .big_list,
+.group .big_list,
+#user .big_list,
+#msg .big_list {display:block!important;
+ width: 100%!important;
+ margin: 0;
+ padding: 0;
+ list-style:none}
+
+.members .big_list > *,
+.online .big_list > *,
+.group .big_list > *,
+#user .big_list > *,
+#msg .big_list > *,
+.members .big_list li,
+.online .big_list li,
+.group .big_list li,
+#user .big_list li,
+#msg .big_list li {position:relative;
+ display:block!important;
+ width: 100%!important;
+ min-height: 62px;
+ margin: 0 0 7px;
+ padding: 0;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 96% 10%, rgba(169, 79, 47, .07), transparent 22%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 7px solid var(--green-2);
+ border-radius: 11px;
+ box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .032), 0 6px 16px rgba(0, 0, 0, .20)}
+
+.members .big_list > *:hover,
+.online .big_list > *:hover,
+.group .big_list > *:hover,
+#user .big_list > *:hover,
+#msg .big_list > *:hover {border-left-color:var(--rust)}
+
+.members .aa,
+.online .aa,
+.group .aa {display:inline-block!important;
+ width: 7%!important;
+ min-height: 62px;
+ padding: 8px!important;
+ text-align:center}
+
+.members .bb,
+.online .bb,
+.group .bb {display:inline-block!important;
+ width: 28%!important;
+ min-height: 62px;
+ padding: 12px!important;
+ text-align:left}
+
+.members .cc,
+.members .xx,
+.members .yy,
+.members .zz,
+.online .cc,
+.online .xx,
+.online .yy,
+.online .zz,
+.group .cc,
+.group .xx,
+.group .yy,
+.group .zz {display:inline-block!important;
+ width: 14%!important;
+ min-height: 62px;
+ padding: 13px 8px!important;
+ vertical-align:middle;
+ text-align:center;
+ font:bold 8px var(--font-main);
+ line-height: 12px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)}
+
+.members .bb a,
+.online .bb a,
+.group .bb a {display:block;
+ font:bold 18px var(--font-title);
+ line-height: 18px;
+ text-transform:lowercase;
+ letter-spacing:-.2px;
+ color:var(--text)!important}
+
+.members .bb a:hover,
+.online .bb a:hover,
+.group .bb a:hover {color:var(--rust-3)!important}
+
+.members .bb div,
+.online .bb div,
+.group .bb div,
+.members .when,
+.online .when,
+.group .when {font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-3)}
+
+/* thumbnails membri */
+.members .thumbs a,
+.online .thumbs a,
+.group .thumbs a,
+#msg .cp .thumbs a {width: 44px!important;
+ height: 44px!important;
+ max-width: 44px!important;
+ max-height: 44px!important;
+ margin: 0!important;
+ border: 4px solid var(--black-3)!important;
+ border-radius: 10px!important}
+
+/* online specifico */
+.online .bb {width: 32%!important}
+
+.online .yy {width: 38%!important;
+ text-align:left!important}
+
+.online .zz {width: 14%!important}
+
+/* gruppi */
+.group .left,
+.group .right,
+.group .nick,
+.group .what {font:bold 8px var(--font-main);
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-2)}
+
+.group a {color: #FFF!important}
+
+.group a:hover {color:var(--rust-3)!important}
+
+/*=========================================================
+ messaggi privati / USER CP========================================================= */
+
+#msg .cp .aa {width: 6%!important}
+
+#msg .cp .bb {width: 36%!important}
+
+#msg .cp .xx {width: 22%!important;
+ text-align:right}
+
+#msg .cp .yy {width: 6%!important;
+ text-align:center}
+
+#msg .cp .zz {width: 18%!important}
+
+#msg .cp .title.bottom {text-align:right}
+
+#msg .cp .bb a {font:bold 17px var(--font-title);
+ line-height: 17px;
+ text-transform:lowercase;
+ color:var(--text)!important}
+
+#msg .cp .bb a:hover {color:var(--rust-3)!important}
+
+#msg .big_list .on a {color:var(--rust-3)!important}
+
+/*=========================================================
+ forms / EDITOR / REGISTRAZIONE========================================================= */
+
+.reg .main_list > *,
+.tag .main_list > *,
+#user .main_list > *,
+.modcp .main_list > *,
+.ucp .main_list > * {margin: 0 0 8px;
+ padding: 12px;
+ color:var(--text-2);
+ background:linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 7px solid var(--green-2);
+ border-radius: 12px}
+
+.reg .sunbar,
+.reg .darkbar,
+.tag .sunbar,
+.tag .darkbar,
+#user .sunbar,
+#user .darkbar {margin: 8px 0;
+ padding: 8px 10px;
+ text-align:center;
+ font:bold 8px var(--font-main);
+ line-height: 12px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:linear-gradient(90deg, var(--green), var(--rust));
+ border: 1px solid var(--black-4);
+ border-radius: 8px}
+
+.reg table,
+.tag table,
+#user table,
+.modcp table,
+.ucp table {color:var(--text-2)}
+
+.reg td,
+.tag td,
+#user td,
+.modcp td,
+.ucp td {padding: 6px;
+ vertical-align:top}
+
+/* editor */
+#fast-reply,
+#postingbox,
+.fast.send,
+.send {color:var(--text-2)}
+
+#fast-reply textarea,
+#postingbox textarea,
+.send textarea {width: 100%!important;
+ min-height: 180px!important}
+
+/* emoticon/smilies */
+#smilies {color:var(--text-2);
+ background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-radius: 12px}
+
+#smilies img {margin: 3px}
+
+/*=========================================================
+ tagboard / TAG / SIDEBOX========================================================= */
+
+.tag,
+.sidebox,
+.side_tag {margin: 0 auto 14px;
+ padding: 12px;
+ color:var(--text-2);
+ background:
+ radial-gradient(circle at 96% 10%, rgba(169, 79, 47, .08), transparent 22%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 12px}
+
+.tag li,
+.side_tag li {margin: 0 0 6px;
+ padding: 8px 10px;
+ text-align:left;
+ color:var(--text-2);
+ background:rgba(0, 0, 0, .16);
+ border: 1px solid rgba(0, 0, 0, .28);
+ border-left: 4px solid var(--rust);
+ border-radius: 8px}
+
+.tag li a,
+.side_tag li a {color: #FFF!important}
+
+.tag li a:hover,
+.side_tag li a:hover {color:var(--rust-3)!important}
+
+.tags dt {display:none}
+
+.tags dd {display:inline-block;
+ margin: 0 4px 4px 0;
+ padding: 4px 8px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--green);
+ border-radius: 7px}
+
+.tags dd:after {content:none!important}
+
+/*=========================================================
+ search / RISULTATI========================================================= */
+
+#search .topic .color,
+#search.posts .post {margin: 10px 0!important}
+
+#search .title2.top {background:var(--rust)!important}
+
+#search .where,
+#search .when,
+#search .zz,
+#search .xx a,
+#search .nav a {color: #FFF!important}
+
+/*=========================================================
+ popup / MODAL / MENTION========================================================= */
+
+.popup {background:var(--black-3)!important;
+ border: 2px solid var(--moss-2)!important;
+ border-bottom: 5px solid var(--rust)!important;
+ border-radius: 12px}
+
+.popup > div {background:var(--black-3)!important;
+ color:var(--text-2)!important}
+
+.popup .close {opacity:.8}
+
+.popup .close:hover {opacity: 1}
+
+.atwho-view {background:var(--black-3)!important;
+ color:var(--text-2)!important;
+ border: 2px solid var(--moss-2)!important;
+ border-radius: 10px!important;
+ box-shadow: 0 10px 25px rgba(0, 0, 0, .40)!important}
+
+.atwho-view .atwho-header {color:var(--gold)!important;
+ border-bottom: 1px solid var(--moss-2)!important}
+
+.atwho-view ul li {border-bottom: 1px solid rgba(255, 255, 255, .05)!important}
+
+.atwho-view .cur {background:var(--rust)!important;
+ color: #FFF!important}
+
+.atwho-view strong {color:var(--rust-3)!important}
+
+/*=========================================================
+ box html custom per regolamenti / AMBIENTAZIONE
+ da usare nei post o pagine regolamento========================================================= */
+
+.veridian-doc {width: 700px;
+ max-width: 100%;
+ margin: 15px auto;
+ padding: 20px;
+ color:var(--text);
+ background:
+ radial-gradient(circle at 100% 0, rgba(169, 79, 47, .10), transparent 30%),
+ var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-bottom: 8px solid var(--green-2);
+ border-radius: 16px;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ text-align:justify}
+
+.veridian-doc h2 {margin: 0 0 15px;
+ padding: 0 0 12px;
+ font:bold 28px var(--font-title);
+ line-height: 28px;
+ text-transform:lowercase;
+ letter-spacing:-.5px;
+ color: #FFF;
+ border-bottom: 5px dotted var(--rust);
+ text-align:center}
+
+.veridian-doc h3 {display:inline-block;
+ margin: 12px 0 8px;
+ padding: 5px 10px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 20px 5px / 5px 20px}
+
+.veridian-doc b {color:var(--gold-3)}
+
+.veridian-doc i {color:var(--rust-3)}
+
+.veridian-doc a {color:var(--gold-3)!important;
+ border-bottom: 1px dotted var(--rust)}
+
+.veridian-doc a:hover {color:var(--rust-3)!important}
+
+/* box pergamena */
+.veridian-paper {width: 650px;
+ max-width: 100%;
+ margin: 15px auto;
+ padding: 18px;
+ color:var(--ink);
+ background:linear-gradient(180deg, var(--paper), var(--paper-2));
+ border: 2px solid var(--paper-3);
+ border-left: 8px solid var(--rust);
+ border-radius: 14px;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ text-align:justify}
+
+.veridian-paper h2 {margin: 0 0 12px;
+ padding: 0 0 10px;
+ font:bold 27px var(--font-title);
+ line-height: 27px;
+ text-transform:lowercase;
+ color:var(--ink);
+ border-bottom: 5px dotted var(--rust);
+ text-align:center}
+
+.veridian-paper b {color:var(--rust-2)}
+
+.veridian-paper i {color:var(--green)}
+
+/* card luoghi */
+.veridian-place {width: 700px;
+ max-width: 100%;
+ margin: 15px auto;
+ padding: 12px;
+ color:var(--text);
+ background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-radius: 16px}
+
+.veridian-place-img {float:left;
+ width: 210px;
+ height: 300px;
+ margin: 0 14px 10px 0;
+ overflow:hidden;
+ background:var(--black-4);
+ border: 6px solid var(--green);
+ border-radius: 14px}
+
+.veridian-place-img img {width: 100%;
+ height: 100%;
+ object-fit:cover;
+ object-position:center}
+
+.veridian-place-title {margin: 0 0 10px;
+ padding: 0 0 10px;
+ font:bold 27px var(--font-title);
+ line-height: 27px;
+ text-transform:lowercase;
+ color: #FFF;
+ border-bottom: 5px dotted var(--rust)}
+
+.veridian-place-text {max-height: 260px;
+ overflow:auto;
+ padding-right: 10px;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ text-align:justify;
+ color:var(--text)}
+
+/* piccole label */
+.veridian-label {display:inline-block;
+ margin: 2px;
+ padding: 5px 9px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--green);
+ border-radius: 20px 5px / 5px 20px}
+
+.veridian-label.red {background:var(--rust)}
+
+.veridian-label.gold {background:var(--gold-2)}
+
+/*=========================================================
+ fix finali========================================================= */
+
+/* evita nick enormi in posti strani */
+.signature .u_title,
+.signature .nick,
+.signature .u_name,
+.signature .u_rank,
+.quote .u_title,
+.quote .nick,
+.quote .u_name,
+.quote .u_rank {display:inline!important;
+ margin: 0!important;
+ padding: 0!important;
+ font:inherit!important;
+ line-height:inherit!important;
+ letter-spacing:inherit!important;
+ text-transform:none!important;
+ background:transparent!important;
+ border: 0!important;
+ color:inherit!important}
+
+/* rank nascosto nei post, ma non altrove */
+.post .u_rank {display:none!important}
+
+/* subforum/mods non troppo invasivi */
+.subs dt,
+.mods dt {display:none!important}
+
+.subs dd,
+.mods dd {display:inline-block;
+ margin: 0 3px 3px 0}
+
+.subs dd:after,
+.mods dd:after {content:none!important}
+
+/* immagini new emoticons */
+img:not([width]):not([height]) {width: 20px;
+ height: 20px}
+
+/* youtube responsive */
+.youtube-frame {position:relative;
+ width: 100%;
+ max-width: 560px;
+ padding-bottom: 56.25%}
+
+.youtube-embed {position:absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%}
+
+/* recaptcha */
+.grecaptcha-badge {bottom: 100px!important}
+
+/* note top */
+.note {background:rgba(0, 0, 0, .76)!important;
+ color: #FFF!important;
+ width: 100%;
+ line-height: 32px;
+ font-size: 14px;
+ box-shadow: 0 0 8px rgba(0, 0, 0, .35);
+ padding: 3px 0;
+ left: 0;
+ top: 0;
+ position:fixed!important;
+ z-index: 9;
+ text-align:center;
+ cursor:pointer}
+
+/*=========================================================
+ responsive========================================================= */
+
+@media only screen and (max-width: 900px) {.profile .reserved.left,
+ .profile .reserved.right {display:block!important;
+ width:auto!important;
+ min-width: 0!important;
+ margin: 0 0 10px!important}
+
+ .members .aa,
+ .online .aa,
+ .group .aa {width: 12%!important}
+
+ .members .bb,
+ .online .bb,
+ .group .bb {width: 40%!important}
+
+ .members .cc,
+ .members .xx,
+ .members .yy,
+ .members .zz,
+ .online .cc,
+ .online .xx,
+ .online .yy,
+ .online .zz,
+ .group .cc,
+ .group .xx,
+ .group .yy,
+ .group .zz {width: 20%!important}
+
+ .veridian-place-img {float:none;
+ width: 100%;
+ height: 220px;
+ margin: 0 0 12px}}
+
+@media only screen and (max-width: 620px) {.profile .mtitle,
+ .members .mtitle,
+ .online .mtitle,
+ .group .mtitle,
+ #user .mtitle,
+ #msg .mtitle,
+ .reg .mtitle,
+ .tag .mtitle {text-align:left;
+ font-size: 16px;
+ line-height: 17px}
+
+ .members .aa,
+ .online .aa,
+ .group .aa,
+ .members .cc,
+ .members .xx,
+ .members .yy,
+ .members .zz,
+ .online .cc,
+ .online .xx,
+ .online .yy,
+ .online .zz,
+ .group .cc,
+ .group .xx,
+ .group .yy,
+ .group .zz {display:none!important}
+
+ .members .bb,
+ .online .bb,
+ .group .bb {display:block!important;
+ width:auto!important}
+
+ .profile dt.reserved,
+ .profile dt,
+ .profile dd.reserved,
+ .profile dd {display:block!important;
+ width: 100%!important;
+ border-radius: 7px!important}
+
+ .profile dd.reserved,
+ .profile dd {border-left: 0;
+ border-top: 4px solid var(--rust)}
+
+ .profile .avatar {width: 150px!important;
+ height: 150px!important;
+ max-width: 150px!important;
+ max-height: 150px!important}
+
+ .profile .nick,
+ .profile .u_name,
+ .profile .u_title {font-size: 23px!important;
+ line-height: 23px!important}
+
+ .veridian-doc,
+ .veridian-paper,
+ .veridian-place {padding: 14px}
+
+ .veridian-doc h2,
+ .veridian-paper h2,
+ .veridian-place-title {font-size: 23px;
+ line-height: 23px}}
+
+/* fine BLOCCO 006 */
+
+/*=========================================================
+ veridian — homepage html custom
+ hero / bacheca / regni / ordini / zone / plot========================================================= */
+
+.veridian-home {position:relative;
+ width: 100%;
+ margin: 0 auto 18px;
+ padding: 0;
+ color:var(--text-2);
+ text-align:left}
+
+/* HERO */
+.vh-hero {position:relative;
+ min-height: 285px;
+ margin: 0 0 12px;
+ padding: 30px;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 82% 24%, rgba(169, 79, 47, .20), transparent 28%),
+ radial-gradient(circle at 58% 90%, rgba(93, 122, 78, .20), transparent 30%),
+ linear-gradient(90deg, var(--black-3), var(--green));
+ border: 2px solid var(--moss-2);
+ border-left: 10px solid var(--rust);
+ border-radius: 16px;
+ box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .04), 0 10px 24px rgba(0, 0, 0, .26)}
+
+.vh-hero:before {content:"";
+ position:absolute;
+ inset: 0;
+ pointer-events:none;
+ opacity:.08;
+ background:linear-gradient(135deg, transparent 0 48%, rgba(255, 255, 255, .12) 49%, transparent 50%);
+ background-size: 34px 34px}
+
+.vh-hero:after {content:"";
+ position:absolute;
+ right: -70px;
+ bottom: -70px;
+ width: 220px;
+ height: 220px;
+ border: 1px solid rgba(255, 255, 255, .11);
+ transform:rotate(45deg);
+ opacity:.65}
+
+.vh-hero-content {position:relative;
+ z-index: 2;
+ width: 58%}
+
+.vh-kicker,
+.vh-label {display:inline-block;
+ margin: 0 0 10px;
+ padding: 5px 9px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 20px 5px / 5px 20px}
+
+.vh-hero h1 {margin: 0;
+ padding: 0;
+ font:bold 66px var(--font-title);
+ line-height: 58px;
+ text-transform:lowercase;
+ letter-spacing: -2px;
+ color: #FFF;
+ text-shadow: 0 4px 14px rgba(0, 0, 0, .42)}
+
+.vh-hero h1:after {content:"";
+ display:block;
+ width: 190px;
+ height: 1px;
+ margin: 16px 0 14px;
+ background:linear-gradient(90deg, var(--green-4), var(--gold), var(--rust), transparent)}
+
+.vh-hero p {max-width: 520px;
+ margin: 0;
+ padding: 0;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ letter-spacing:.3px;
+ color:var(--text);
+ text-align:justify}
+
+.vh-chronicle {position:absolute;
+ z-index: 3;
+ right: 24px;
+ bottom: 24px;
+ width: 33%;
+ padding: 15px;
+ background:linear-gradient(180deg, var(--paper), var(--paper-2));
+ border: 2px solid var(--paper-3);
+ border-left: 8px solid var(--rust);
+ border-radius: 14px;
+ box-shadow: 0 12px 20px rgba(0, 0, 0, .26)}
+
+.vh-chronicle span {display:block;
+ margin: 0 0 5px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--rust-2)}
+
+.vh-chronicle b {display:block;
+ margin: 0 0 6px;
+ font:bold 24px var(--font-title);
+ line-height: 23px;
+ text-transform:lowercase;
+ letter-spacing:-.5px;
+ color:var(--ink)}
+
+.vh-chronicle p {margin: 0;
+ font: 11px var(--font-serif);
+ line-height: 1.55em;
+ color:var(--ink);
+ text-align:justify}
+
+/* QUICK NAV */
+.vh-nav {display:flex;
+ flex-wrap:wrap;
+ gap: 6px;
+ margin: 0 0 12px;
+ padding: 8px;
+ background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-bottom: 5px solid var(--green-2);
+ border-radius: 13px}
+
+.vh-nav a {flex: 1;
+ min-width: 120px;
+ display:block;
+ padding: 9px 10px;
+ text-align:center;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:var(--green);
+ border-radius: 8px}
+
+.vh-nav a:nth-child(2n) {background:var(--rust)}
+.vh-nav a:nth-child(3n) {background:var(--gold-2)}
+
+.vh-nav a:hover {background:var(--black-4);
+ color:var(--gold-3)!important;
+ transform:translatey(-1px)}
+
+/* INTRO GRID */
+.vh-intro-grid {display:grid;
+ grid-template-columns: 1.25fr .75fr .65fr;
+ gap: 10px;
+ margin: 0 0 15px}
+
+.vh-scrollbox,
+.vh-rustbox,
+.vh-imagebox {position:relative;
+ min-height: 215px;
+ padding: 16px;
+ overflow:hidden;
+ border-radius: 14px;
+ box-shadow: 0 8px 18px rgba(0, 0, 0, .22)}
+
+.vh-scrollbox {background:
+ radial-gradient(circle at 100% 0, rgba(169, 79, 47, .10), transparent 30%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 8px solid var(--green-3)}
+
+.vh-scrollbox h2,
+.vh-rustbox h2 {margin: 0 0 10px;
+ padding: 0 0 9px;
+ font:bold 27px var(--font-title);
+ line-height: 26px;
+ text-transform:lowercase;
+ letter-spacing:-.5px;
+ color: #FFF;
+ border-bottom: 5px dotted var(--rust)}
+
+.vh-scrolltext {height: 118px;
+ overflow:auto;
+ padding-right: 10px;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ color:var(--text);
+ text-align:justify}
+
+.vh-scrolltext p {margin: 0 0 10px}
+
+.vh-rustbox {background:var(--rust);
+ border: 2px solid var(--rust-2);
+ border-left: 8px solid var(--red-2)}
+
+.vh-label.dark {background:var(--green)}
+
+.vh-rustbox a {display:block;
+ margin: 0 0 6px;
+ padding: 8px 10px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF!important;
+ background:rgba(0, 0, 0, .18);
+ border-radius: 8px}
+
+.vh-rustbox a:hover {background:var(--black-4);
+ color:var(--gold-3)!important}
+
+.vh-imagebox {display:flex;
+ align-items:flex-end;
+ background:
+ linear-gradient(rgba(8, 10, 7, .15), rgba(8, 10, 7, .78)),
+ radial-gradient(circle at center, rgba(93, 122, 78, .34), transparent 58%),
+ linear-gradient(135deg, var(--green), var(--black-3));
+ border: 2px solid var(--moss-2)}
+
+.vh-imagebox div {width: 100%;
+ padding: 12px;
+ background:rgba(0, 0, 0, .36);
+ border-left: 5px solid var(--rust);
+ border-radius: 10px}
+
+.vh-imagebox span {display:block;
+ margin: 0 0 4px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--gold-3)}
+
+.vh-imagebox b {display:block;
+ margin: 0 0 4px;
+ font:bold 22px var(--font-title);
+ line-height: 21px;
+ text-transform:lowercase;
+ color: #FFF}
+
+.vh-imagebox p {margin: 0;
+ font: 11px var(--font-serif);
+ line-height: 1.45em;
+ color:var(--text)}
+
+/* SECTION TITLE */
+.vh-section-title {position:relative;
+ margin: 18px 0 9px;
+ padding: 8px 14px 12px;
+ text-align:right;
+ border-bottom: 5px dotted var(--rust)}
+
+.vh-section-title:before {content:"";
+ position:absolute;
+ left: 0;
+ bottom: 8px;
+ width: 42%;
+ height: 1px;
+ background:linear-gradient(90deg, transparent, var(--green-3), var(--gold), transparent);
+ opacity:.5}
+
+.vh-section-title span {display:block;
+ margin: 0 0 2px;
+ font:bold 7px var(--font-main);
+ line-height: 9px;
+ text-transform:uppercase;
+ letter-spacing: 2px;
+ color:var(--gold-3)}
+
+.vh-section-title h2 {margin: 0;
+ padding: 0;
+ font:bold 26px var(--font-title);
+ line-height: 25px;
+ text-transform:lowercase;
+ letter-spacing:-.4px;
+ color: #FFF}
+
+/* KINGDOMS */
+.vh-kingdoms {display:grid;
+ grid-template-columns:repeat(4, 1fr);
+ gap: 8px;
+ margin: 0 0 15px}
+
+.vh-kingdom {position:relative;
+ display:block;
+ min-height: 165px;
+ padding: 15px;
+ overflow:hidden;
+ color:var(--text)!important;
+ background:
+ radial-gradient(circle at 100% 0, rgba(169, 79, 47, .10), transparent 30%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-bottom: 6px solid var(--green-2);
+ border-radius: 14px}
+
+.vh-kingdom span {display:block;
+ width: 22px;
+ height: 22px;
+ margin: 0 0 16px;
+ background:var(--green-3);
+ border: 5px solid var(--black-4);
+ border-radius: 100%;
+ box-shadow: 0 0 0 1px var(--green-4)}
+
+.vh-kingdom b {display:block;
+ margin: 0 0 8px;
+ font:bold 25px var(--font-title);
+ line-height: 24px;
+ text-transform:lowercase;
+ letter-spacing:-.4px;
+ color: #FFF}
+
+.vh-kingdom p {margin: 0;
+ font: 11px var(--font-serif);
+ line-height: 1.55em;
+ color:var(--text-2);
+ text-align:justify}
+
+.vh-kingdom:hover {transform:translatey(-2px);
+ border-bottom-color:var(--rust)}
+
+.vh-kingdom:hover b {color:var(--rust-3)}
+
+.k-green {border-bottom-color:var(--green-3)}
+.k-gold {border-bottom-color:var(--gold-2)}
+.k-rust {border-bottom-color:var(--rust)}
+.k-brown {border-bottom-color:var(--brown)}
+
+.k-green span {background:var(--green-3)}
+.k-gold span {background:var(--gold)}
+.k-rust span {background:var(--rust)}
+.k-brown span {background:var(--brown)}
+
+/* FACTIONS */
+.vh-factions {display:grid;
+ grid-template-columns:repeat(3, 1fr);
+ gap: 8px;
+ margin: 0 0 15px}
+
+.vh-factions a {display:block;
+ min-height: 86px;
+ padding: 13px;
+ color:var(--text)!important;
+ background:var(--green);
+ border: 2px solid var(--moss);
+ border-left: 7px solid var(--rust);
+ border-radius: 12px}
+
+.vh-factions a:nth-child(2n) {background:var(--black-3);
+ border-left-color:var(--green-3)}
+
+.vh-factions a:nth-child(3n) {border-left-color:var(--gold)}
+
+.vh-factions b {display:block;
+ margin: 0 0 6px;
+ font:bold 21px var(--font-title);
+ line-height: 20px;
+ text-transform:lowercase;
+ color: #FFF}
+
+.vh-factions span {display:block;
+ font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--text-2)}
+
+.vh-factions a:hover {background:var(--rust);
+ border-left-color:var(--red-2);
+ transform:translatex(2px)}
+
+/* PLAY AREAS */
+.vh-play-layout {display:grid;
+ grid-template-columns: 1fr 1.2fr;
+ gap: 10px;
+ margin: 0 0 15px}
+
+.vh-play-feature {position:relative;
+ display:block;
+ min-height: 260px;
+ padding: 25px;
+ overflow:hidden;
+ color:var(--text)!important;
+ background:
+ linear-gradient(rgba(8, 10, 7, .18), rgba(8, 10, 7, .68)),
+ radial-gradient(circle at 82% 25%, rgba(169, 79, 47, .22), transparent 30%),
+ linear-gradient(135deg, var(--black-3), var(--green));
+ border: 2px solid var(--moss-2);
+ border-left: 10px solid var(--rust);
+ border-radius: 16px}
+
+.vh-play-feature span {display:inline-block;
+ margin: 0 0 10px;
+ padding: 5px 9px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 20px 5px / 5px 20px}
+
+.vh-play-feature h3 {margin: 0;
+ padding: 0;
+ font:bold 44px var(--font-title);
+ line-height: 40px;
+ text-transform:lowercase;
+ letter-spacing: -1px;
+ color: #FFF}
+
+.vh-play-feature h3:after {content:"";
+ display:block;
+ width: 150px;
+ height: 1px;
+ margin: 13px 0 12px;
+ background:linear-gradient(90deg, var(--green-4), var(--gold), var(--rust), transparent)}
+
+.vh-play-feature p {margin: 0;
+ max-width: 430px;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ color:var(--text);
+ text-align:justify}
+
+.vh-play-list {display:grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 8px}
+
+.vh-play-list a {display:block;
+ min-height: 126px;
+ padding: 15px;
+ background:
+ radial-gradient(circle at 100% 0, rgba(169, 79, 47, .08), transparent 30%),
+ linear-gradient(180deg, var(--black-3), var(--moss));
+ border: 2px solid var(--moss-2);
+ border-left: 7px solid var(--green-3);
+ border-radius: 12px}
+
+.vh-play-list a:nth-child(2) {border-left-color:var(--rust)}
+.vh-play-list a:nth-child(3) {border-left-color:var(--gold)}
+.vh-play-list a:nth-child(4) {border-left-color:var(--brown)}
+
+.vh-play-list b {display:block;
+ margin: 0 0 8px;
+ font:bold 22px var(--font-title);
+ line-height: 21px;
+ text-transform:lowercase;
+ color: #FFF}
+
+.vh-play-list span {display:block;
+ padding: 7px 9px;
+ font:bold 8px var(--font-main);
+ line-height: 11px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 8px}
+
+.vh-play-list a:hover {transform:translatex(2px);
+ border-left-color:var(--rust)}
+
+.vh-play-list a:hover b {color:var(--rust-3)}
+
+/* PLOTS */
+.vh-plots {display:grid;
+ grid-template-columns:repeat(3, 1fr);
+ gap: 8px;
+ margin: 0 0 15px}
+
+.vh-plot {min-height: 155px;
+ padding: 15px;
+ color:var(--ink);
+ background:linear-gradient(180deg, var(--paper), var(--paper-2));
+ border: 2px solid var(--paper-3);
+ border-left: 8px solid var(--rust);
+ border-radius: 14px}
+
+.vh-plot:nth-child(2) {border-left-color:var(--green)}
+
+.vh-plot:nth-child(3) {border-left-color:var(--gold)}
+
+.vh-plot span {display:inline-block;
+ margin: 0 0 8px;
+ padding: 5px 9px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color: #FFF;
+ background:var(--rust);
+ border-radius: 20px 5px / 5px 20px}
+
+.vh-plot b {display:block;
+ margin: 0 0 8px;
+ font:bold 24px var(--font-title);
+ line-height: 23px;
+ text-transform:lowercase;
+ color:var(--ink)}
+
+.vh-plot p {margin: 0;
+ font: 11px var(--font-serif);
+ line-height: 1.55em;
+ color:var(--ink);
+ text-align:justify}
+
+/* FOOTER PANEL */
+.vh-footer-panel {display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap: 12px;
+ margin: 0 0 15px;
+ padding: 15px;
+ background:var(--black-3);
+ border: 2px solid var(--moss-2);
+ border-bottom: 6px solid var(--rust);
+ border-radius: 14px}
+
+.vh-footer-panel div {padding: 12px;
+ background:var(--green);
+ border-radius: 10px}
+
+.vh-footer-panel span {display:block;
+ margin: 0 0 3px;
+ font:bold 8px var(--font-main);
+ line-height: 10px;
+ text-transform:uppercase;
+ letter-spacing: 1px;
+ color:var(--gold-3)}
+
+.vh-footer-panel b {display:block;
+ font:bold 24px var(--font-title);
+ line-height: 23px;
+ text-transform:lowercase;
+ color: #FFF}
+
+.vh-footer-panel p {margin: 0;
+ padding: 4px 0 0;
+ font: 12px var(--font-serif);
+ line-height: 1.65em;
+ color:var(--text);
+ text-align:justify}
+
+/* RESPONSIVE */
+@media only screen and (max-width: 980px) {.vh-hero-content {width: 100%}
+
+ .vh-chronicle {position:relative;
+ right:auto;
+ bottom:auto;
+ width:auto;
+ margin-top: 18px}
+
+ .vh-intro-grid,
+ .vh-play-layout,
+ .vh-footer-panel {grid-template-columns: 1fr}
+
+ .vh-kingdoms,
+ .vh-factions,
+ .vh-plots {grid-template-columns:repeat(2, 1fr)}}
+
+@media only screen and (max-width: 620px) {.vh-hero {padding: 20px}
+
+ .vh-hero h1 {font-size: 46px;
+ line-height: 42px}
+
+ .vh-nav {display:block}
+
+ .vh-nav a {margin: 0 0 5px}
+
+ .vh-kingdoms,
+ .vh-factions,
+ .vh-play-list,
+ .vh-plots {grid-template-columns: 1fr}
+
+ .vh-section-title {text-align:left}
+
+ .vh-section-title:before {display:none}
+
+ .vh-play-feature h3 {font-size: 34px;
+ line-height: 31px}}
+
+/* fine VERIDIAN HOMEPAGE */
