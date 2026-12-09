@@ -660,6 +660,9 @@ html.nd-on .topic.nd-loading ol.List { opacity: .55; transition: opacity .3s; }
 .nd-pgtag { display: inline-flex; padding: 5px 10px; font: 700 10.5px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; }
 .nd-pgtag b { color: var(--o2); }
 .nd-pgtag .nd-i { width: 14px; height: 14px; }
+.nd-pc-tools .mini_buttons { flex-wrap: wrap; }
+/* niente righe vuote attorno ai riquadri dei tag */
+html.nd-on li.post .nd-w + br, html.nd-on li.post .nd-w + br + br, html.nd-on li.post br:has(+ .nd-w), html.nd-on li.post br:has(+ br + .nd-w) { display: none; }
 /* ---------- il Libro Bingo (scheda approvata) ---------- */
 html.nd-sheetpage li.post-sheet table.color > tbody > tr:last-child > td,
 html.nd-on li.nd-post-sheet table.color > tbody > tr:last-child > td { padding: 0 !important; background: none !important; border: 0 !important; }
