@@ -1114,6 +1114,38 @@
       '<span class="nd-th-k" aria-hidden="true">' + (s ? s.k : "忍") + "</span>");
     t.insertBefore(hd, t.firstChild);
   }
+  /* il BBCode e' spento sul server: lo convertiamo noi (solo link http/https, niente attributi liberi) */
+  function safeUrl(u) { u = String(u || "").trim().replace(/&amp;/g, "&"); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u.replace(/&/g, "&amp;") : ""; }
+  function bbHTML(h) {
+    h = h.replace(/\[code\]([\s\S]*?)\[\/code\]/gi, function (m, c) {
+      return '<pre class="nd-pre">' + c.replace(/<br\s*\/?>\n?/gi, "\n").replace(/^\s+|\s+$/g, "") + "</pre>";
+    });
+    var simple = { b: "b", i: "i", u: "u", s: "s" };
+    for (var k in simple) h = h.replace(new RegExp("\\[" + k + "\\]([\\s\\S]*?)\\[\\/" + k + "\\]", "gi"), "<" + simple[k] + ">$1</" + simple[k] + ">");
+    h = h.replace(/\[url=([^\]]+)\]([\s\S]*?)\[\/url\]/gi, function (m, u, t) { u = safeUrl(u); return u ? '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>" : t; });
+    h = h.replace(/\[url\]([^\[]+)\[\/url\]/gi, function (m, u) { var s2 = safeUrl(u); return s2 ? '<a href="' + s2 + '" target="_blank" rel="noopener">' + u + "</a>" : u; });
+    h = h.replace(/\[img\]([^\[]+)\[\/img\]/gi, function (m, u) { u = safeUrl(u); return u ? '<img src="' + u + '" alt="" loading="lazy">' : ""; });
+    h = h.replace(/\[color=(#?[a-z0-9]{3,20})\]([\s\S]*?)\[\/color\]/gi, '<span style="color:$1">$2</span>');
+    h = h.replace(/\[center\]([\s\S]*?)\[\/center\]/gi, '<div style="text-align:center">$1</div>');
+    h = h.replace(/\[quote(?:=([^\]]{1,40}))?\]([\s\S]*?)\[\/quote\]/gi, function (m, w, t) { return '<blockquote class="nd-bq">' + (w ? "<cite>" + w + "</cite>" : "") + t + "</blockquote>"; });
+    return h;
+  }
+  function bbPost(td) {
+    if (td && /\[\/(b|i|u|s|url|img|color|center|quote|code)\]/i.test(td.innerHTML)) td.innerHTML = bbHTML(td.innerHTML);
+  }
+  function addCopy(root) {
+    $$(".nd-pre", root).forEach(function (pre) {
+      if (pre.previousElementSibling && pre.previousElementSibling.classList.contains("nd-copy")) return;
+      var b = el("button", "nd-copy nd-btn", icon("scroll") + " Copia");
+      b.type = "button";
+      b.onclick = function () {
+        var done = function () { b.innerHTML = icon("seal") + " Copiato"; setTimeout(function () { b.innerHTML = icon("scroll") + " Copia"; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {}); else { var r = d.createRange(); r.selectNodeContents(pre); getSelection().removeAllRanges(); getSelection().addRange(r); }
+      };
+      pre.parentNode.insertBefore(b, pre);
+    });
+  }
+  function unent(s) { var t = d.createElement("textarea"); t.innerHTML = s; return t.value; }
   /* il Manuale: righe con ## e ### diventano capitoli, | tabelle, - elenchi, > riquadri */
   function renderDoc(td) {
     if (!td) return;
@@ -1135,18 +1167,18 @@
     }
     lines.forEach(function (raw) {
       if (raw && raw.block) { flush(); out.push(raw.block); return; }
-      var line = String(raw).replace(/^(\s|&nbsp;)+/, "").trim(), txt = line.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim(), m;
+      var line = String(raw).replace(/^(\s|&nbsp;)+/, "").trim(), txt = unent(line.replace(/<[^>]+>/g, "")).replace(/\u00a0/g, " ").trim(), m;
       if (!txt && !/<img/i.test(line)) { flush(); return; }
       if ((m = txt.match(/^##(?!#)\s*(.+)$/))) {
         flush();
         var id = "nd-c" + toc.length;
-        toc.push([id, m[1]]);
+        toc.push([id, unent(m[1])]);
         out.push('<h2 class="nd-h2" id="' + id + '"><span>' + KNUM[toc.length - 1] + "</span>" + line.replace(/^(<[^>]+>)*##\s*/, "$1") + "</h2>");
         return;
       }
       if ((m = txt.match(/^###\s*(.+)$/))) { flush(); out.push('<h3 class="nd-h3">' + line.replace(/^(<[^>]+>)*###\s*/, "$1") + "</h3>"); return; }
       if (/^-{3,}$/.test(txt)) { flush(); out.push('<hr class="nd-hr">'); return; }
-      if (/^>\s*/.test(txt)) { flush(); out.push('<div class="nd-call">' + line.replace(/^(<[^>]+>)*&gt;\s*/, "$1") + "</div>"); return; }
+      if (/^>\s*/.test(txt)) { flush(); out.push('<div class="nd-call">' + line.replace(/^((?:<[^>]+>)*)(?:&gt;|>)\s*/, "$1") + "</div>"); return; }
       if (/^\|.*\|$/.test(txt)) {
         if (para.length || list) { var tb = table; table = null; flush(); table = tb; }
         var cells = line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(function (s) { return s.trim(); });
@@ -1175,11 +1207,13 @@
     H.setAttribute("data-nd-sec", sec);
     topicHead(t, sec);
     var posts = $$("ol.List > li.post", t).map(readPost);
+    posts.forEach(function (p) { try { bbPost(p.td); } catch (e) {} });
     if (sec === S.manuale) {
       H.classList.add("nd-manual");
-      posts.forEach(function (p) { renderDoc(p.td); slimCard(p, "Capitolo di"); });
+      posts.forEach(function (p) { renderDoc(p.td); addCopy(p.td); slimCard(p, "Capitolo di"); });
       return;
     }
+    posts.forEach(function (p) { addCopy(p.td); });
     if ((sec === S.approvate || sec === S.revisione) && posts.length) {
       H.classList.add("nd-sheetpage");
       posts.forEach(function (p, i) {
