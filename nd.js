@@ -674,6 +674,8 @@
   function textLines(node) {
     var c = node.cloneNode(true);
     $$("img", c).forEach(function (i) { i.replaceWith(" " + (i.getAttribute("src") || "") + " "); });
+    /* ForumFree accorcia i link lunghi ("...") nel testo: si usa l'indirizzo vero */
+    $$("a[href]", c).forEach(function (a) { if (/^https?:/.test(a.getAttribute("href")) && /^https?:\/\//.test(a.textContent.trim())) a.replaceWith(a.getAttribute("href")); });
     $$("br", c).forEach(function (b) { b.replaceWith("\n"); });
     $$("p,div,li,tr,h1,h2,h3,h4,blockquote,table", c).forEach(function (e) { e.append("\n"); });
     return c.textContent.split("\n");
@@ -692,7 +694,8 @@
       else if (findAct(n) && !j.act) j.act = findAct(n).k;
       else j.t = j.t ? j.t + " · " + p : p;
     });
-    if (/taijutsu/.test(norm(j.t)) || (j.act && ACT[j.act].attr === "tai")) j.res = "stamina";
+    var ty = norm(j.t);
+    if (/taijutsu|kenjutsu/.test(ty) || (!/ninjutsu|genjutsu|fuinjutsu|iryo|medic/.test(ty) && j.act && ACT[j.act].attr === "tai")) j.res = "stamina";
     if (!j.cost) j.cost = COST[j.r] || 2;
     c.jutsu.push(j);
   }
@@ -939,7 +942,7 @@
       o = rollOpts(mods);
       mods.forEach(function (t) { var x = norm(t); if (/^[edcbas]$/.test(x)) { rank = x.toUpperCase(); if (!j || !j.cost) cost = COST[rank]; } if (/^\d+$/.test(x)) cost = +x; if (x === "tiro") dotr = true; });
       if (o.act) act = o.act;
-      if (act && act.attr === "tai") res = "stamina";
+      if (!j && act && act.attr === "tai") res = "stamina";
       if (!cost) cost = COST[rank] || 2;
       s = spend(p, res, cost);
       var card = '<span class="nd-w nd-jt' + (j ? "" : " nd-jt-free") + '"><span class="nd-rk nd-rk-' + (rank || "x") + '">' + (rank || "?") + "</span>" +
