@@ -1490,3 +1490,26 @@ html.nd-on li.post.nd-post:has(> .nd-pc-acc) table.color > tbody > tr:last-child
 html.nd-on li.post.nd-post:has(> .nd-pc-slim) table.color > tbody > tr:last-child > td { border-top: 0 !important; }
 .nd-pc-acc .nd-pc-av { box-shadow: 0 0 0 2px var(--o); }
 html.nd-p-profile .profile .main_list dd { text-align: left !important; }
+
+/* ---------- messenger: le righe dei messaggi (msg.forumfree.it) ---------- */
+html.nd-on .big_list > li.row-mp { display: grid !important; grid-template-columns: 40px 36px minmax(0, 1fr) 170px 140px 24px; align-items: center; gap: 12px; min-height: 0 !important; margin: 0 0 4px !important; padding: 9px 14px !important; background: var(--card) !important; border: 0 !important; border-left: 4px solid transparent !important; clip-path: none !important; box-shadow: none !important; transition: border-color .15s, background .15s; }
+html.nd-on .big_list > li.row-mp::before, html.nd-on .big_list > li.row-mp::after { display: none !important; content: none !important; }
+html.nd-on .big_list > li.row-mp:hover { border-left-color: var(--o) !important; }
+html.nd-on .big_list > li.row-mp.on { border-left-color: var(--o) !important; background: var(--paper2) !important; }
+html.nd-on .big_list > li.row-mp > div { display: flex !important; align-items: center; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; clip-path: none !important; }
+html.nd-on .big_list > li.row-mp > .aa { order: 1; justify-content: center; width: 36px !important; height: 36px !important; background: var(--blk) !important; color: var(--o); clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%) !important; }
+html.nd-on .big_list > li.row-mp > .aa::after { content: "文"; font: 400 17px/1 var(--f-kj); }
+html.nd-on .big_list > li.row-mp.on > .aa { background: var(--o) !important; color: #fff; }
+html.nd-on .big_list > li.row-mp > .aa img { display: none !important; }
+html.nd-on .big_list > li.row-mp > .yy { order: 2; }
+html.nd-on .big_list > li.row-mp > .yy img { width: 32px !important; height: 32px !important; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%); }
+html.nd-on .big_list > li.row-mp > .bb { order: 3; min-width: 0; }
+html.nd-on .big_list > li.row-mp > .bb h4 { margin: 0 !important; font: 700 15px/1.25 var(--f-con) !important; text-transform: uppercase; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.nd-on .big_list > li.row-mp > .xx { order: 4; font: 700 11px var(--f-mono); letter-spacing: .04em; }
+html.nd-on .big_list > li.row-mp > .zz { order: 5; font: 700 10.5px var(--f-mono); color: var(--mut); }
+html.nd-on .big_list > li.row-mp > .zz .when { width: auto !important; }
+html.nd-on .big_list > li.row-mp > .Sub { order: 6; justify-content: flex-end; }
+html.nd-on .big_list > li.notification-link { display: block !important; min-height: 0 !important; padding: 8px 14px !important; margin: 0 0 8px !important; background: var(--blk) !important; clip-path: none !important; }
+html.nd-on .big_list > li.notification-link::before, html.nd-on .big_list > li.notification-link::after { display: none !important; }
+html.nd-on .big_list > li.notification-link a { color: var(--o2) !important; font: 700 11px var(--f-mono) !important; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) { html.nd-on .big_list > li.row-mp { grid-template-columns: 36px minmax(0, 1fr) 24px; } html.nd-on .big_list > li.row-mp > .yy, html.nd-on .big_list > li.row-mp > .zz { display: none !important; } html.nd-on .big_list > li.row-mp > .xx { grid-column: 2; } }
