@@ -4,7 +4,8 @@ Ogni ninja approvato ha un [b]conto[/b] nel Banco dei Ryō: un topic intitolato 
 | Studente | 1.000 | 300 |
 | Genin | 3.000 | 1.500 |
 | Chūnin | 6.000 | 3.000 |
-| Jōnin, Jōnin speciale | 12.000 | 6.000 |
+| Jōnin speciale | 9.000 | 4.500 |
+| Jōnin | 12.000 | 6.000 |
 | Leggenda | 20.000 | 9.000 |
 > Gli incarichi pagano un extra: ANBU +1.500 ryō al mese, Corpo Medico +1.000. Lo staff li aggiunge con [paga].
 > Il saldo non può scendere sotto zero: un acquisto senza fondi resta nel libro mastro come «non valido» e non conta.

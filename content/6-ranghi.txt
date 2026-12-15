@@ -4,20 +4,22 @@ In Nindō non ci sono livelli numerati: il rango del ninja è il suo livello. Og
 | Studente | 5 | 7 | 2 | 0 | D |
 | Genin | 7 | 12 | 2 (3 in una specialità) | 1 | C |
 | Chūnin | 9 | 16 | 3 | 2 | B |
+| Jōnin speciale | – | 18 | 3 (4 nella specialità) | 2 | B (A nella specialità) |
 | Jōnin | 11 | 20 | 3 (4 in una specialità) | 3 | A |
-| Jōnin speciale | – | 22 | 4 in due azioni | 4 | A |
 | Leggenda (con lo staff) | – | 26 | 4 | 5 | S, solo con i premi |
 I [b]Kage[/b] sono personaggi non giocanti: stanno sopra tutti i tetti e muovono la storia.
+> [b]Il Jōnin speciale[/b] (tokubetsu jōnin) è un Chūnin con il livello di un Jōnin in un solo campo: medicina, interrogatori, sigilli, armi. Sta tra Chūnin e Jōnin, non sopra: ha la maestria nella sua specialità, non in tutto il resto.
 > [b]ANBU non è un rango.[/b] È un incarico: ci entrano Chūnin e Jōnin scelti, che restano del loro rango e ricevono i vantaggi dell'organizzazione (vedi Le organizzazioni nell'Archivio).
 
 ## Come si sale di rango
 - [b]Riempire il tetto[/b] del rango attuale: un Genin con 12 pallini è pronto per diventare Chūnin.
 - [b]Le missioni[/b]: da Genin a Chūnin servono almeno 4 missioni di rango C o superiore; da Chūnin a Jōnin 6 missioni di rango B o superiore.
+- [b]Due strade dopo Chūnin[/b]: la nomina a [b]Jōnin speciale[/b] (una specialità, un maestro e 4 missioni di rango B in quel campo) oppure quella a [b]Jōnin[/b]. Un Jōnin speciale può diventare Jōnin più avanti.
 - [b]L'esame[/b]: l'Esame dei Chūnin e la nomina a Jōnin sono eventi dello staff. Si possono fallire, e si possono ripetere.
 > Con 6 PX si compra un pallino (rispettando il tetto del rango), un jutsu del proprio rango o un'abilità in più.
 
 ## Il quarto pallino
-Arrivare a 4 pallini in un'azione è una [b]maestria[/b]: non basta spendere i PX, serve un arco personale con un maestro (un PNG dello staff o un personaggio che abbia già quella maestria). Un Jōnin può averne una; un Jōnin speciale due.
+Arrivare a 4 pallini in un'azione è una [b]maestria[/b]: non basta spendere i PX, serve un arco personale con un maestro (un PNG dello staff o un personaggio che abbia già quella maestria). Un Jōnin speciale ha la sua, nella specialità; un Jōnin può averne una a scelta; una Leggenda di più.
 
 ## Possono esistere i Sannin?
 Sì. Il rango [b]Leggenda[/b] esiste per personaggi come i Sannin, Tsunade o i grandi spadaccini: base di chakra e stamina 15, fino a 26 pallini, quattro pallini in molte azioni e, soprattutto, i [b]premi[/b] (la Forza dei Cento, la Modalità eremitica, un contratto maggiore, le tecniche di rango S).
