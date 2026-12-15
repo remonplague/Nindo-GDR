@@ -1,0 +1,74 @@
+## Il conto in ryō
+Ogni ninja approvato ha un [b]conto[/b] nel Banco dei Ryō: un topic intitolato «Conto · Nome Cognome», con nel primo messaggio la riga [b]#conto[/b] e la riga [b]Personaggio: Nome Cognome[/b]. Il forum legge tutti i messaggi del conto e calcola da solo saldo, borsello e libro mastro.
+| Rango | Ryō di partenza | Stipendio al mese |
+| Studente | 1.000 | 300 |
+| Genin | 3.000 | 1.500 |
+| Chūnin | 6.000 | 3.000 |
+| Jōnin, Jōnin speciale | 12.000 | 6.000 |
+| ANBU | 15.000 | 7.000 |
+| Leggenda | 20.000 | 9.000 |
+> Il saldo non può scendere sotto zero: un acquisto senza fondi resta nel libro mastro come «non valido» e non conta.
+
+## I comandi del conto
+Si scrivono in un messaggio nel proprio conto. Solo chi possiede il conto (o lo staff) può usarli.
+| Comando | Che cosa fa |
+| [stipendio] | Ritira lo stipendio del mese, una volta al mese |
+| [compra SI-150 x2] | Compra due pezzi dell'oggetto SI-150 (si può scrivere anche il nome) |
+| [vendi SI-150 x1] | Rivende un oggetto a metà prezzo |
+| [usa SI-150] | Segna un oggetto come consumato |
+| [missione 81234567] | Incassa la ricompensa di una missione completata (il numero è quello del topic) |
+| [taglia 81234567] | Incassa una taglia, se la cattura è registrata a nome del tuo ninja |
+| [paga +5000 motivo] | Solo lo staff: premi, multe, eventi |
+
+## Il Mercato
+Nel Banco dei Ryō c'è il [b]Mercato[/b]: 448 oggetti illustrati, divisi in sette banchi. Ogni oggetto ha un codice (SI-001), un prezzo e un effetto nel gioco.
+- [b]Al mercato[/b]: si compra quando si vuole.
+- [b]Mercato nero[/b]: armi rare a prezzi alti, per chi sa dove cercare.
+- [b]Non in vendita[/b]: reliquie, armi leggendarie, insegne dei Kage. Arrivano con eventi, missioni e premi.
+Dal Mercato si compra con un clic: il pulsante scrive il comando nel conto del ninja scelto.
+
+## Le missioni
+Ogni missione è un topic nell'[b]Ufficio Missioni[/b]. Il primo messaggio contiene la riga #missione e le righe Rango, Committente, Luogo, Posti, Ricompensa, Scadenza, Narratore e Obiettivi.
+| Rango | Ricompensa a testa | Per chi |
+| D | 1.000 ryō | Studenti e Genin |
+| C | 3.000 ryō | Genin e Chūnin |
+| B | 8.000 ryō | Chūnin e Jōnin |
+| A | 20.000 ryō | Jōnin, con lo staff |
+| S | 50.000 ryō | Eventi |
+- Ci si iscrive con [b][iscrizione Nome del ninja][/b] (c'è il pulsante «Iscriviti»), ci si ritira con [ritiro Nome].
+- Il narratore (o la squadra) scrive [b][inizio][/b] quando si parte e [b][esito completata][/b] o [esito fallita] alla fine.
+- Poi ognuno incassa dal proprio conto con [missione numero del topic].
+
+## Le taglie
+Nella sezione [b]Ricercati[/b] si appendono gli avvisi dei nukenin: nome, villaggio, rango del Libro Bingo, taglia e crimini.
+- Chi li incrocia scrive [b][avvistamento luogo][/b]: l'ultimo avvistamento compare sull'avviso.
+- Quando un ricercato viene preso, lo staff scrive [b][cattura Nome del ninja][/b] e l'avviso riceve il timbro.
+- Chi l'ha catturato incassa con [taglia numero del topic].
+- Un personaggio giocante che diserta riceve una taglia in base al suo livello del Libro Bingo, scritta nella scheda con la riga [b]Taglia:[/b].
+
+## Gli oggetti in giocata
+Si usa un oggetto scrivendo [b][oggetto Pillola del soldato][/b] nel messaggio: il riquadro mostra l'effetto e, se l'oggetto ricarica chakra o stamina, la barra si aggiorna da sola. Dopo la giocata si segna il consumo nel conto con [usa SI-150].
+
+## I Punti Nindō
+I [b]Punti Nindō[/b] sono la moneta fuori dal gioco: appartengono al giocatore, non al personaggio, e servono a comprare i [b]premi[/b] e qualche privilegio. Ogni giocatore apre la sua [b]tessera[/b] nel Banco dei Ryō: un topic intitolato «Tessera · nome utente», con nel primo messaggio la riga [b]#punti[/b].
+| Come si guadagnano | Punti |
+| Una giocata conclusa | 3 |
+| Una missione completata | 3 |
+| Un mese di attività (almeno quattro messaggi di gioco) | 5 |
+| Un evento dello staff | 8 |
+| Un contest vinto | 10 |
+| Un'alleanza portata al forum | 3 |
+| Una grafica o una scheda di Archivio per la community | 4 |
+| Come si spendono | Punti |
+| Un premio non comune | 30 |
+| Un premio raro | 60 |
+| Un premio unico | 120 |
+| Un premio leggendario | 200 |
+| Un secondo personaggio prima del mese | 40 |
+| Cambio di prestavolto | 15 |
+| Una missione personale con lo staff come narratore | 25 |
+| Un pallino oltre i PX (sempre nel tetto del rango) | 35 |
+- Lo staff assegna i punti con [b][pn +5 motivo][/b] nella tessera.
+- Si riscatta un premio con [b][riscatta Nome del premio per Nome del ninja][/b], oppure dal pulsante «Riscatta» nella finestra del premio.
+- I requisiti del premio valgono sempre (lo Sharingan resta degli Uchiha): se mancano, lo staff rimborsa con [rimborso +60 motivo].
+- Alcuni premi non si comprano: arrivano solo con gli eventi.

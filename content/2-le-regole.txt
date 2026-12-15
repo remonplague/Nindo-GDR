@@ -17,8 +17,14 @@ Nindō è un gioco di scrittura condivisa: il primo obiettivo è divertirsi e fa
 - I combattimenti tra personaggi si risolvono con il sistema Nindō (dadi, chakra e stamina). Se due giocatori non si accordano, chiamano lo staff, che fa da narratore.
 - Contenuti forti (violenza esplicita, temi delicati) vanno segnalati nella descrizione della discussione. I contenuti sessuali espliciti non sono ammessi.
 
-## Missioni
-Le missioni si chiedono all'[b]Ufficio Missioni[/b]: lo staff assegna rango (D, C, B, A, S), ricompensa in ryō e un orologio di avanzamento. Si possono proporre missioni proprie: le valuta lo staff.
+## Missioni, taglie e ryō
+Le missioni stanno nell'[b]Ufficio Missioni[/b]: ognuna è un topic con rango, posti e ricompensa, e ci si iscrive con un clic. Si possono proporre missioni proprie: le valuta lo staff. Le taglie sui nukenin stanno nei [b]Ricercati[/b], i soldi nel conto di ogni ninja nel [b]Banco dei Ryō[/b]. Come funziona tutto è nel capitolo Ryō, mercato, missioni e taglie.
+
+## Dadi, modifiche e correttezza
+- [b]Un messaggio con dei tiri non si modifica.[/b] Errori di battitura, frasi da sistemare, un tag sbagliato: si scrive un nuovo messaggio con la correzione.
+- Un messaggio di gioco modificato dopo l'invio riceve un timbro rosso. Lo staff lo controlla: se la modifica ha cambiato un tiro o adattato il racconto a un tiro, il tiro è [b]annullato[/b] e il narratore (o lo staff) decide l'esito, di solito con un fallimento.
+- Lo stesso vale per i conti: i movimenti si correggono con un nuovo messaggio, mai cancellando o riscrivendo quelli vecchi.
+- Chi bara una volta riceve un avviso; chi ci riprova perde la possibilità di tirare da solo per un mese.
 
 ## Assenze e inattività
 Se sparite per più di una settimana, scrivetelo nel Bollettino (nelle assenze). Un personaggio senza messaggi per 60 giorni e senza avvisi viene spostato in archivio: si recupera chiedendolo allo staff.

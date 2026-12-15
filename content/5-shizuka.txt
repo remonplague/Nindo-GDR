@@ -10,7 +10,8 @@ Natura del chakra: Acqua
 Kekkei genkai: nessuno
 Nindō: Ogni sigillo è una promessa, e io le mantengo tutte.
 Prestavolto: illustrazione originale
-Ryō: 1.200
+Abilità speciali: Sigillatore, Sensore
+Premi: nessuno
 Bonus chakra: 4
 
 Colpire: 1
@@ -28,7 +29,7 @@ Curare: 0
 
 Jutsu:
 - Sostituzione (E) | Schivare | Ninjutsu
-- Rotolo di stoccaggio (D) | Sigillare | Fūinjutsu
+- Rotolo di stoccaggio (E) | Sigillare | Fūinjutsu
 - Lama della risacca (D) | Colpire | Kenjutsu
 - Proiettile d'acqua (C) | Plasmare | Ninjutsu, Suiton
 - Fili di sigillo (C) | Sigillare | Fūinjutsu, lega un bersaglio con linee di inchiostro e chakra

@@ -1,0 +1,36 @@
+## I ranghi sono i livelli
+In Nindō non ci sono livelli numerati: il rango del ninja è il suo livello. Ogni rango ha un tetto di pallini, un massimo per azione, un numero di abilità e il rango massimo dei jutsu che si possono imparare.
+| Rango | Pallini all'inizio | Massimo totale | Massimo per azione | Abilità | Jutsu fino al rango |
+| Studente | 5 | 7 | 2 | 0 | D |
+| Genin | 7 | 12 | 2 (3 in una specialità) | 1 | C |
+| Chūnin | 9 | 16 | 3 | 2 | B |
+| Jōnin | 11 | 20 | 3 (4 in una specialità) | 3 | A |
+| Jōnin speciale, ANBU | – | 22 | 4 in due azioni | 4 | A |
+| Leggenda (con lo staff) | – | 26 | 4 | 5 | S, solo con i premi |
+I [b]Kage[/b] sono personaggi non giocanti: stanno sopra tutti i tetti e muovono la storia.
+
+## Come si sale di rango
+- [b]Riempire il tetto[/b] del rango attuale: un Genin con 12 pallini è pronto per diventare Chūnin.
+- [b]Le missioni[/b]: da Genin a Chūnin servono almeno 4 missioni di rango C o superiore; da Chūnin a Jōnin 6 missioni di rango B o superiore.
+- [b]L'esame[/b]: l'Esame dei Chūnin e la nomina a Jōnin sono eventi dello staff. Si possono fallire, e si possono ripetere.
+> Con 6 PX si compra un pallino (rispettando il tetto del rango), un jutsu del proprio rango o un'abilità in più.
+
+## Il quarto pallino
+Arrivare a 4 pallini in un'azione è una [b]maestria[/b]: non basta spendere i PX, serve un arco personale con un maestro (un PNG dello staff o un personaggio che abbia già quella maestria). Un Jōnin può averne una; un Jōnin speciale o un ANBU due.
+
+## Possono esistere i Sannin?
+Sì. Il rango [b]Leggenda[/b] esiste per personaggi come i Sannin, Tsunade o i grandi spadaccini: base di chakra e stamina 15, fino a 26 pallini, quattro pallini in molte azioni e, soprattutto, i [b]premi[/b] (la Forza dei Cento, la Modalità eremitica, un contratto maggiore, le tecniche di rango S).
+Il sistema resta equilibrato per tre motivi:
+- [b]I dadi hanno un tetto.[/b] Nessuno tira più di 6 dadi (4 pallini, +1 spingendo, +1 con un aiuto). Una Leggenda vince più spesso, non sempre.
+- [b]La forza è posizione ed effetto, non punti vita.[/b] Una squadra di Chūnin che si coordina (aiuti, trappole, posizione controllata) può mettere in difficoltà una Leggenda; una Leggenda in posizione disperata rischia come tutti.
+- [b]I premi hanno un prezzo.[/b] Ogni potere leggendario costa qualcosa: chakra bloccato, ferite, un orologio che avanza, un nemico in più.
+> Le Leggende sono al massimo tre nel forum, sempre con lo staff, e si arriva lì giocando: un arco lungo, non una scheda nuova.
+
+## Il Libro Bingo
+Ogni scheda approvata ha un livello di minaccia, calcolato dalla somma dei pallini. È quello che vede chi consulta il Libro Bingo, e decide la taglia se il ninja diventa un nukenin.
+| Pallini totali | Livello | Taglia di base |
+| fino a 8 | D | 5.000 ryō |
+| da 9 a 12 | C | 15.000 ryō |
+| da 13 a 16 | B | 40.000 ryō |
+| da 17 a 20 | A | 100.000 ryō |
+| 21 o più | S | 300.000 ryō |

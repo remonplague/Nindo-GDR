@@ -66,9 +66,26 @@ Ogni jutsu ha un rango, un costo e l'azione con cui si tira quando serve:
 | B | 3 | Tecniche avanzate, barriere, evocazioni minori |
 | A | 5 | Tecniche di clan o proibite (con il via libera dello staff) |
 | S | 8 | Solo per eventi o con autorizzazione speciale |
-- I jutsu di [b]taijutsu e kenjutsu[/b] costano [b]stamina[/b] invece di chakra.
+- I jutsu di [b]taijutsu e bukijutsu[/b] (armi e kenjutsu) costano [b]stamina[/b] invece di chakra.
+- Si imparano jutsu fino al rango massimo del proprio rango (vedi il capitolo Ranghi) e, se elementali, solo della propria natura.
 - Un jutsu funziona e basta quando non c'è nessuno a opporsi. Contro un avversario o in una situazione rischiosa si tira con la sua azione.
 - Nella scheda ogni jutsu si scrive così: Nome (Rango) | Azione | Tipo. Il costo viene dal rango, oppure si scrive un numero se lo staff ne ha dato uno diverso.
+
+## La potenza dei jutsu
+Tutti i jutsu dell'Archivio seguono la stessa tabella. Dodici categorie (Katon, Fūton, Raiton, Doton, Suiton, Ninjutsu, Genjutsu, Taijutsu, Bukijutsu, Fūinjutsu, Iryōjutsu, Kuchiyose), [b]dodici jutsu per categoria[/b], sempre divisi così: uno di rango E, due di D, quattro di C, tre di B, due di A.
+| Rango | Costo | Danno massimo | Oppure |
+| E | 1 | nessuno | un piccolo trucco: luce, acqua, fuga da una presa |
+| D | 1 | 1 a un bersaglio | +1 dado a un'azione |
+| C | 2 | 2 a uno, o 1 in una zona | blocca un'azione, oppure +1 dado per lo scambio |
+| B | 3 | 3 a uno, o 2 in una zona | blocca finché il bersaglio non resiste |
+| A | 5 | 3 in una zona, o 3 perforante | richiede Jōnin |
+| S | 8 | 4, letale | solo con i premi e gli eventi |
+[b]Perforante[/b]: chi resiste riduce il danno al massimo a 2, non di più. Cliccando su un jutsu in una giocata o in una scheda si apre la sua scheda completa.
+
+## Abilità e premi
+- Le [b]abilità[/b] sono talenti sempre attivi: tre vie da dieci (Corpo, Mente, Chakra), tutte della stessa forza. Il numero dipende dal rango; altre si comprano con 6 PX. Nei messaggi si mostrano con [abilità Nome].
+- I [b]premi[/b] sono i poteri rari: Sharingan e Rinnegan, Mokuton, la Forza dei Cento, la Modalità eremitica, i contratti maggiori, le Sette Spade, i jinchūriki. Non si comprano con i PX ma con i [b]Punti Nindō[/b], la moneta fuori dal gioco che si guadagna giocando (vedi il capitolo Ryō, mercato, missioni e taglie). I requisiti valgono sempre, e ognuno ha un lato oscuro. Nei messaggi si mostrano con [premio Nome].
+- Ogni clan ha un [b]tratto[/b] gratuito per chi ci nasce e tre tecniche segrete. Tutto è nell'Archivio del Ninja.
 
 ## Resistere, ferite e orologi
 ### Resistere
@@ -94,9 +111,17 @@ Si scrivono dentro il messaggio, nelle sezioni di gioco. Dopo l'invio diventano 
 | [ferita 2 braccio rotto] | Segna una ferita (1, 2 o 3) |
 | [orologio Il sigillo cede 3/6] | Disegna un orologio |
 | [pg Nome] | Se hai più personaggi, dice quale sta scrivendo |
+| [abilità Riflessi del gatto] | Mostra un'abilità della scheda, con la sua finestra |
+| [premio Sharingan] | Mostra un premio, con la sua finestra |
+| [oggetto Pillola del soldato] | Usa un oggetto del borsello: se ricarica chakra o stamina, la barra sale da sola |
 > In cima a ogni giocata il riquadro "Stato della giocata" riassume chakra, stamina, ferite e orologi di tutti i personaggi in scena.
+
+## Dadi onesti
+- Il risultato di ogni tiro dipende dal [b]numero del messaggio[/b] e dalla [b]posizione del tag[/b] nel messaggio: è uguale per tutti e non si può prevedere, nemmeno con l'anteprima (che mostra solo «i dadi si tirano all'invio»).
+- Chi modifica un messaggio con dei tag riceve un [b]timbro rosso[/b] «Modificato dopo l'invio», con l'ora della modifica, e i suoi tiri vengono cerchiati di rosso. Cambiare un tag (un'azione, un dado in più, una spinta) cambia il tiro: per questo vale la regola del capitolo Regole.
+- Le correzioni si fanno con un nuovo messaggio, mai riscrivendo quello vecchio.
 
 ## Crescere
 - Ogni giocata conclusa dà [b]2 PX[/b]; ogni tiro in posizione disperata ne dà [b]1[/b] in più.
 - Con [b]6 PX[/b] si compra un pallino in un'azione (massimo 4) oppure un nuovo jutsu del proprio rango.
-- Il rango sale con gli esami (eventi dello staff) e con le missioni concluse: da Genin a Chūnin servono almeno 4 missioni di rango C o superiore.
+- Il rango è il livello del ninja: tetti, maestrie, esami e Leggende sono nel capitolo [b]Ranghi, crescita e leggende[/b].

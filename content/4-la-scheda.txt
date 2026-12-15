@@ -3,16 +3,18 @@
 - [b]Distribuisci i pallini[/b] tra le dodici azioni.
 - [b]Scegli i jutsu[/b] di partenza, la natura del chakra ed eventualmente il clan.
 - [b]Calcola chakra e stamina[/b] (oppure lascia fare al forum: li calcola lui dalla scheda).
-| Rango | Pallini | Massimo per azione | Jutsu iniziali | Nature del chakra | Ryō |
-| Studente | 5 | 2 | 3 (E e D) | 1 | 200 |
-| Genin | 7 | 2 | 4 (fino a C) | 1 | 500 |
-| Chūnin | 9 | 3 | 6 (fino a B) | 1 o 2 | 1.200 |
-| Jōnin | 11 | 3 | 8 (fino a B, uno A) | 2 | 2.500 |
+| Rango | Pallini | Massimo per azione | Jutsu iniziali | Abilità | Nature del chakra |
+| Studente | 5 | 2 | 3 (E e D) | 0 | 1 |
+| Genin | 7 | 2 | 4 (fino a C) | 1 | 1 |
+| Chūnin | 9 | 3 | 6 (fino a B) | 2 | 1 o 2 |
+| Jōnin | 11 | 3 | 8 (fino a B, uno A) | 3 | 2 |
+I soldi non si scrivono più nella scheda: dopo l'approvazione si apre il conto nel Banco dei Ryō, con i ryō di partenza del proprio rango.
 
 ## Clan, nature e kekkei genkai
-- [b]Clan[/b]: i clan noti si possono giocare con personaggi originali. Alcuni danno un bonus (per esempio gli Uzumaki: [b]+4 chakra[/b] e guarigione rapida; i Nara: +1 pallino a Studiare). Lo staff conferma il bonus in revisione.
+- [b]Clan[/b]: sedici clan si possono giocare con personaggi originali. Ognuno ha un [b]tratto[/b] gratuito (per esempio gli Uzumaki: +4 chakra) e tre tecniche segrete: sono tutti nell'Archivio del Ninja. Chi non ha clan prende un'abilità in più.
 - [b]Natura del chakra[/b]: Fuoco, Vento, Fulmine, Terra, Acqua. Le tecniche elementali si possono imparare solo nelle proprie nature.
-- [b]Kekkei genkai[/b]: rare, sempre con il via libera dello staff, e mai al primo personaggio.
+- [b]Abilità[/b]: si scelgono dall'Archivio, tante quante ne dà il rango, e si scrivono nella riga Abilità speciali.
+- [b]Premi e kekkei genkai[/b]: rari, sempre con il via libera dello staff, e mai al primo personaggio. Si scrivono nella riga Premi.
 
 ## Il modello da copiare
 Copia il modello, compila ogni riga e apri una discussione in Schede in revisione con il nome del ninja come titolo e il villaggio come descrizione. Le righe con i due punti vanno lasciate così: il forum le legge per costruire il Libro Bingo, la carta nei messaggi e le barre di chakra e stamina.
@@ -28,8 +30,10 @@ Natura del chakra:
 Kekkei genkai: nessuno
 Nindō: (la frase in cui crede il tuo ninja)
 Prestavolto:
-Ryō:
+Abilità speciali: (separate da virgole)
+Premi: nessuno
 Bonus chakra: (solo se lo dà il clan)
+Taglia: (solo per i nukenin)
 
 Colpire: 0
 Schivare: 0
@@ -64,4 +68,6 @@ Interpretato da:[/code]
 | Jutsu | La tabella delle tecniche e i costi che si scalano nelle giocate |
 | Bonus chakra o Bonus stamina | Si aggiungono ai massimi |
 | Chakra o Stamina | Se lo staff scrive un numero, sostituisce il calcolo |
+| Abilità speciali, Premi | Diventano bottoni con la loro finestra |
+| Jutsu | Ogni riga si apre nella scheda completa dell'Archivio, se il nome coincide |
 > Dopo l'approvazione, la scheda si aggiorna da sola in tutto il forum entro dieci minuti. Se avete fretta, nel pannello "Il tuo ninja" (a sinistra) c'è il pulsante Ricarica dal Registro.
