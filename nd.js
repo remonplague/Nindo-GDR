@@ -414,6 +414,10 @@
     });
     if (u && !OFF) {
       var box = $(".nd-am-me", m);
+      pointsOf(u.nick).then(function (pt) {
+        var h = $(".nd-am-h div", m);
+        if (h) h.insertAdjacentHTML("beforeend", pt ? '<a class="nd-am-pn" href="/?t=' + pt.tid + '">' + pt.bal + " Punti Nindō</a>" : '<a class="nd-am-pn" href="/?act=Post&CODE=00&f=' + S.banco + "#nd-title=" + encodeURIComponent("Tessera · " + u.nick) + "&nd-ins=" + encodeURIComponent("#punti") + '">Apri la tessera dei Punti Nindō</a>');
+      });
       registry().then(function (reg) {
         var mine = reg.byUser[u.id] || [];
         if (!mine.length) return;
@@ -582,6 +586,10 @@
       '<input type="search" name="q" placeholder="Cerca una sezione, o premi invio per cercare nel forum…" aria-label="Cerca"><input type="hidden" name="as_sitesearch" value="' + HOST + '"></form>' +
       '<nav class="nd-ro-q">' + quick.map(function (q) { return '<a href="' + q[2] + '">' + icon(q[0]) + "<span>" + q[1] + "</span></a>"; }).join("") +
       '<button type="button" class="nd-theme"></button></nav>' +
+      '<div class="nd-ro-k">' + [["巻", "Il Manuale", [["mondo", "Il mondo"], ["regole", "Le regole"], ["sistema", "Il sistema"], ["scheda", "La scheda"], ["ranghi", "Ranghi e leggende"], ["ryo", "Ryō e missioni"], ["cronologia", "Cronologia"]]],
+        ["典", "L'Archivio", [["jutsu", "Jutsu"], ["abilita", "Abilità"], ["premi", "Premi"], ["clan", "Clan"], ["org", "Organizzazioni"], ["png", "Personaggi non giocanti"], ["mercato", "Il Mercato"]]]].map(function (g) {
+        return '<section><h3><span>' + g[0] + "</span>" + g[1] + "</h3><nav>" + g[2].filter(function (x) { return T[x[0]]; }).map(function (x) { return '<a href="' + BASE + "/?t=" + T[x[0]] + '">' + esc(x[1]) + "</a>"; }).join("") + "</nav></section>";
+      }).join("") + "</div>" +
       '<div class="nd-ro-g">' + cols + "</div>" +
       '<footer class="nd-ro-f"><span>忍道</span><em>Un sigillo non dimentica chi l\'ha scritto.</em></footer></div>' +
       '<div class="nd-ro-rod nd-ro-bot"><i></i></div></div>', "nd-modal-ro");
@@ -741,7 +749,7 @@
       '<div class="nd-cards">' + duo(img("manuale"), "o", "nd-card", '<span class="nd-card-t"><small>巻 /// leggi prima</small><b>Il Manuale</b></span>', mondo) +
       duo(img("registro"), "b", "nd-card", '<span class="nd-card-t"><small>録 /// crea il tuo ninja</small><b>Il Registro</b></span>', T.scheda ? "/?t=" + T.scheda : "/?f=" + S.registro) + "</div>" +
       '<div class="nd-latest">' + lat + "</div>" +
-      '<nav class="nd-dock" aria-label="Indice della home"><small>目次 /// indice</small>' + dock + "</nav></section>";
+      '<nav class="nd-dock" aria-label="Indice della home"><small>目次</small>' + dock + "</nav></section>";
 
     var paths = [["Il mondo", "Anno " + yr + ", cinque nazioni", "mondo", T.mondo], ["Le regole", "I patti del villaggio", "tempio", T.regole], ["Il sistema", "Chakra, stamina, dadi", "campi", T.sistema], ["La scheda", "Crea il tuo ninja", "notte", T.scheda]];
     var via = '<section class="nd-via nd-wrap" id="nd-via"><div class="nd-via-in">' +
@@ -784,7 +792,8 @@
           return '<div class="nd-zx-v' + (j ? "" : " on") + '" data-s="' + id + '">' +
             duo(img(s.img), z.tint, "nd-zx-img", '<span class="nd-zx-it"><b>' + esc(s.n) + "</b><small>" + esc(s.s) + "</small></span>", "/?f=" + id) +
             '<div class="nd-zx-btns"><a href="/?f=' + id + '">' + icon("map") + " Entra</a>" + (o.last ? '<a href="' + esc(o.last.href) + '">' + icon("arrow") + " Ultima giocata</a>" : '<a href="/?act=Post&amp;CODE=00&amp;f=' + id + '">' + icon("plus") + " Apri una giocata</a>") + "</div>" +
-            '<div class="nd-zx-n"><span><b>' + o.topics + "</b> giocate</span><span><b>" + o.replies + "</b> messaggi</span></div>" + lastRow(o.last, true) + "</div>";
+            '<div class="nd-zx-n"><span><b>' + o.topics + "</b> giocate</span><span><b>" + o.replies + "</b> messaggi</span></div>" + lastRow(o.last, true) +
+            '<div class="nd-zx-d"><p>' + esc(o.desc || s.s) + "</p></div></div>";
         }).join("");
         return '<div class="nd-zx-p' + (i ? "" : " on") + '" data-z="' + z.key + '"><h3 class="nd-zx-t"><span>' + esc(z.n) + '</span><em aria-hidden="true">' + z.k + "</em></h3>" +
           '<p class="nd-zx-i"><b>' + esc(z.v) + ".</b> " + esc(z.t) + '</p><div class="nd-zx-g"><ul class="nd-zx-l">' + items + '</ul><div class="nd-zx-vs">' + views + '</div><aside class="nd-zx-st" data-z="' + z.key + '"><p class="nd-wait">Leggo lo stato del Paese…</p></aside></div></div>';
@@ -885,11 +894,15 @@
       for (var i = 0; i < 4; i++) coins += '<i class="' + (i < st.ricchezza ? "on" : "") + '"></i>';
       box.innerHTML = '<header><small class="nd-lab">Stato del Paese /// anno ' + year() + "</small><b>" + esc(st.umore) + "</b></header>" +
         '<div class="nd-st-k"><div><small>Livello</small><b class="nd-st-tier">' + esc(st.tier) + '</b></div><div><small>Presa</small><b class="nd-st-hold nd-st-' + (st.saldo === "forte" ? "f" : "d") + '">' + esc(st.saldo) + '</b></div><div><small>Ricchezza</small><span class="nd-st-coin">' + coins + "</span></div></div>" +
-        '<div class="nd-st-t">' + clockHTML("Tensione", st.tensione[0], st.tensione[1]) + "</div>" +
+        '<div class="nd-st-t">' + miniClock("Tensione", st.tensione[0], st.tensione[1], "big") + "</div>" +
         '<dl class="nd-st-x"><dt>' + icon("coin") + " Economia</dt><dd>" + esc(st.eco) + "</dd><dt>" + icon("seal") + " Politica</dt><dd>" + esc(st.pol) + "</dd></dl>" +
         '<div class="nd-st-r"><small>Rapporti</small>' + st.rel.map(function (r) { return '<span class="nd-rel nd-rel-' + norm(r[1]).replace(/[^a-z]/g, "") + '"><b>' + esc(r[0]) + "</b>" + esc(r[1]) + "</span>"; }).join("") + "</div>" +
-        '<div class="nd-st-o"><small>Orologi delle fazioni</small>' + st.orologi.map(function (o) { return clockHTML(o[0], o[1], o[2]); }).join("") + "</div>";
+        '<div class="nd-st-o"><small>Orologi delle fazioni</small>' + st.orologi.map(function (o) { return miniClock(o[0], o[1], o[2]); }).join("") + "</div>";
     });
+  }
+
+  function miniClock(name, v, m, cls) {
+    return '<div class="nd-stc' + (cls ? " " + cls : "") + '"><i style="--v:' + Math.round(v / m * 100) + '%"></i><b>' + esc(name) + "</b><em>" + v + "/" + m + "</em></div>";
   }
 
   /* ---------- la testata disegnata dal codice: il Vortice ----------
@@ -923,7 +936,7 @@
       var o = [noise1(seed, 4), noise1(seed + 7, 9), noise1(seed + 13, 23), noise1(seed + 29, 61)];
       return function (x) { return o[0](x) * 0.55 + o[1](x) * 0.27 + o[2](x) * 0.12 + Math.abs(o[3](x) - 0.5) * 0.12; };
     }
-    function vortex() { return { x: Wd * 0.5, y: Ht * 0.69, r: Math.min(Wd * 0.34, Ht * 0.42) }; }
+    function vortex() { var sm = Wd < 760; return { x: Wd * (sm ? 0.5 : 0.73), y: Ht * (sm ? 0.8 : 0.79), r: Math.min(Wd * (sm ? 0.42 : 0.25), Ht * 0.5) }; }
     function build() {
       C = pal();
       var w = Wd * DPR, h = Ht * DPR;
@@ -1056,15 +1069,15 @@
         var ox = -40 * DPR + tx * l.k * w, oy = ty * l.k * h * 0.4;
         ctx.drawImage(l.c, i ? ox : 0, i ? oy : 0);
       });
-      /* nebbia che scorre tra le creste */
+      /* nebbia che scorre tra le creste: nuvole morbide, mai bordi netti */
       var tt = t / 1000;
-      for (var m = 0; m < 3; m++) {
-        var yb = h * (0.46 + m * 0.08), off = ((tt * (8 + m * 5)) % (w * 1.2)) - w * 0.2;
-        var gm = ctx.createLinearGradient(0, yb - 30 * DPR, 0, yb + 30 * DPR);
-        gm.addColorStop(0, "rgba(0,0,0,0)"); gm.addColorStop(0.5, C.mist); gm.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = gm;
-        ctx.fillRect(off - w * 0.3, yb - 30 * DPR, w * 0.9, 60 * DPR);
-        ctx.fillRect(off + w * 0.8, yb - 24 * DPR, w * 0.6, 48 * DPR);
+      for (var m = 0; m < 7; m++) {
+        var sp2 = 6 + (m % 3) * 4, span = w * 1.6, mxp = ((m * 0.37 * span + tt * sp2 * DPR * 10) % span) - w * 0.3;
+        var myp = h * (0.44 + (m % 4) * 0.055) + Math.sin(tt * 0.2 + m) * 6 * DPR, rw = w * (0.22 + (m % 3) * 0.07), rh = (26 + (m % 2) * 18) * DPR;
+        ctx.save(); ctx.translate(mxp, myp); ctx.scale(rw / rh, 1);
+        var gm = ctx.createRadialGradient(0, 0, 0, 0, 0, rh);
+        gm.addColorStop(0, C.mist); gm.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gm; ctx.beginPath(); ctx.arc(0, 0, rh, 0, 7); ctx.fill(); ctx.restore();
       }
       /* il gorgo: scie che sbiadiscono */
       var v = vortex(), cx = (v.x + tx * 18) * DPR, cy = (v.y + ty * 10) * DPR;
@@ -1214,7 +1227,7 @@
     var pips = "";
     for (var i = 0; i < m.seats; i++) pips += '<i class="' + (i < m.party.length ? "on" : "") + '"></i>';
     return '<article class="nd-ms nd-ms-' + m.rango + '">' +
-      '<span class="nd-ms-rk">' + m.rango + "</span><div class=\"nd-ms-b\"><small class=\"nd-ms-st nd-st-" + STC[m.state][1] + '">' + STC[m.state][0] + "</small>" +
+      '<span class="nd-ms-rk">' + m.rango + "</span><div class=\"nd-ms-b\"><small class=\"nd-ms-st nd-mst-" + STC[m.state][1] + '">' + STC[m.state][0] + "</small>" +
       (full ? "<h2>" + esc(m.title) + "</h2>" : '<a class="nd-ms-t" href="/?t=' + m.tid + '"><b>' + esc(m.title) + "</b></a>") +
       '<dl class="nd-ms-f">' + [["Committente", m.committente], ["Luogo", m.luogo], ["Narratore", m.master], ["Scadenza", m.scadenza]].filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>" +
       (full && m.obiettivi ? '<div class="nd-ms-o"><small>Obiettivi</small>' + m.obiettivi.split("\n").map(function (l) { return "<p>" + esc(l.replace(/^[-•]\s*/, "")) + "</p>"; }).join("") + "</div>" : (!full && m.desc ? '<p class="nd-ms-d">' + esc(m.desc.slice(0, 160)) + (m.desc.length > 160 ? "…" : "") + "</p>" : "")) +
@@ -1487,7 +1500,7 @@
       '<div class="nd-bg-chips">' + chips + "</div>" +
       (c.nindo ? '<blockquote class="nd-bg-nindo"><small>Il mio nindō</small>' + esc(c.nindo.replace(/^["“«]|["”»]$/g, "")) + "</blockquote>" : "") +
       '<div class="nd-bg-pools"><div class="nd-pool c"><b>' + c.maxC + "</b><span>Chakra</span><small>" + formulaC + '</small></div><div class="nd-pool s"><b>' + c.maxS +
-      "</b><span>Stamina</span><small>" + formulaS + "</small></div>" + (c.ryo ? '<div class="nd-pool r"><b>' + esc(c.ryo) + "</b><span>Ryō</span><small>nel borsello</small></div>" : "") + "</div></div></div>" +
+      "</b><span>Stamina</span><small>" + formulaS + "</small></div>" + "" + "</div></div></div>" +
       '<h3 class="nd-bg-h"><span>技</span>Azioni</h3><div class="nd-bg-grid">' + grid + "</div>" +
       '<h3 class="nd-bg-h"><span>術</span>Jutsu</h3><table class="nd-bg-j"><thead><tr><th>Rango</th><th>Tecnica</th><th>Azione</th><th>Costo</th></tr></thead><tbody>' + jt + "</tbody></table>" +
       (c.abil || c.premi ? '<div class="nd-bg-pills">' + String(c.abil || "").split(/[,;]/).map(function (a) { a = a.trim(); return a && !/^(nessun|-)/i.test(a) ? '<span class="nd-w nd-pill nd-pill-a" role="button" data-pop="abilita" data-name="' + esc(a) + '"><span>技</span><small>Abilità</small><b>' + esc(a) + "</b></span>" : ""; }).join("") +
@@ -1575,10 +1588,21 @@
     var f = D.pfam.filter(function (x) { return x.k === p.f; })[0] || { n: "", kj: "賞" };
     modal('<article class="nd-card-m nd-card-p"><header><span class="nd-card-kj nd-card-kj-p">' + f.kj + "</span><div><small>Premio /// " + esc(f.n) + "</small><b>" + esc(p.n) + "</b><em>" + esc(p.jp || "") + "</em></div>" +
       '<button type="button" class="nd-am-x" data-nd-mx title="Chiudi">' + icon("x") + "</button></header>" +
-      '<div class="nd-card-stats"><span><small>Rarità</small>' + esc(p.rar) + "</span></div>" +
+      '<div class="nd-card-stats"><span><small>Rarità</small>' + esc(p.rar) + '</span><span class="nd-pn-p"><small>Prezzo</small>' + (p.pn ? p.pn + " Punti Nindō" : "solo con un evento") + "</span></div>" +
       '<div class="nd-card-e"><small>Come si ottiene</small><p>' + esc(p.req) + "</p></div>" +
       '<div class="nd-card-e"><small>Che cosa dà</small><ul>' + p.eff.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="nd-card-e nd-card-dark"><small>Il prezzo</small><p>' + esc(p.prezzo) + "</p></div></article>", "nd-modal-card");
+      '<div class="nd-card-e nd-card-dark"><small>Il lato oscuro</small><p>' + esc(p.prezzo) + "</p></div>" +
+      (p.pn ? '<div class="nd-buy nd-pn-buy"><p class="nd-wait">Cerco la tua tessera…</p></div>' : "") + "</article>", "nd-modal-card");
+    var bx = $(".nd-pn-buy", $("#nd-modal")), u = me();
+    if (!bx) return;
+    if (!u || OFF) { bx.innerHTML = "<p>Entra nel forum per riscattare i premi.</p>"; return; }
+    Promise.all([pointsOf(u.nick), registry()]).then(function (x) {
+      var pt = x[0], mine = (x[1].byUser[u.id] || []).map(function (r) { return r.title; });
+      if (!pt) { bx.innerHTML = '<p>Non hai ancora una tessera dei Punti Nindō.</p><a class="nd-btn" href="' + BASE + "/?act=Post&CODE=00&f=" + S.banco + "#nd-title=" + encodeURIComponent("Tessera · " + u.nick) + "&nd-ins=" + encodeURIComponent("#punti\nLa tessera dei Punti Nindō di " + u.nick + ".") + '">' + icon("plus") + " Apri la tessera</a>"; return; }
+      bx.innerHTML = '<span class="nd-buy-t">' + p.pn + " PN</span>" + (mine.length > 1 ? '<label>Per <select class="nd-pn-pg">' + mine.map(function (n) { return "<option>" + esc(n) + "</option>"; }).join("") + "</select></label>" : "") +
+        '<button type="button" class="nd-btn nd-pn-go"' + (pt.bal < p.pn ? " disabled" : "") + ">" + icon("star") + " Riscatta</button><small>Sulla tua tessera: " + pt.bal + " PN. I requisiti del premio valgono sempre: lo staff controlla.</small>";
+      $(".nd-pn-go", bx).onclick = function () { var sel = $(".nd-pn-pg", bx), pg = sel ? sel.value : mine[0] || ""; prefill(pt.tid, "[riscatta " + p.n + (pg ? " per " + pg : "") + "]\n"); };
+    });
   }
   function abilModal(D, a) {
     var A = ATTR.filter(function (x) { return x[0] === a[0]; })[0] || ["", "", "", "技"];
@@ -1635,11 +1659,11 @@
       box.addEventListener("click", function (e) { var b = e.target.closest(".nd-ab"); if (b) abilModal(D, D.abil[+b.getAttribute("data-ai")]); });
     },
     premi: function (D, box) {
-      box.innerHTML = '<div class="nd-arch-intro"><p>I premi sono i poteri che fanno la leggenda: occhi, sangue, contratti, armi, bijū. Non si comprano con i PX: si ottengono con gli archi personali e gli eventi dello staff, e ognuno ha un prezzo. Sette famiglie da cinque.</p></div>' +
+      box.innerHTML = '<div class="nd-arch-intro"><p>I premi sono i poteri che fanno la leggenda: occhi, sangue, contratti, armi, bijū. Non si comprano con i PX ma con i <b>Punti Nindō</b>, la moneta fuori dal gioco che si guadagna giocando: il prezzo segue la rarità, i requisiti valgono sempre e ognuno ha un lato oscuro. Alcuni arrivano solo con gli eventi. Sette famiglie da cinque.</p></div>' +
         '<nav class="nd-pf-tabs">' + D.pfam.map(function (f, i) { return '<button type="button" class="' + (i ? "" : "on") + '" data-pf="' + f.k + '"><span>' + f.kj + "</span><b>" + esc(f.n) + "</b><small>" + esc(f.it) + "</small></button>"; }).join("") + "</nav>" +
         D.pfam.map(function (f, i) {
           return '<div class="nd-pf' + (i ? "" : " on") + '" data-pf="' + f.k + '">' + D.premi.map(function (p, j) {
-            return p.f === f.k ? '<button type="button" class="nd-pr" data-pi="' + j + '"><span class="nd-pr-k">' + f.kj + "</span><b>" + esc(p.n) + "</b><em>" + esc(p.jp || "") + "</em><small>" + esc(p.rar) + "</small><span>" + esc(p.eff[0]) + "</span></button>" : "";
+            return p.f === f.k ? '<button type="button" class="nd-pr" data-pi="' + j + '"><span class="nd-pr-k">' + f.kj + "</span><b>" + esc(p.n) + "</b><em>" + esc(p.jp || "") + "</em><small>" + esc(p.rar) + '</small><i class="nd-pr-pn">' + (p.pn ? p.pn + " PN" : "evento") + "</i><span>" + esc(p.eff[0]) + "</span></button>" : "";
           }).join("") + "</div>";
         }).join("");
       box.addEventListener("click", function (e) {
@@ -1686,7 +1710,7 @@
     }
   };
   function archiveMarker(td) {
-    var m = (td.textContent || "").match(/#(archivio|mercato|conto|missione|ricercato|aggiunte)(?::([a-zà]+))?/i);
+    var m = (td.textContent || "").match(/#(archivio|mercato|conto|missione|ricercato|aggiunte|punti)(?::([a-zà]+))?/i);
     return m ? { k: m[1].toLowerCase(), v: (m[2] || "").toLowerCase().replace("à", "a") } : null;
   }
   function archivePage(kind, td) {
@@ -1994,6 +2018,71 @@
             '<p class="nd-conto-n">Il saldo si calcola da solo leggendo i messaggi del conto. Le righe «non valide» non contano. Le correzioni si fanno con un nuovo messaggio, non modificando quelli vecchi.</p>';
           box.addEventListener("click", function (e) { var b = e.target.closest("[data-ins]"); if (b) prefill(param("t"), b.getAttribute("data-ins")); });
         });
+      });
+    }).catch(function (e) { box.innerHTML = '<p class="nd-wait">' + esc(e.message) + "</p>"; });
+  }
+
+  /* ---------- i Punti Nindō: la tessera fuori dal gioco di ogni giocatore ---------- */
+  var PNTAG = /\[(pn|riscatta|rimborso)(?:[  ]+([^\[\]]*?))?[  ]*\]/gi;
+  function tesseraRow(rows, nick) {
+    var n = norm(nick);
+    return rows.filter(function (r) { var t = norm(r.title); return /^tessera/.test(t) && t.replace(/^tessera\s*[·:\-–]?\s*/, "") === n; })[0] || null;
+  }
+  function pnLedger(D, tp, ownerUid) {
+    var bal = 0, rows = [], owned = [];
+    tp.posts.forEach(function (p) {
+      var staff = isStaff(p), mine = p.uid === ownerUid, m;
+      PNTAG.lastIndex = 0;
+      while ((m = PNTAG.exec(p.text))) {
+        var k = m[1].toLowerCase(), a = (m[2] || "").trim(), r = { t: "", v: 0, ok: true, when: p.when, edited: p.edited };
+        if (k === "pn" || k === "rimborso") {
+          var pm = a.match(/^([+\-−]?)\s*(\d+)\s*(.*)$/);
+          r.t = (k === "rimborso" ? "Rimborso" : "Punti") + (pm && pm[3] ? ": " + pm[3] : "");
+          if (!staff || !pm) { r.ok = false; r.t += " (solo lo staff assegna i punti)"; }
+          else r.v = (pm[1] && pm[1] !== "+" ? -1 : 1) * +pm[2];
+        } else {
+          var pp = a.split(/\s+per\s+/i), pr = findIn(D.premi, pp[0], "n");
+          r.t = "Premio: " + (pr ? pr.n : pp[0]) + (pp[1] ? " per " + pp[1] : "");
+          if (!mine && !staff) { r.ok = false; r.t += " (non è la tua tessera)"; }
+          else if (!pr) { r.ok = false; r.t += " (premio sconosciuto)"; }
+          else if (!pr.pn) { r.ok = false; r.t += " (non si compra: solo eventi)"; }
+          else if (bal < pr.pn) { r.ok = false; r.t += " (punti insufficienti)"; }
+          else { r.v = -pr.pn; owned.push({ p: pr, pg: pp[1] || "" }); }
+        }
+        if (r.ok) bal += r.v;
+        r.bal = bal;
+        rows.push(r);
+      }
+    });
+    return { bal: bal, rows: rows, owned: owned };
+  }
+  function pointsOf(nick) {
+    if (OFF || !nick) return Promise.resolve(null);
+    var k = "pn:" + norm(nick), s = store.get(k, 18e4);
+    if (s) return Promise.resolve(s);
+    return Promise.all([banks(), loadData()]).then(function (x) {
+      var row = tesseraRow(x[0], nick);
+      if (!row) return null;
+      return allPosts(row.tid).then(function (tp) { var L = pnLedger(x[1], tp, row.uid); var o = { bal: L.bal, tid: row.tid }; store.set(k, o); return o; });
+    }).catch(function () { return null; });
+  }
+  function tesseraPage(t, posts) {
+    var first = posts[0], nick = (($(".mback_center h1", t) || $(".mtitle h1", t) || {}).textContent || "").replace(/^tessera\s*[·:\-–]?\s*/i, "").trim();
+    var box = el("section", "nd-conto nd-tessera", '<p class="nd-wait">Conto i punti…</p>'), hd = $(".nd-th", t);
+    t.insertBefore(box, hd ? hd.nextSibling : t.firstChild);
+    loadAll().then(function (D) {
+      return allPosts(param("t"), 1).then(function (tp) {
+        var L = pnLedger(D, tp, first ? first.uid : "");
+        store.set("pn:" + norm(nick), { bal: L.bal, tid: param("t") });
+        box.innerHTML = '<div class="nd-conto-h"><span class="nd-pn-k">道</span><div><small class="nd-lab">Tessera del giocatore /// fuori dal gioco</small><h2>' + esc(nick) + "</h2><span>Punti Nindō: si guadagnano giocando, si spendono in premi</span></div>" +
+          '<div class="nd-conto-b nd-pn-b"><small>Punti Nindō</small><b>' + L.bal + " PN</b></div></div>" +
+          '<div class="nd-conto-a">' + (T.premi ? '<a class="nd-btn" href="/?t=' + T.premi + '">' + icon("star") + " Scegli un premio</a>" : "") + "</div>" +
+          (L.owned.length ? '<h3 class="nd-bg-h"><span>賞</span>Premi riscattati</h3><div class="nd-bg-pills">' + L.owned.map(function (o) { return '<span class="nd-w nd-pill nd-pill-p" role="button" data-pop="premio" data-name="' + esc(o.p.n) + '"><span>賞</span><small>' + esc(o.pg || "Premio") + "</small><b>" + esc(o.p.n) + "</b></span>"; }).join("") + "</div>" : "") +
+          '<div class="nd-pn-cols"><div><h3 class="nd-bg-h"><span>得</span>Come si guadagnano</h3><ul class="nd-pn-l">' + D.pn.guadagno.map(function (g) { return "<li><span>" + esc(g[0]) + "</span><b>+" + g[1] + "</b></li>"; }).join("") + "</ul></div>" +
+          '<div><h3 class="nd-bg-h"><span>使</span>Come si spendono</h3><ul class="nd-pn-l">' + D.pn.spese.map(function (g) { return "<li><span>" + esc(g[0]) + "</span><b>" + (typeof g[1] === "number" ? g[1] : esc(g[1])) + "</b></li>"; }).join("") + "</ul></div></div>" +
+          '<h3 class="nd-bg-h"><span>帳</span>Movimenti</h3><div class="nd-tw"><table class="nd-tab nd-ledger"><tr><th>Quando</th><th>Voce</th><th>Punti</th><th>Saldo</th></tr>' +
+          (L.rows.length ? L.rows.map(function (r) { return '<tr class="' + (r.ok ? "" : "nd-ko") + '"><td>' + esc(r.when || "—") + "</td><td>" + esc(r.t) + "</td><td>" + (r.ok ? (r.v > 0 ? "+" : "") + r.v : "non valido") + "</td><td>" + r.bal + "</td></tr>"; }).join("") : '<tr><td colspan="4" class="nd-empty">Ancora nessun movimento.</td></tr>') + "</table></div>" +
+          '<p class="nd-conto-n">Lo staff assegna i punti con <code>[pn +5 motivo]</code>. Per riscattare un premio si scrive <code>[riscatta Nome del premio per Nome del ninja]</code>: i requisiti del premio valgono sempre, e lo staff può rimborsare con <code>[rimborso +60 motivo]</code>.</p>';
       });
     }).catch(function (e) { box.innerHTML = '<p class="nd-wait">' + esc(e.message) + "</p>"; });
   }
@@ -2431,6 +2520,7 @@
       posts.slice(1).forEach(accountCard);
       return;
     }
+    if (sec === S.banco && posts.length && mk && mk.k === "punti") { tesseraPage(t, posts); posts.forEach(accountCard); return; }
     if (sec === S.banco && posts.length) { contoPage(t, posts); posts.forEach(accountCard); return; }
     if (sec === S.missioni) { missionHead(t); posts.forEach(accountCard); return; }
     if (sec === S.ricercati) { bountyHead(t); posts.forEach(accountCard); return; }
@@ -2455,6 +2545,12 @@
           p.td.appendChild(raw);
           bindTabs(p.td);
           p.li.classList.add("nd-post-sheet");
+          if (sec === S.approvate) balanceOf(c).then(function (bl) {
+            if (!bl) return;
+            var pools = $(".nd-bg-pools", p.td), old = $(".nd-pool.r", pools);
+            var html = '<a class="nd-pool r" href="/?t=' + bl.tid + '"><b>' + ryo(bl.bal).replace(" ryō", "") + "</b><span>Ryō</span><small>nel conto</small></a>";
+            if (old) old.outerHTML = html; else if (pools) pools.insertAdjacentHTML("beforeend", html);
+          });
           slimCard(p, sec === S.approvate ? "Scheda approvata · registrata da" : "Scheda in revisione · scritta da");
         } else accountCard(p);
       });

@@ -623,5 +623,12 @@ window.ND_DATA = (function () {
   CLAN.forEach(function (cl) {
     cl.jutsu.forEach(function (x) { JUTSU.push({ c: "clan", clan: cl.k, g: x[0], n: x[1], jp: x[2], a: x[3], p: x[4], e: x[5], d: x[6] }); });
   });
-  return { cats: CATS, jutsu: JUTSU, clan: CLAN, pfam: PFAM, premi: PREMI, abil: ABIL, orgs: ORGS, png: PNG, paesi: PAESI, eco: ECO, mcols: MCOLS, items: ITEMS };
+  /* i premi si comprano con i Punti Nindō (moneta fuori dal gioco): il prezzo segue la rarità */
+  var PN_RAR = [[/solo png/i, 0], [/per una sola scena/i, 150], [/leggendario|massimo 1 nel forum/i, 200], [/unico/i, 120], [/solo per jinchuriki|solo per jinchūriki/i, 80], [/raro/i, 60], [/non comune/i, 30]];
+  PREMI.forEach(function (p) { for (var i = 0; i < PN_RAR.length; i++) if (PN_RAR[i][0].test(p.rar)) { p.pn = PN_RAR[i][1]; return; } p.pn = 60; });
+  var PN = {
+    guadagno: [["Una giocata conclusa", 3], ["Una missione completata", 3], ["Un mese di attività (almeno quattro messaggi di gioco)", 5], ["Un evento dello staff", 8], ["Un contest vinto", 10], ["Un'alleanza portata al forum", 3], ["Una grafica o una scheda di Archivio per la community", 4]],
+    spese: [["Un premio", "dal suo prezzo"], ["Un secondo personaggio prima del mese", 40], ["Cambio di prestavolto", 15], ["Una missione personale con lo staff come narratore", 25], ["Un pallino oltre i PX (sempre nel tetto del rango)", 35]]
+  };
+  return { pn: PN, cats: CATS, jutsu: JUTSU, clan: CLAN, pfam: PFAM, premi: PREMI, abil: ABIL, orgs: ORGS, png: PNG, paesi: PAESI, eco: ECO, mcols: MCOLS, items: ITEMS };
 })();
