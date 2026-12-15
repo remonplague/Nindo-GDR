@@ -608,8 +608,8 @@ window.ND_DATA = (function () {
 
   /* l'economia: ryō */
   var ECO = {
-    start: { Studente: 1000, Genin: 3000, "Chūnin": 6000, "Jōnin": 12000, "Jōnin speciale": 12000, Leggenda: 20000, Kage: 30000 },
-    stip: { Studente: 300, Genin: 1500, "Chūnin": 3000, "Jōnin": 6000, "Jōnin speciale": 6000, Leggenda: 9000, Kage: 15000 },
+    start: { Studente: 1000, Genin: 3000, "Chūnin": 6000, "Jōnin speciale": 9000, "Jōnin": 12000, Leggenda: 20000, Kage: 30000 },
+    stip: { Studente: 300, Genin: 1500, "Chūnin": 3000, "Jōnin speciale": 4500, "Jōnin": 6000, Leggenda: 9000, Kage: 15000 },
     missione: { D: 1000, C: 3000, B: 8000, A: 20000, S: 50000 },
     taglia: { D: 5000, C: 15000, B: 40000, A: 100000, S: 300000 }
   };

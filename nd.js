@@ -274,7 +274,7 @@
   var COST = { E: 1, D: 1, C: 2, B: 3, A: 5, S: 8 };
   var RANKS = [
     [/kage/, 16, "Kage"], [/sannin|leggend/, 15, "Leggenda"],
-    [/tokubetsu|speciale/, 12, "Jōnin speciale"], [/jonin/, 12, "Jōnin"], [/chunin/, 10, "Chūnin"],
+    [/tokubetsu|speciale/, 11, "Jōnin speciale"], [/jonin/, 12, "Jōnin"], [/chunin/, 10, "Chūnin"],
     [/genin/, 8, "Genin"], [/accademia|studente|allievo/, 6, "Studente"]
   ];
   var BINGO = { S: 16, A: 14, B: 12, C: 10, D: 8 };
@@ -1530,7 +1530,7 @@
     A: ["5", "Danno 3 in zona, o 3 perforante", "Richiede Jōnin (o un maestro)"],
     S: ["8", "Danno 4, letale", "Solo con un premio o un evento"]
   };
-  var MAXRANK = { Studente: "D", Genin: "C", "Chūnin": "B", "Jōnin": "A", "Jōnin speciale": "A", Leggenda: "S", Kage: "S" };
+  var MAXRANK = { Studente: "D", Genin: "C", "Chūnin": "B", "Jōnin": "A", "Jōnin speciale": "B", Leggenda: "S", Kage: "S" };
   var addP = null;
   /* lo staff aggiunge voci scrivendo righe in un topic, senza toccare GitHub */
   function loadAll() {
@@ -1650,7 +1650,7 @@
     },
     abilita: function (D, box) {
       box.innerHTML = '<div class="nd-arch-intro"><p>Le abilità non sono jutsu: sono talenti che restano sempre attivi. Tre vie da dieci, tutte della stessa forza: un dado, un effetto o un punto di costo in una situazione precisa.</p>' +
-        '<div class="nd-tw"><table class="nd-tab"><tr><th>Rango</th><th>Abilità</th></tr><tr><td>Studente</td><td>0</td></tr><tr><td>Genin</td><td>1</td></tr><tr><td>Chūnin</td><td>2</td></tr><tr><td>Jōnin</td><td>3</td></tr><tr><td>Jōnin speciale</td><td>4</td></tr></table></div>' +
+        '<div class="nd-tw"><table class="nd-tab"><tr><th>Rango</th><th>Abilità</th></tr><tr><td>Studente</td><td>0</td></tr><tr><td>Genin</td><td>1</td></tr><tr><td>Chūnin</td><td>2</td></tr><tr><td>Jōnin speciale</td><td>2 (più la maestria nella specialità)</td></tr><tr><td>Jōnin</td><td>3</td></tr><tr><td>Leggenda</td><td>5</td></tr></table></div>' +
         "<p>Altre abilità si comprano con <b>6 PX</b>, come un pallino. Il tratto del clan non conta tra le abilità.</p></div>" +
         '<div class="nd-ab-cols">' + ATTR.map(function (A) {
           return '<section class="nd-ab-c nd-bg-' + A[0] + '"><h3><span>' + A[3] + "</span>Via del " + esc(A[2]) + "<small>" + A[1] + "</small></h3>" +
@@ -1801,7 +1801,8 @@
   /* tutte le pagine di un topic, messaggio per messaggio */
   var allP = {};
   function allPosts(tid, ttl) {
-    var key = "tp:" + tid, c = store.get(key, ttl || 18e4);
+    if (String(tid) === param("t")) ttl = 1;
+    var key = "tp:" + tid, c = ttl === 1 ? null : store.get(key, ttl || 18e4);
     if (c) return Promise.resolve(c);
     if (allP[tid]) return allP[tid];
     allP[tid] = getDoc("/?t=" + tid).then(function (doc) {

@@ -1481,3 +1481,12 @@ html.nd-giorno .nd-ro-h { background: #f8f1e1; } html.nd-notte .nd-ro-h { backgr
 .nd-modal-box, .nd-arch, .nd-mkt, .nd-conto, .nd-board, .nd-mhead, .nd-bhead { text-align: left; }
 .nd-chips { justify-content: flex-start; }
 .nd-buy input { width: 64px !important; height: auto !important; padding: 6px !important; border: 0 !important; border-radius: 0 !important; background: var(--blk2) !important; color: var(--on) !important; box-shadow: none !important; font: 700 14px var(--f-mono) !important; }
+
+.nd-conto-h > .nd-por { width: 92px !important; height: 116px !important; min-height: 0 !important; flex: none; aspect-ratio: auto !important; }
+
+/* ---------- messaggi fuori dal gioco: barra e corpo uniti, niente scalino ---------- */
+.nd-pc-acc { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%) !important; box-shadow: inset 0 -3px 0 var(--o); padding-bottom: 13px !important; }
+html.nd-on li.post.nd-post:has(> .nd-pc-acc) table.color > tbody > tr:last-child > td,
+html.nd-on li.post.nd-post:has(> .nd-pc-slim) table.color > tbody > tr:last-child > td { border-top: 0 !important; }
+.nd-pc-acc .nd-pc-av { box-shadow: 0 0 0 2px var(--o); }
+html.nd-p-profile .profile .main_list dd { text-align: left !important; }
