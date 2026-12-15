@@ -498,8 +498,8 @@ window.ND_DATA = (function () {
   /* organizzazioni: tre gruppi da quattro */
   var ORGS = [
     { g: "Nei villaggi", n: "ANBU", kj: "暗", sede: "Ogni Grande Nazione ha la sua", capo: "Diverso per ogni villaggio; a Konoha il comandante «Corvo»",
-      d: "Le squadre speciali di assassinio e tattica, al servizio diretto del Kage. Maschere di animali, nomi in codice, missioni che non finiscono nei registri.",
-      entra: "Jōnin o Chūnin con Celarsi e Colpire a 3, una richiesta allo staff e una missione di prova.", da: "Rango ANBU (base 13), maschera, giubbotto ANBU e un'abilità in più a scelta tra Ombra silenziosa e Sangue freddo.", gioca: "Sì" },
+      d: "Le squadre speciali di assassinio e tattica, al servizio diretto del Kage. Non è un rango ma un incarico: ci finiscono Jōnin e Chūnin scelti. Maschere di animali, nomi in codice, missioni che non finiscono nei registri.",
+      entra: "Jōnin o Chūnin con Celarsi e Colpire a 3, una richiesta allo staff e una missione di prova.", da: "Non è un rango: il ninja resta Chūnin o Jōnin. Riceve maschera e corazza ANBU, un'abilità in più a scelta tra Ombra silenziosa e Sangue freddo, e 1.500 ryō in più di stipendio.", gioca: "Sì" },
     { g: "Nei villaggi", n: "Corpo Medico", kj: "医", sede: "Gli ospedali dei villaggi", capo: "A Konoha la dottoressa Hanae Kosugi",
       d: "Medici da campo e chirurghi. Ogni squadra di quattro dovrebbe averne uno; quasi mai succede.",
       entra: "Curare a 2 e un esame all'ospedale (una giocata con lo staff).", da: "Accesso agli iryōjutsu di rango B, il contratto delle Lumache tra i premi possibili e 1.000 ryō in più di stipendio.", gioca: "Sì" },
@@ -608,8 +608,8 @@ window.ND_DATA = (function () {
 
   /* l'economia: ryō */
   var ECO = {
-    start: { Studente: 1000, Genin: 3000, "Chūnin": 6000, "Jōnin": 12000, ANBU: 15000, "Jōnin speciale": 12000, Leggenda: 20000, Kage: 30000 },
-    stip: { Studente: 300, Genin: 1500, "Chūnin": 3000, "Jōnin": 6000, ANBU: 7000, "Jōnin speciale": 6000, Leggenda: 9000, Kage: 15000 },
+    start: { Studente: 1000, Genin: 3000, "Chūnin": 6000, "Jōnin": 12000, "Jōnin speciale": 12000, Leggenda: 20000, Kage: 30000 },
+    stip: { Studente: 300, Genin: 1500, "Chūnin": 3000, "Jōnin": 6000, "Jōnin speciale": 6000, Leggenda: 9000, Kage: 15000 },
     missione: { D: 1000, C: 3000, B: 8000, A: 20000, S: 50000 },
     taglia: { D: 5000, C: 15000, B: 40000, A: 100000, S: 300000 }
   };
