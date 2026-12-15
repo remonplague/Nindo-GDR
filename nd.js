@@ -1710,7 +1710,8 @@
     }
   };
   function archiveMarker(td) {
-    var m = (td.textContent || "").match(/#(archivio|mercato|conto|missione|ricercato|aggiunte|punti)(?::([a-zà]+))?/i);
+    var txt = unent(td.innerHTML.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " "));
+    var m = txt.match(/#(archivio|mercato|conto|missione|ricercato|aggiunte|punti)(?::([a-zà]+))?(?![a-zà])/);
     return m ? { k: m[1].toLowerCase(), v: (m[2] || "").toLowerCase().replace("à", "a") } : null;
   }
   function archivePage(kind, td) {
@@ -1722,7 +1723,7 @@
     td.appendChild(keep);
     td.classList.add("nd-archtd");
     loadAll().then(function (D) {
-      var intro = keep.textContent.replace(/#archivio:\S+/i, "").trim();
+      var intro = unent(keep.innerHTML.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " ")).replace(/#archivio:[a-zà]+/i, "").trim();
       ARCH[kind](D, box);
       if (intro) box.insertAdjacentHTML("afterbegin", '<p class="nd-arch-lead">' + esc(intro) + "</p>");
     }).catch(function (e) { box.innerHTML = '<p class="nd-wait">Non riesco a caricare l\'archivio (' + esc(e.message) + ").</p>"; });
@@ -1992,7 +1993,8 @@
   /* la pagina di un conto */
   function contoPage(t, posts) {
     var first = posts[0], c0 = null;
-    var name = ((first && first.td && first.td.textContent.match(/personaggio\s*:\s*([^\n]+)/i)) || [])[1] || (($(".mback_center h1", t) || $(".mtitle h1", t) || {}).textContent || "").replace(/^conto\s*[·:\-–]?\s*/i, "");
+    var ftxt = first && first.td ? textLines(first.td).join("\n") : "";
+    var name = (ftxt.match(/personaggio\s*:\s*([^\n]+)/i) || [])[1] || (($(".mback_center h1", t) || $(".mtitle h1", t) || {}).textContent || "").replace(/^conto\s*[·:\-–]?\s*/i, "");
     var box = el("section", "nd-conto", '<p class="nd-wait">Faccio i conti…</p>');
     var hd = $(".nd-th", t);
     t.insertBefore(box, hd ? hd.nextSibling : t.firstChild);

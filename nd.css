@@ -1475,3 +1475,9 @@ html.nd-giorno .nd-ro-h { background: #f8f1e1; } html.nd-notte .nd-ro-h { backgr
 .nd-ro-k a { padding: 6px 10px; border: 1.5px solid currentColor; font: 700 11px/1 var(--f-con); letter-spacing: .06em; text-transform: uppercase; transition: all .15s; }
 .nd-ro-k a:hover { background: #c8341e; border-color: #c8341e; color: #fff !important; transform: translateY(-2px); }
 @media (max-width: 640px) { .nd-ro-k { grid-template-columns: 1fr; } .nd-ro-h { margin: -22px -18px 0; padding: 18px; top: -22px; } }
+.nd-board-c > h3 { display: flex !important; width: auto !important; box-sizing: border-box; }
+.nd-board-c > h3 em { margin-left: 12px; }
+.nd-wanted header b { font-size: 27px !important; letter-spacing: .03em !important; white-space: nowrap; }
+.nd-modal-box, .nd-arch, .nd-mkt, .nd-conto, .nd-board, .nd-mhead, .nd-bhead { text-align: left; }
+.nd-chips { justify-content: flex-start; }
+.nd-buy input { width: 64px !important; height: auto !important; padding: 6px !important; border: 0 !important; border-radius: 0 !important; background: var(--blk2) !important; color: var(--on) !important; box-shadow: none !important; font: 700 14px var(--f-mono) !important; }
