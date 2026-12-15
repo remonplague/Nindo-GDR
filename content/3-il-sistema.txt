@@ -50,7 +50,6 @@ Sono il cuore di Nindō. Le riserve si riempiono all'inizio di ogni giocata e sc
 | Genin | 8 |
 | Chūnin | 10 |
 | Jōnin, jōnin speciale | 12 |
-| ANBU | 13 |
 ### Quando finiscono
 - [b]Chakra a zero[/b]: puoi ancora usare jutsu, ma ogni punto che manca lo paghi con [b]2 di stamina[/b]. È l'esaurimento del chakra: pericoloso, e lo si vede.
 - [b]Stamina a zero[/b]: sei stremato. Ogni azione è disperata e il prossimo colpo serio ti mette fuori combattimento.
